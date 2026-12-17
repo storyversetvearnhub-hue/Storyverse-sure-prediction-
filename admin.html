@@ -2,133 +2,258 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SureBet Arena Admin Dashboard</title>
-<style>
+<meta name="theme-color" content="#101827">
+<title>SureBet Arena Admin</title><style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#f1f5f9;color:#172033}
-header{background:#101827;color:white;padding:18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-header h2{color:#34d399;font-size:20px}
-button{border:0;padding:11px 15px;border-radius:7px;cursor:pointer;font-weight:bold}
-button:disabled{opacity:.6;cursor:not-allowed}
+body{background:#f1f4f9;color:#172033}
+header{background:#101827;color:white;padding:18px 15px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+header h2{font-size:20px}
+button{border:0;border-radius:7px;padding:11px 15px;cursor:pointer;font-weight:bold}
+button:disabled{opacity:.5;cursor:not-allowed}
 .logout{background:#ef4444;color:white}
-.container{max-width:1100px;margin:auto;padding:18px}
-.card{background:white;padding:18px;border-radius:12px;margin-bottom:16px;box-shadow:0 2px 9px #00000010}
-.login-box{max-width:400px;margin:70px auto}
-h2,h3{margin-bottom:13px}
-input,select,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #cbd5e1;border-radius:7px;font-size:15px}
-textarea{min-height:100px;resize:vertical}
-.primary{background:#059669;color:white}
+.container{max-width:1200px;margin:auto;padding:18px}
+.card{background:white;padding:18px;border-radius:12px;margin-bottom:16px;box-shadow:0 3px 12px #0000000c}
+input,select,textarea{width:100%;padding:12px;margin:7px 0 13px;border:1px solid #ccd3df;border-radius:7px;font-size:15px}
+textarea{min-height:90px;resize:vertical}
+label{font-weight:bold;font-size:14px}
+.primary{background:#1459d9;color:white}
+.success{background:#16a34a;color:white}
 .danger{background:#dc2626;color:white}
-.secondary{background:#334155;color:white}
-.tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:16px}
-.tabs button{background:#dbeafe;color:#172033;white-space:nowrap}
-.tabs button.active{background:#059669;color:white}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
-.stat{background:#ecfdf5;padding:18px;border-radius:10px}
-.stat strong{display:block;font-size:24px;color:#047857;margin-top:8px}
-.item{border:1px solid #e2e8f0;padding:14px;border-radius:9px;margin:12px 0;overflow-wrap:anywhere}
-.item button{margin:5px 4px 0 0}
-.small{color:#64748b;font-size:13px;margin-top:5px}
+.secondary{background:#64748b;color:white}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:16px;padding-bottom:5px}
+.tabs button{background:#dce4f1;color:#172033;white-space:nowrap}
+.tabs button.active{background:#1459d9;color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.stat{background:white;border-radius:10px;padding:18px;box-shadow:0 3px 12px #0000000c}
+.stat h3{font-size:14px;color:#64748b;margin-bottom:10px}
+.stat strong{font-size:25px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{text-align:left;padding:11px;border-bottom:1px solid #e5e7eb;font-size:13px;vertical-align:top}
+th{background:#f1f5f9}
+.badge{display:inline-block;padding:5px 8px;border-radius:20px;font-size:11px;font-weight:bold}
+.pending{background:#fef3c7;color:#92400e}
+.approved{background:#dcfce7;color:#166534}
+.rejected{background:#fee2e2;color:#991b1b}
 .hidden{display:none!important}
-#message{margin-top:12px;color:#dc2626;overflow-wrap:anywhere}
-.badge{display:inline-block;padding:5px 9px;border-radius:20px;background:#fef3c7;color:#92400e;font-size:12px}
-@media(max-width:500px){header{align-items:flex-start}.container{padding:12px}}
-</style>
-</head>
-<body><div id="loginPage">
-  <div class="card login-box">
-    <h2 style="text-align:center;color:#059669">SureBet Arena</h2>
-    <p style="text-align:center">Administrator Login</p>
-    <form id="loginForm">
-      <input id="email" type="email" placeholder="Admin email" required value="storyverseinternational@gmail.com">
-      <input id="password" type="password" placeholder="Password" required>
-      <button class="primary" id="loginBtn" style="width:100%">LOGIN</button>
-    </form>
-    <p id="message"></p>
-  </div>
-</div><div id="dashboard" class="hidden">
-<header>
-  <h2>SureBet Arena Admin</h2>
-  <button class="logout" id="logoutBtn">Logout</button>
-</header><div class="container">
+.notice{padding:12px;border-radius:8px;margin:10px 0;background:#e0f2fe;color:#075985}
+.error{background:#fee2e2;color:#991b1b}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+.actions button{padding:8px 10px;font-size:12px}
+.small{font-size:12px;color:#64748b;word-break:break-word}
+#loginBox{max-width:420px;margin:55px auto}
+#loginBox h2{margin-bottom:15px}
+.section-title{margin-bottom:14px}
+.empty{text-align:center;padding:25px;color:#64748b}
+@media(max-width:600px){
+.container{padding:12px}
+header h2{font-size:17px}
+.stat strong{font-size:22px}
+}
+</style></head><body><header>
+  <h2>⚽ SureBet Arena Admin</h2>
+  <button id="logoutBtn" class="logout hidden">Logout</button>
+</header><div class="container">  <div id="loginBox" class="card">
+    <h2>Admin Login</h2>
+    <p class="small">Sign in with your authorized administrator account.</p><label>Email Address</label>
+<input type="email" id="adminEmail" value="storyverseinternational@gmail.com" autocomplete="username">
+
+<label>Password</label>
+<input type="password" id="adminPassword" placeholder="Enter admin password" autocomplete="current-password">
+
+<button class="primary" id="loginBtn" style="width:100%">Login to Admin</button>
+<div id="loginMessage" class="notice hidden"></div>
+
+  </div>  <div id="dashboard" class="hidden"><div class="card">
+  <h3>Administrator Account</h3>
+  <p id="adminAccount" class="small"></p>
+  <p class="small">Only your authorized Firebase administrator account can access the dashboard.</p>
+</div>
+
 <div class="tabs">
   <button class="active" data-tab="overview">Overview</button>
-  <button data-tab="payments">Payments</button>
   <button data-tab="users">Users</button>
+  <button data-tab="payments">Payments</button>
   <button data-tab="predictions">Predictions</button>
-  <button data-tab="publish">Publish</button>
-</div><section id="overview" class="tabPage">
-  <div class="card">
-    <h3>Dashboard Overview</h3>
-    <div class="stats">
-      <div class="stat">Registered Users<strong id="totalUsers">0</strong></div>
-      <div class="stat">Payments<strong id="totalPayments">0</strong></div>
-      <div class="stat">Pending Payments<strong id="pendingPayments">0</strong></div>
-      <div class="stat">Predictions<strong id="totalPredictions">0</strong></div>
+  <button data-tab="publish">Publish Prediction</button>
+</div>
+
+<div id="globalMessage" class="notice hidden"></div>
+
+<!-- OVERVIEW -->
+<section id="overview" class="tabContent">
+  <h3 class="section-title">Dashboard Overview</h3>
+
+  <div class="grid">
+    <div class="stat">
+      <h3>Total Registered Users</h3>
+      <strong id="totalUsers">0</strong>
     </div>
-    <br>
-    <button class="primary" id="refreshBtn">Refresh Dashboard</button>
-    <p id="refreshMessage" class="small"></p>
+    <div class="stat">
+      <h3>Total Payments</h3>
+      <strong id="totalPayments">0</strong>
+    </div>
+    <div class="stat">
+      <h3>Pending Payments</h3>
+      <strong id="pendingPayments">0</strong>
+    </div>
+    <div class="stat">
+      <h3>Approved Payments</h3>
+      <strong id="approvedPayments">0</strong>
+    </div>
+    <div class="stat">
+      <h3>Active Subscribers</h3>
+      <strong id="activeUsers">0</strong>
+    </div>
+    <div class="stat">
+      <h3>Published Predictions</h3>
+      <strong id="publishedPredictions">0</strong>
+    </div>
   </div>
-</section><section id="payments" class="tabPage hidden">
-  <div class="card">
-    <h3>Payment Submissions</h3>
-    <div id="paymentList">Loading payments...</div>
-  </div>
-</section><section id="users" class="tabPage hidden">
-  <div class="card">
-    <h3>Registered Users</h3>
-    <div id="userList">Loading users...</div>
-  </div>
-</section><section id="predictions" class="tabPage hidden">
-  <div class="card">
-    <h3>Published Predictions</h3>
-    <div id="predictionList">Loading predictions...</div>
-  </div>
-</section><section id="publish" class="tabPage hidden">
-  <div class="card">
-    <h3>Publish New Prediction</h3>
-    <form id="predictionForm">
-      <input id="match" placeholder="Match e.g. Arsenal vs Chelsea" required>
-      <input id="league" placeholder="League" required>
-      <select id="predictionType" required>
-        <option value="standard">Standard Prediction</option>
-        <option value="vip">VIP Prediction</option>
-      </select>
-      <input id="selection" placeholder="Prediction / Selection" required>
-      <input id="odds" placeholder="Odds (optional)">
-      <input id="matchDate" type="datetime-local">
-      <textarea id="predictionNote" placeholder="Additional information (optional)"></textarea>
-      <button class="primary" type="submit">Publish Prediction</button>
-    </form>
-    <p id="publishMessage" class="small"></p>
+
+  <div class="card" style="margin-top:16px">
+    <h3>Admin Information</h3>
+    <p class="small">Approving a payment automatically activates the user's subscription and sets the expiry date. VIP prediction access is also checked by Firestore rules.</p>
   </div>
 </section>
-</div>
+
+<!-- USERS -->
+<section id="users" class="tabContent hidden">
+  <h3 class="section-title">Registered Users</h3>
+  <input type="search" id="userSearch" placeholder="Search name, email or phone">
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Plan</th>
+          <th>Subscription</th>
+          <th>Expiry</th>
+          <th>UID</th>
+        </tr>
+      </thead>
+      <tbody id="usersTable"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- PAYMENTS -->
+<section id="payments" class="tabContent hidden">
+  <h3 class="section-title">Payment Requests</h3>
+  <input type="search" id="paymentSearch" placeholder="Search payment, name or email">
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>User</th>
+          <th>Plan</th>
+          <th>Amount</th>
+          <th>Reference</th>
+          <th>Payment Date</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="paymentsTable"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- PREDICTIONS -->
+<section id="predictions" class="tabContent hidden">
+  <h3 class="section-title">Manage Predictions</h3>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Match</th>
+          <th>League</th>
+          <th>Prediction</th>
+          <th>Odds</th>
+          <th>Type</th>
+          <th>Published</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="predictionsTable"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- PUBLISH -->
+<section id="publish" class="tabContent hidden">
+  <div class="card">
+    <h3 class="section-title" id="predictionFormTitle">Publish New Prediction</h3>
+
+    <form id="predictionForm">
+      <input type="hidden" id="editingPredictionId">
+
+      <label>Match</label>
+      <input id="match" required placeholder="e.g. Arsenal vs Chelsea">
+
+      <label>League</label>
+      <input id="league" required placeholder="e.g. English Premier League">
+
+      <label>Prediction / Selection</label>
+      <input id="prediction" required placeholder="e.g. Home Win">
+
+      <label>Odds</label>
+      <input id="odds" placeholder="e.g. 1.85">
+
+      <label>Match Date and Time</label>
+      <input type="datetime-local" id="matchDate">
+
+      <label>Prediction Type</label>
+      <select id="predictionType" required>
+        <option value="standard">Standard</option>
+        <option value="vip">VIP</option>
+      </select>
+
+      <label>Additional Note</label>
+      <textarea id="note" placeholder="Optional match analysis or information"></textarea>
+
+      <label style="display:block;margin-bottom:12px">
+        <input type="checkbox" id="publishImmediately" checked style="width:auto;margin:0 6px 0 0">
+        Publish immediately
+      </label>
+
+      <button type="submit" class="primary" id="savePredictionBtn">Publish Prediction</button>
+      <button type="button" class="secondary hidden" id="cancelEditBtn">Cancel Edit</button>
+    </form>
+  </div>
+</section>
+
+  </div>
 </div><script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
   getAuth,
   signInWithEmailAndPassword,
   onAuthStateChanged,
   signOut
-} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 import {
   getFirestore,
   collection,
   getDocs,
   doc,
+  getDoc,
   updateDoc,
   deleteDoc,
-  addDoc,
-  Timestamp,
   writeBatch,
-  serverTimestamp
-} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+  addDoc,
+  serverTimestamp,
+  Timestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-// YOUR NEW FIREBASE WEB APP CONFIGURATION
+// YOUR FIREBASE CONFIGURATION
 const firebaseConfig = {
   apiKey: "AIzaSyAZI3slfdnh_5h_Bl4IvnBQWq2KMaOPPec",
   authDomain: "storyverse-sure-prediction.firebaseapp.com",
@@ -146,358 +271,554 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
+let allUsers = [];
+let allPayments = [];
+let allPredictions = [];
+let currentAdmin = null;
+
 const $ = id => document.getElementById(id);
 
-let currentUser = null;
-let usersData = [];
-let paymentsData = [];
-let predictionsData = [];
-let loading = false;
-
-function showMessage(id,text){$(id).textContent=text;}
-
-function escapeHTML(value){
-  return String(value ?? "").replace(/[&<>"']/g,char=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  }[char]));
+function showMessage(message, isError = false) {
+  const box = $("globalMessage");
+  box.textContent = message;
+  box.classList.remove("hidden", "error");
+  if (isError) box.classList.add("error");
 }
 
-function dateText(value){
-  if(!value)return "Not provided";
-  if(value.toDate)return value.toDate().toLocaleString();
-  return String(value);
+function hideMessage() {
+  $("globalMessage").classList.add("hidden");
+}
+
+function setLoginMessage(message, isError = false) {
+  const box = $("loginMessage");
+  box.textContent = message;
+  box.classList.remove("hidden", "error");
+  if (isError) box.classList.add("error");
+}
+
+function formatDate(value) {
+  if (!value) return "—";
+
+  let date;
+  if (value.toDate) date = value.toDate();
+  else if (value instanceof Date) date = value;
+  else date = new Date(value);
+
+  if (isNaN(date.getTime())) return "—";
+  return date.toLocaleString();
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+function badge(status) {
+  const safe = String(status || "pending").toLowerCase();
+  const className = safe === "approved" || safe === "active"
+    ? "approved"
+    : safe === "rejected"
+      ? "rejected"
+      : "pending";
+
+  return `<span class="badge ${className}">${escapeHTML(status || "pending")}</span>`;
 }
 
 // LOGIN
-$("loginForm").addEventListener("submit",async e=>{
-  e.preventDefault();
+$("loginBtn").addEventListener("click", async () => {
+  const email = $("adminEmail").value.trim().toLowerCase();
+  const password = $("adminPassword").value;
 
-  const email=$("email").value.trim().toLowerCase();
-  const password=$("password").value;
+  if (!email || !password) {
+    setLoginMessage("Enter your email and password.", true);
+    return;
+  }
 
-  $("loginBtn").disabled=true;
-  $("loginBtn").textContent="Logging in...";
-  showMessage("message","");
+  if (email !== ADMIN_EMAIL) {
+    setLoginMessage("This email is not authorized as the admin account.", true);
+    return;
+  }
 
-  try{
-    const result=await signInWithEmailAndPassword(auth,email,password);
+  $("loginBtn").disabled = true;
+  $("loginBtn").textContent = "Signing in...";
 
-    if(!result.user.email || result.user.email.toLowerCase()!==ADMIN_EMAIL){
-      await signOut(auth);
-      throw new Error("This account is not the administrator account.");
-    }
-
-  }catch(error){
-    showMessage("message",error.message);
-  }finally{
-    $("loginBtn").disabled=false;
-    $("loginBtn").textContent="LOGIN";
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+  } catch (error) {
+    setLoginMessage("Login failed: " + error.message, true);
+  } finally {
+    $("loginBtn").disabled = false;
+    $("loginBtn").textContent = "Login to Admin";
   }
 });
 
-// AUTHENTICATION
-onAuthStateChanged(auth,async user=>{
-  if(!user){
-    currentUser=null;
-    $("loginPage").classList.remove("hidden");
+// AUTH CHECK
+onAuthStateChanged(auth, async user => {
+  currentAdmin = null;
+
+  if (!user) {
+    $("loginBox").classList.remove("hidden");
     $("dashboard").classList.add("hidden");
+    $("logoutBtn").classList.add("hidden");
     return;
   }
 
-  if(!user.email || user.email.toLowerCase()!==ADMIN_EMAIL){
+  if ((user.email || "").toLowerCase() !== ADMIN_EMAIL) {
     await signOut(auth);
-    showMessage("message","Access denied. Use the administrator account.");
+    setLoginMessage("Access denied. This account is not the administrator.", true);
     return;
   }
 
-  currentUser=user;
-  $("loginPage").classList.add("hidden");
-  $("dashboard").classList.remove("hidden");
+  if (!user.emailVerified) {
+    $("loginBox").classList.remove("hidden");
+    $("dashboard").classList.add("hidden");
+    $("logoutBtn").classList.add("hidden");
+    setLoginMessage("Your administrator email is not verified. Verify it in Firebase Authentication, then sign in again.", true);
+    await signOut(auth);
+    return;
+  }
 
-  await loadDashboard();
+  currentAdmin = user;
+  $("loginBox").classList.add("hidden");
+  $("dashboard").classList.remove("hidden");
+  $("logoutBtn").classList.remove("hidden");
+  $("adminAccount").textContent = user.email;
+
+  await loadAllData();
 });
 
 // LOGOUT
-$("logoutBtn").addEventListener("click",async()=>{
+$("logoutBtn").addEventListener("click", async () => {
   await signOut(auth);
 });
 
 // TABS
-document.querySelectorAll("[data-tab]").forEach(button=>{
-  button.addEventListener("click",()=>{
-    document.querySelectorAll("[data-tab]").forEach(b=>b.classList.remove("active"));
+document.querySelectorAll(".tabs button").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".tabs button").forEach(b => b.classList.remove("active"));
     button.classList.add("active");
-    document.querySelectorAll(".tabPage").forEach(p=>p.classList.add("hidden"));
+
+    document.querySelectorAll(".tabContent").forEach(section => section.classList.add("hidden"));
     $(button.dataset.tab).classList.remove("hidden");
+
+    hideMessage();
   });
 });
 
-// LOAD DASHBOARD
-async function loadDashboard(){
-  if(loading)return;
-  loading=true;
+// LOAD DATA
+async function loadAllData() {
+  if (!currentAdmin) return;
 
-  try{
-    showMessage("refreshMessage","Loading dashboard...");
+  hideMessage();
+  showMessage("Loading dashboard data...");
 
-    const [usersSnap,paymentsSnap,predictionsSnap]=await Promise.all([
-      getDocs(collection(db,"users")),
-      getDocs(collection(db,"payments")),
-      getDocs(collection(db,"predictions"))
+  try {
+    const [usersSnap, paymentsSnap, predictionsSnap] = await Promise.all([
+      getDocs(collection(db, "users")),
+      getDocs(collection(db, "payments")),
+      getDocs(collection(db, "predictions"))
     ]);
 
-    usersData=usersSnap.docs.map(d=>({id:d.id,...d.data()}));
-    paymentsData=paymentsSnap.docs.map(d=>({id:d.id,...d.data()}));
-    predictionsData=predictionsSnap.docs.map(d=>({id:d.id,...d.data()}));
+    allUsers = usersSnap.docs.map(d => ({ id:d.id, ...d.data() }));
+    allPayments = paymentsSnap.docs.map(d => ({ id:d.id, ...d.data() }));
+    allPredictions = predictionsSnap.docs.map(d => ({ id:d.id, ...d.data() }));
 
-    $("totalUsers").textContent=usersData.length;
-    $("totalPayments").textContent=paymentsData.length;
-    $("pendingPayments").textContent=paymentsData.filter(p=>p.status==="pending").length;
-    $("totalPredictions").textContent=predictionsData.length;
-
-    renderPayments();
+    renderOverview();
     renderUsers();
+    renderPayments();
     renderPredictions();
 
-    showMessage("refreshMessage","Dashboard updated successfully.");
-
-  }catch(error){
-    showMessage("refreshMessage","Database error: "+error.message);
-  }finally{
-    loading=false;
+    hideMessage();
+  } catch (error) {
+    showMessage("Could not load dashboard: " + error.message, true);
   }
 }
 
-$("refreshBtn").addEventListener("click",loadDashboard);
+// OVERVIEW
+function renderOverview() {
+  $("totalUsers").textContent = allUsers.length;
+  $("totalPayments").textContent = allPayments.length;
+
+  $("pendingPayments").textContent =
+    allPayments.filter(p => (p.status || "pending").toLowerCase() === "pending").length;
+
+  $("approvedPayments").textContent =
+    allPayments.filter(p => (p.status || "").toLowerCase() === "approved").length;
+
+  $("activeUsers").textContent =
+    allUsers.filter(u =>
+      u.subscriptionStatus === "active" &&
+      u.expiresAt &&
+      u.expiresAt.toMillis &&
+      u.expiresAt.toMillis() > Date.now()
+    ).length;
+
+  $("publishedPredictions").textContent =
+    allPredictions.filter(p => p.published === true).length;
+}
+
+// USERS
+function renderUsers() {
+  const search = $("userSearch").value.toLowerCase();
+
+  const users = allUsers.filter(u => {
+    const text = `${u.fullName || ""} ${u.email || ""} ${u.phone || ""} ${u.uid || ""}`.toLowerCase();
+    return text.includes(search);
+  });
+
+  $("usersTable").innerHTML = users.length ? users.map(u => `
+    <tr>
+      <td>${escapeHTML(u.fullName || "—")}</td>
+      <td>${escapeHTML(u.email || "—")}</td>
+      <td>${escapeHTML(u.phone || "—")}</td>
+      <td>${escapeHTML(u.plan || "—")}</td>
+      <td>${badge(u.subscriptionStatus || "inactive")}</td>
+      <td>${escapeHTML(formatDate(u.expiresAt))}</td>
+      <td class="small">${escapeHTML(u.uid || u.id)}</td>
+    </tr>
+  `).join("") : `<tr><td colspan="7" class="empty">No users found.</td></tr>`;
+}
+
+$("userSearch").addEventListener("input", renderUsers);
 
 // PAYMENTS
-function renderPayments(){
-  const list=$("paymentList");
+function renderPayments() {
+  const search = $("paymentSearch").value.toLowerCase();
 
-  if(!paymentsData.length){
-    list.textContent="No payment submissions found.";
-    return;
-  }
-
-  list.innerHTML=paymentsData.map(p=>`
-    <div class="item">
-      <h3>${escapeHTML(p.fullName||"Unknown User")}</h3>
-      <p>Email: ${escapeHTML(p.email)}</p>
-      <p>Plan: ${escapeHTML(p.plan)}</p>
-      <p>Amount: ₦${Number(p.amount||0).toLocaleString()}</p>
-      <p>Transaction reference: ${escapeHTML(p.transactionReference)}</p>
-      <p>Date: ${escapeHTML(p.paymentDate)}</p>
-      <p>Status: <span class="badge">${escapeHTML(p.status)}</span></p>
-      ${p.status==="pending"?`
-        <button class="primary" data-approve="${escapeHTML(p.id)}">Approve</button>
-        <button class="danger" data-reject="${escapeHTML(p.id)}">Reject</button>
-      `:""}
-    </div>
-  `).join("");
-
-  list.querySelectorAll("[data-approve]").forEach(b=>{
-    b.addEventListener("click",()=>approvePayment(b.dataset.approve));
+  const payments = allPayments.filter(p => {
+    const text = `${p.fullName || ""} ${p.email || ""} ${p.plan || ""} ${p.transactionReference || ""} ${p.uid || ""}`.toLowerCase();
+    return text.includes(search);
   });
 
-  list.querySelectorAll("[data-reject]").forEach(b=>{
-    b.addEventListener("click",()=>rejectPayment(b.dataset.reject));
+  $("paymentsTable").innerHTML = payments.length ? payments.map(p => `
+    <tr>
+      <td>
+        ${escapeHTML(p.fullName || "—")}<br>
+        <span class="small">${escapeHTML(p.email || "")}</span><br>
+        <span class="small">${escapeHTML(p.uid || "")}</span>
+      </td>
+      <td>${escapeHTML(p.plan || "—")}</td>
+      <td>₦${Number(p.amount || 0).toLocaleString()}</td>
+      <td>${escapeHTML(p.transactionReference || "—")}</td>
+      <td>${escapeHTML(formatDate(p.paymentDate || p.createdAt))}</td>
+      <td>${badge(p.status)}</td>
+      <td>
+        <div class="actions">
+          ${String(p.status || "pending").toLowerCase() === "pending" ? `
+            <button class="success" data-approve="${escapeHTML(p.id)}">Approve</button>
+            <button class="danger" data-reject="${escapeHTML(p.id)}">Reject</button>
+          ` : `<span class="small">No action</span>`}
+        </div>
+      </td>
+    </tr>
+  `).join("") : `<tr><td colspan="7" class="empty">No payments found.</td></tr>`;
+
+  document.querySelectorAll("[data-approve]").forEach(button => {
+    button.addEventListener("click", () => approvePayment(button.dataset.approve));
+  });
+
+  document.querySelectorAll("[data-reject]").forEach(button => {
+    button.addEventListener("click", () => rejectPayment(button.dataset.reject));
   });
 }
 
-// APPROVE PAYMENT
-async function approvePayment(paymentId){
-  const payment=paymentsData.find(p=>p.id===paymentId);
+$("paymentSearch").addEventListener("input", renderPayments);
 
-  if(!payment||payment.status!=="pending"){
-    alert("This payment is not pending.");
+// APPROVE PAYMENT AND ACTIVATE SUBSCRIPTION
+async function approvePayment(paymentId) {
+  if (!currentAdmin) return;
+
+  const payment = allPayments.find(p => p.id === paymentId);
+  if (!payment) return;
+
+  if (String(payment.status || "pending").toLowerCase() !== "pending") {
+    showMessage("This payment has already been processed.", true);
     return;
   }
 
-  if(!payment.uid){
-    alert("Payment has no user ID.");
+  const uid = payment.uid;
+  if (!uid) {
+    showMessage("This payment has no user UID. Cannot activate subscription.", true);
     return;
   }
 
-  const durations={Daily:1,Weekly:7,Monthly:30,VIP:30};
-  const days=durations[payment.plan];
+  const durations = {
+    Daily: 1,
+    Weekly: 7,
+    Monthly: 30,
+    VIP: 30
+  };
 
-  if(!days){
-    alert("Unknown subscription plan.");
+  const days = durations[payment.plan];
+  if (!days) {
+    showMessage("Unknown subscription plan: " + payment.plan, true);
     return;
   }
 
-  if(!confirm("Approve payment and activate subscription?"))return;
+  if (!confirm(`Approve ₦${Number(payment.amount || 0).toLocaleString()} payment for ${payment.fullName || payment.email || uid} and activate the ${payment.plan} plan?`)) {
+    return;
+  }
 
-  try{
-    const userRef=doc(db,"users",payment.uid);
-    const paymentRef=doc(db,"payments",paymentId);
-    const existingUser=usersData.find(u=>u.id===payment.uid);
+  try {
+    showMessage("Processing payment approval...");
 
-    if(!existingUser){
-      throw new Error("User account not found. Refresh and check the account.");
+    const userRef = doc(db, "users", uid);
+    const paymentRef = doc(db, "payments", paymentId);
+
+    const userSnap = await getDoc(userRef);
+
+    if (!userSnap.exists()) {
+      throw new Error("User account was not found. The payment UID does not match an existing users document.");
     }
 
-    let expiry=new Date();
-    const oldExpiry=existingUser.expiresAt?.toDate
-      ?existingUser.expiresAt.toDate():null;
+    const userData = userSnap.data();
 
-    if(existingUser.subscriptionStatus==="active"&&oldExpiry&&oldExpiry>expiry){
-      expiry=oldExpiry;
+    let startDate = new Date();
+    if (
+      userData.subscriptionStatus === "active" &&
+      userData.expiresAt &&
+      userData.expiresAt.toDate
+    ) {
+      const existingExpiry = userData.expiresAt.toDate();
+      if (existingExpiry > startDate) startDate = existingExpiry;
     }
 
-    expiry.setDate(expiry.getDate()+days);
+    const expiryDate = new Date(startDate);
+    expiryDate.setDate(expiryDate.getDate() + days);
 
-    const batch=writeBatch(db);
+    const batch = writeBatch(db);
 
-    batch.update(userRef,{
-      subscriptionStatus:"active",
-      plan:payment.plan,
-      expiresAt:Timestamp.fromDate(expiry)
+    batch.update(userRef, {
+      subscriptionStatus: "active",
+      plan: payment.plan,
+      expiresAt: Timestamp.fromDate(expiryDate),
+      updatedAt: serverTimestamp()
     });
 
-    batch.update(paymentRef,{
-      status:"approved",
-      approvedAt:serverTimestamp(),
-      approvedBy:currentUser.uid
+    batch.update(paymentRef, {
+      status: "approved",
+      approvedAt: serverTimestamp(),
+      approvedBy: currentAdmin.email
     });
 
     await batch.commit();
 
-    alert("Payment approved and subscription activated.");
-    await loadDashboard();
+    showMessage(`Payment approved. ${payment.plan} subscription activated. Expiry: ${expiryDate.toLocaleString()}`);
+    await loadAllData();
 
-  }catch(error){
-    alert("Approval failed: "+error.message);
+  } catch (error) {
+    showMessage("Approval failed: " + error.message, true);
   }
 }
 
 // REJECT PAYMENT
-async function rejectPayment(paymentId){
-  if(!confirm("Reject this payment?"))return;
+async function rejectPayment(paymentId) {
+  if (!currentAdmin) return;
 
-  try{
-    await updateDoc(doc(db,"payments",paymentId),{
-      status:"rejected",
-      rejectedAt:serverTimestamp(),
-      rejectedBy:currentUser.uid
-    });
+  const payment = allPayments.find(p => p.id === paymentId);
+  if (!payment) return;
 
-    alert("Payment rejected.");
-    await loadDashboard();
-
-  }catch(error){
-    alert("Rejection failed: "+error.message);
-  }
-}
-
-// USERS
-function renderUsers(){
-  const list=$("userList");
-
-  if(!usersData.length){
-    list.textContent="No registered users found.";
+  if (String(payment.status || "pending").toLowerCase() !== "pending") {
+    showMessage("This payment has already been processed.", true);
     return;
   }
 
-  list.innerHTML=usersData.map(u=>`
-    <div class="item">
-      <h3>${escapeHTML(u.fullName||"No name")}</h3>
-      <p>Email: ${escapeHTML(u.email)}</p>
-      <p>Phone: ${escapeHTML(u.phone)}</p>
-      <p>Subscription: ${escapeHTML(u.subscriptionStatus||"inactive")}</p>
-      <p>Plan: ${escapeHTML(u.plan||"None")}</p>
-      <p>Expires: ${escapeHTML(dateText(u.expiresAt))}</p>
-      <p class="small">User ID: ${escapeHTML(u.id)}</p>
-    </div>
-  `).join("");
+  if (!confirm("Are you sure you want to reject this payment?")) return;
+
+  try {
+    await updateDoc(doc(db, "payments", paymentId), {
+      status: "rejected",
+      rejectedAt: serverTimestamp(),
+      rejectedBy: currentAdmin.email
+    });
+
+    showMessage("Payment rejected.");
+    await loadAllData();
+
+  } catch (error) {
+    showMessage("Could not reject payment: " + error.message, true);
+  }
 }
 
 // PREDICTIONS
-function renderPredictions(){
-  const list=$("predictionList");
+function renderPredictions() {
+  $("predictionsTable").innerHTML = allPredictions.length ? allPredictions.map(p => `
+    <tr>
+      <td>${escapeHTML(p.match || "—")}</td>
+      <td>${escapeHTML(p.league || "—")}</td>
+      <td>${escapeHTML(p.prediction || p.selection || "—")}</td>
+      <td>${escapeHTML(p.odds || "—")}</td>
+      <td>${escapeHTML(p.type || "standard")}</td>
+      <td>${p.published ? badge("published") : badge("unpublished")}</td>
+      <td>
+        <div class="actions">
+          <button class="primary" data-edit="${escapeHTML(p.id)}">Edit</button>
+          <button class="secondary" data-toggle="${escapeHTML(p.id)}">${p.published ? "Unpublish" : "Publish"}</button>
+          <button class="danger" data-delete="${escapeHTML(p.id)}">Delete</button>
+        </div>
+      </td>
+    </tr>
+  `).join("") : `<tr><td colspan="7" class="empty">No predictions have been added.</td></tr>`;
 
-  if(!predictionsData.length){
-    list.textContent="No predictions found.";
-    return;
-  }
-
-  list.innerHTML=predictionsData.map(p=>`
-    <div class="item">
-      <h3>${escapeHTML(p.match)}</h3>
-      <p>League: ${escapeHTML(p.league)}</p>
-      <p>Selection: ${escapeHTML(p.selection)}</p>
-      <p>Odds: ${escapeHTML(p.odds||"Not provided")}</p>
-      <p>Type: ${escapeHTML(p.type)}</p>
-      <p>Status: ${p.published?"Published":"Unpublished"}</p>
-      <button class="secondary" data-toggle="${escapeHTML(p.id)}">
-        ${p.published?"Unpublish":"Publish"}
-      </button>
-      <button class="danger" data-delete="${escapeHTML(p.id)}">Delete</button>
-    </div>
-  `).join("");
-
-  list.querySelectorAll("[data-toggle]").forEach(b=>{
-    b.addEventListener("click",()=>togglePrediction(b.dataset.toggle));
+  document.querySelectorAll("[data-edit]").forEach(button => {
+    button.addEventListener("click", () => editPrediction(button.dataset.edit));
   });
 
-  list.querySelectorAll("[data-delete]").forEach(b=>{
-    b.addEventListener("click",()=>deletePrediction(b.dataset.delete));
+  document.querySelectorAll("[data-toggle]").forEach(button => {
+    button.addEventListener("click", () => togglePrediction(button.dataset.toggle));
+  });
+
+  document.querySelectorAll("[data-delete]").forEach(button => {
+    button.addEventListener("click", () => deletePrediction(button.dataset.delete));
   });
 }
 
-// PUBLISH PREDICTION
-$("predictionForm").addEventListener("submit",async e=>{
-  e.preventDefault();
+// EDIT PREDICTION
+function editPrediction(id) {
+  const p = allPredictions.find(item => item.id === id);
+  if (!p) return;
 
-  try{
-    await addDoc(collection(db,"predictions"),{
-      match:$("match").value.trim(),
-      league:$("league").value.trim(),
-      type:$("predictionType").value,
-      selection:$("selection").value.trim(),
-      odds:$("odds").value.trim(),
-      matchDate:$("matchDate").value,
-      note:$("predictionNote").value.trim(),
-      published:true,
-      createdAt:serverTimestamp(),
-      createdBy:currentUser.uid
-    });
+  $("editingPredictionId").value = id;
+  $("match").value = p.match || "";
+  $("league").value = p.league || "";
+  $("prediction").value = p.prediction || p.selection || "";
+  $("odds").value = p.odds || "";
+  $("predictionType").value = p.type || "standard";
+  $("note").value = p.note || "";
+  $("publishImmediately").checked = p.published === true;
 
-    $("predictionForm").reset();
-    showMessage("publishMessage","Prediction published successfully.");
-    await loadDashboard();
-
-  }catch(error){
-    showMessage("publishMessage","Publishing failed: "+error.message);
+  let dateValue = p.matchDate || p.date;
+  if (dateValue && dateValue.toDate) {
+    dateValue = dateValue.toDate();
+  } else if (dateValue) {
+    dateValue = new Date(dateValue);
   }
-});
 
-// PUBLISH OR UNPUBLISH
-async function togglePrediction(id){
-  const prediction=predictionsData.find(p=>p.id===id);
-  if(!prediction)return;
+  $("matchDate").value = dateValue && !isNaN(dateValue.getTime())
+    ? new Date(dateValue.getTime() - dateValue.getTimezoneOffset() * 60000).toISOString().slice(0,16)
+    : "";
 
-  try{
-    await updateDoc(doc(db,"predictions",id),{
-      published:!prediction.published
+  $("predictionFormTitle").textContent = "Edit Prediction";
+  $("savePredictionBtn").textContent = "Save Changes";
+  $("cancelEditBtn").classList.remove("hidden");
+
+  document.querySelectorAll(".tabs button").forEach(b => b.classList.remove("active"));
+  document.querySelector('[data-tab="publish"]').classList.add("active");
+
+  document.querySelectorAll(".tabContent").forEach(section => section.classList.add("hidden"));
+  $("publish").classList.remove("hidden");
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+// TOGGLE PUBLISH STATUS
+async function togglePrediction(id) {
+  const p = allPredictions.find(item => item.id === id);
+  if (!p) return;
+
+  try {
+    await updateDoc(doc(db, "predictions", id), {
+      published: !p.published,
+      updatedAt: serverTimestamp()
     });
-    await loadDashboard();
-  }catch(error){
-    alert("Update failed: "+error.message);
+
+    showMessage(p.published ? "Prediction unpublished." : "Prediction published.");
+    await loadAllData();
+
+  } catch (error) {
+    showMessage("Could not update prediction: " + error.message, true);
   }
 }
 
 // DELETE PREDICTION
-async function deletePrediction(id){
-  if(!confirm("Permanently delete this prediction?"))return;
+async function deletePrediction(id) {
+  if (!confirm("Permanently delete this prediction?")) return;
 
-  try{
-    await deleteDoc(doc(db,"predictions",id));
-    alert("Prediction deleted.");
-    await loadDashboard();
-  }catch(error){
-    alert("Delete failed: "+error.message);
+  try {
+    await deleteDoc(doc(db, "predictions", id));
+    showMessage("Prediction deleted.");
+    await loadAllData();
+
+  } catch (error) {
+    showMessage("Could not delete prediction: " + error.message, true);
   }
 }
+
+// RESET PREDICTION FORM
+function resetPredictionForm() {
+  $("predictionForm").reset();
+  $("editingPredictionId").value = "";
+  $("predictionFormTitle").textContent = "Publish New Prediction";
+  $("savePredictionBtn").textContent = "Publish Prediction";
+  $("cancelEditBtn").classList.add("hidden");
+  $("publishImmediately").checked = true;
+}
+
+$("cancelEditBtn").addEventListener("click", resetPredictionForm);
+
+// CREATE OR UPDATE PREDICTION
+$("predictionForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  if (!currentAdmin) return;
+
+  const id = $("editingPredictionId").value;
+
+  const match = $("match").value.trim();
+  const league = $("league").value.trim();
+  const prediction = $("prediction").value.trim();
+  const odds = $("odds").value.trim();
+  const type = $("predictionType").value;
+  const note = $("note").value.trim();
+  const published = $("publishImmediately").checked;
+  const dateInput = $("matchDate").value;
+
+  if (!match || !league || !prediction) {
+    showMessage("Please fill in the match, league and prediction.", true);
+    return;
+  }
+
+  const data = {
+    match,
+    league,
+    prediction,
+    selection: prediction,
+    odds,
+    type,
+    note,
+    published,
+    updatedAt: serverTimestamp()
+  };
+
+  if (dateInput) {
+    data.matchDate = Timestamp.fromDate(new Date(dateInput));
+  }
+
+  $("savePredictionBtn").disabled = true;
+
+  try {
+    if (id) {
+      await updateDoc(doc(db, "predictions", id), data);
+      showMessage("Prediction updated successfully.");
+    } else {
+      data.createdAt = serverTimestamp();
+      await addDoc(collection(db, "predictions"), data);
+      showMessage("Prediction added successfully.");
+    }
+
+    resetPredictionForm();
+    await loadAllData();
+
+  } catch (error) {
+    showMessage("Could not save prediction: " + error.message, true);
+  } finally {
+    $("savePredictionBtn").disabled = false;
+  }
+});
+
 </script></body>
-           </html>
+  </html>
