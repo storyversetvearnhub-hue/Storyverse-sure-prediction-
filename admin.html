@@ -2,622 +2,105 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#071b16">
-<title>SureBet Arena Admin</title><style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#071b16;color:#f3fff8;min-height:100vh}
-header{background:#0d2c22;padding:17px 15px;border-bottom:1px solid #245541;position:sticky;top:0;z-index:5}
-header h2{color:#48e39a;font-size:21px}
-header p{font-size:12px;color:#b4cabe;margin-top:4px}
-.container{max-width:1050px;margin:auto;padding:15px}
-.card{background:#10291f;border:1px solid #245541;border-radius:13px;padding:16px;margin-bottom:15px}
-h3{color:#48e39a;margin-bottom:13px;font-size:17px}
-input,select,textarea{width:100%;padding:13px;margin:6px 0 12px;background:#071b16;border:1px solid #32644c;border-radius:8px;color:white;font-size:14px}
-textarea{min-height:85px;resize:vertical}
-button{border:0;border-radius:8px;padding:11px 14px;font-weight:bold;cursor:pointer;margin:4px 3px 4px 0}
-button:disabled{opacity:.5}
-.primary{background:#21c77a;color:#062217}
-.danger{background:#d94343;color:white}
-.secondary{background:#294b3a;color:white}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.stat{background:#071b16;border:1px solid #245541;padding:13px;border-radius:10px}
-.stat strong{display:block;font-size:23px;color:#48e39a;margin-top:5px}
-.small{font-size:12px;color:#b7cabe;line-height:1.6}
-.item{border:1px solid #32644c;border-radius:10px;padding:13px;margin:10px 0;background:#0a2119;overflow-wrap:anywhere}
-.item p{font-size:13px;line-height:1.7;margin:5px 0}
-.badge{display:inline-block;padding:4px 8px;border-radius:5px;font-size:11px;background:#294b3a;margin:4px 0}
-.pending{background:#72531d}
-.approved{background:#17633e}
-.rejected{background:#762d2d}
-.hidden{display:none!important}
-.empty{color:#a9c4b4;text-align:center;padding:20px;font-size:13px}
-nav{display:flex;gap:7px;overflow-x:auto;padding:12px 0}
-nav button{white-space:nowrap;background:#183b2c;color:white}
-nav button.active{background:#21c77a;color:#062217}
-.notice{padding:12px;background:#183b2c;border-radius:8px;margin:10px 0;font-size:13px;line-height:1.6}
-label{font-size:13px;color:#c6e5d2}
-@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}}
-</style></head><body><header>
-<h2>⚽ SUREBET ARENA</h2>
-<p>Administrator Dashboard</p>
-</header><div class="container"><!-- ADMIN LOGIN --><section id="loginSection" class="card">
-<h3>Admin Login</h3>
-<p class="small">Login with your registered administrator account.</p><label>Admin Email</label>
-<input id="loginEmail" type="email"
-value="storyverseinternational@gmail.com"
-autocomplete="username">
-
-<label>Password</label>
-<input id="loginPassword" type="password"
-placeholder="Enter your Firebase password"
-autocomplete="current-password">
-
-<button class="primary" id="loginBtn">LOGIN TO ADMIN</button>
-
-<p id="loginMessage" class="small"></p>
-</section><!-- ADMIN DASHBOARD --><section id="adminPanel" class="hidden"><div class="card">
-<h3>Welcome, Administrator</h3><div class="grid">
-<div class="stat">Registered Users<strong id="userCount">0</strong></div>
-<div class="stat">Pending Payments<strong id="pendingCount">0</strong></div>
-<div class="stat">Approved Payments<strong id="approvedCount">0</strong></div>
-<div class="stat">Predictions<strong id="predictionCount">0</strong></div>
-</div><button class="danger" id="logoutBtn">Logout</button>
-<button class="secondary" id="refreshBtn">Refresh Dashboard</button>
-
-</div><nav>
-<button class="active" data-tab="overview">Overview</button>
-<button data-tab="payments">Payments</button>
-<button data-tab="users">Users</button>
-<button data-tab="predictions">Predictions</button>
-<button data-tab="publish">Publish</button>
-</nav><div id="overviewTab" class="tab">
-<div class="card">
-<h3>Admin Instructions</h3>
-<div class="notice">
-Check that money has arrived in your OPay account before approving a payment. Approval activates the user's subscription automatically.
-</div>
-<p class="small">
-Daily: 1 day<br>
-Weekly: 7 days<br>
-Monthly: 30 days<br>
-VIP: 30 days
-</p>
-</div>
-</div><div id="paymentsTab" class="tab hidden">
-<div class="card">
-<h3>Payment Records</h3>
-<select id="paymentFilter">
-<option value="all">All Payments</option>
-<option value="pending">Pending</option>
-<option value="approved">Approved</option>
-<option value="rejected">Rejected</option>
-</select>
-<div id="paymentsList"><p class="empty">Loading payments...</p></div>
-</div>
-</div><div id="usersTab" class="tab hidden">
-<div class="card">
-<h3>Registered Users</h3>
-<input id="userSearch" placeholder="Search name, email or phone">
-<div id="usersList"><p class="empty">Loading users...</p></div>
-</div>
-</div><div id="predictionsTab" class="tab hidden">
-<div class="card">
-<h3>Published Predictions</h3>
-<div id="predictionsList"><p class="empty">Loading predictions...</p></div>
-</div>
-</div><div id="publishTab" class="tab hidden">
-<div class="card">
-<h3>Publish New Prediction</h3><label>Prediction Category</label>
-<select id="predictionType">
-
-<option value="standard">Standard Prediction</option>
-<option value="vip">VIP Prediction</option>
-</select><label>Match</label>
-<input id="matchName" placeholder="Team A vs Team B">
-
-<label>League</label>
-<input id="leagueName" placeholder="Premier League">
-
-<label>Prediction</label>
-<input id="predictionPick" placeholder="Home Win">
-
-<label>Odds (optional)</label>
-<input id="predictionOdds" placeholder="1.85">
-
-<label>Match Date and Time (optional)</label>
-<input id="matchDate" type="datetime-local">
-
-<label>Additional Information</label>
-
-<textarea id="predictionInfo" placeholder="Additional details"></textarea><button class="primary" id="publishBtn">Publish Prediction</button>
-
-<p id="publishMessage" class="small"></p>
-</div>
-</div></section>
+<title>SureBet Arena Admin Login</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#101827;
+  color:white;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.box{
+  width:100%;
+  max-width:400px;
+  background:#1d293b;
+  padding:28px;
+  border-radius:15px;
+}
+h2{text-align:center;color:#36d399}
+p{text-align:center;color:#cbd5e1}
+input,button{
+  width:100%;
+  padding:14px;
+  margin-top:14px;
+  border-radius:8px;
+  border:none;
+  font-size:16px;
+}
+input{background:#f1f5f9;color:#111}
+button{
+  background:#10b981;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+}
+#message{
+  text-align:center;
+  margin-top:15px;
+  font-size:14px;
+  overflow-wrap:anywhere;
+}
+</style>
+</head>
+<body><div class="box">
+  <h2>SureBet Arena</h2>
+  <p>Admin Dashboard Login</p>  <form id="loginForm">
+    <input type="email" id="email" placeholder="Registered email" required>
+    <input type="password" id="password" placeholder="Password" required>
+    <button type="submit" id="loginBtn">LOGIN</button>
+  </form>  <div id="message"></div>
 </div><script type="module">
-
-import {initializeApp}
-from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
-
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 import {
-getAuth,
-signInWithEmailAndPassword,
-signOut,
-onAuthStateChanged
+  getAuth,
+  signInWithEmailAndPassword
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
-import {
-getFirestore,
-collection,
-doc,
-getDoc,
-getDocs,
-runTransaction,
-updateDoc,
-deleteDoc,
-addDoc,
-serverTimestamp,
-Timestamp
-} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
-
 const firebaseConfig = {
-apiKey: "AIzaSyAZI3slfdnh_5h_Bl4IvnBQWq2KMaOPPec",
-authDomain: "storyverse-sure-prediction.firebaseapp.com",
-databaseURL: "https://storyverse-sure-prediction-default-rtdb.firebaseio.com",
-projectId: "storyverse-sure-prediction",
-storageBucket: "storyverse-sure-prediction.firebasestorage.app",
-messagingSenderId: "277810608816",
-appId: "1:277810608816:web:48a27a911f3da4a4181975",
-measurementId: "G-7Q6EP35FV3"
+  apiKey: "AIzaSyAZI3slfdnh_5h_Bl4IvnBQWq2KMaOPPec",
+  authDomain: "storyverse-sure-prediction.firebaseapp.com",
+  databaseURL: "https://storyverse-sure-prediction-default-rtdb.firebaseio.com",
+  projectId: "storyverse-sure-prediction",
+  storageBucket: "storyverse-sure-prediction.firebasestorage.app",
+  messagingSenderId: "277810608816",
+  appId: "1:277810608816:web:48a27a911f3da4a4181975",
+  measurementId: "G-7Q6EP35FV3"
 };
 
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const db=getFirestore(app);
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
 
-let currentAdmin=null;
-let allUsers=[];
-let allPayments=[];
+document.getElementById("loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
 
-const $=id=>document.getElementById(id);
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const message = document.getElementById("message");
+  const button = document.getElementById("loginBtn");
 
-function safe(value){
-return String(value??"").replace(/[&<>"']/g,c=>({
-"&":"&amp;",
-"<":"&lt;",
-">":"&gt;",
-'"':"&quot;",
-"'":"&#39;"
-})[c]);
-}
+  button.disabled = true;
+  button.textContent = "PLEASE WAIT...";
+  message.textContent = "";
 
-function requireAdmin(){
-if(!currentAdmin) throw new Error("Admin login required.");
-}
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
 
-function dateValue(value){
-if(!value)return 0;
-if(value.toDate)return value.toDate().getTime();
-const d=new Date(value);
-return isNaN(d.getTime())?0:d.getTime();
-}
+    message.textContent = "Login successful. Opening dashboard...";
 
-function formatDate(value){
-if(!value)return "Not available";
-const d=value.toDate?value.toDate():new Date(value);
-return isNaN(d.getTime())?"Not available":d.toLocaleString();
-}
+    window.location.href = "dashboard.html";
 
-/* LOGIN */
-
-$("loginBtn").addEventListener("click",async()=>{
-const email=$("loginEmail").value.trim();
-const password=$("loginPassword").value;
-
-if(!email||!password){
-$("loginMessage").textContent="Enter your email and password.";
-return;
-}
-
-$("loginBtn").disabled=true;
-$("loginMessage").textContent="Signing in...";
-
-try{
-await signInWithEmailAndPassword(auth,email,password);
-}catch(error){
-$("loginMessage").textContent=error.message;
-$("loginBtn").disabled=false;
-}
+  } catch (error) {
+    message.textContent = error.message;
+  } finally {
+    button.disabled = false;
+    button.textContent = "LOGIN";
+  }
 });
-
-/* AUTHENTICATION AND ADMIN VERIFICATION */
-
-onAuthStateChanged(auth,async user=>{
-if(!user){
-currentAdmin=null;
-$("loginSection").classList.remove("hidden");
-$("adminPanel").classList.add("hidden");
-$("loginBtn").disabled=false;
-return;
-}
-
-try{
-const adminSnap=await getDoc(doc(db,"admins",user.uid));
-
-if(!adminSnap.exists()){
-await signOut(auth);
-$("loginMessage").textContent="Access denied. This account is not registered as an admin.";
-return;
-}
-
-currentAdmin=user;
-$("loginSection").classList.add("hidden");
-$("adminPanel").classList.remove("hidden");
-
-await refreshAll();
-
-}catch(error){
-$("loginMessage").textContent="Admin verification failed: "+error.message;
-await signOut(auth);
-}
-});
-
-$("logoutBtn").addEventListener("click",()=>signOut(auth));
-
-/* NAVIGATION */
-
-document.querySelectorAll("nav button").forEach(button=>{
-button.addEventListener("click",()=>{
-const tab=button.dataset.tab;
-
-document.querySelectorAll(".tab").forEach(el=>el.classList.add("hidden"));
-$(tab+"Tab").classList.remove("hidden");
-
-document.querySelectorAll("nav button").forEach(el=>el.classList.remove("active"));
-button.classList.add("active");
-
-if(tab==="payments")loadPayments();
-if(tab==="users")loadUsers();
-if(tab==="predictions")loadPredictions();
-});
-});
-
-$("refreshBtn").addEventListener("click",refreshAll);
-$("paymentFilter").addEventListener("change",loadPayments);
-$("userSearch").addEventListener("input",renderUsers);
-
-async function refreshAll(){
-try{
-requireAdmin();
-await Promise.all([loadPayments(),loadUsers(),loadPredictions()]);
-}catch(error){
-alert(error.message);
-}
-}
-
-/* PAYMENTS */
-
-async function loadPayments(){
-try{
-requireAdmin();
-
-const snap=await getDocs(collection(db,"payments"));
-allPayments=snap.docs.map(d=>({id:d.id,...d.data()}));
-
-$("pendingCount").textContent=allPayments.filter(p=>p.status==="pending").length;
-$("approvedCount").textContent=allPayments.filter(p=>p.status==="approved").length;
-
-const filter=$("paymentFilter").value;
-const records=allPayments
-.filter(p=>filter==="all"||p.status===filter)
-.sort((a,b)=>dateValue(b.createdAt)-dateValue(a.createdAt));
-
-if(!records.length){
-$("paymentsList").innerHTML='<p class="empty">No payment records found.</p>';
-return;
-}
-
-$("paymentsList").innerHTML=records.map(p=>`
-<div class="item">
-<span class="badge ${safe(p.status)}">${safe(p.status||"unknown").toUpperCase()}</span>
-<p><b>Name:</b> ${safe(p.fullName)}</p>
-<p><b>Email:</b> ${safe(p.email)}</p>
-<p><b>Plan:</b> ${safe(p.plan)}</p>
-<p><b>Amount:</b> ₦${Number(p.amount||0).toLocaleString("en-NG")}</p>
-<p><b>Transaction Reference:</b> ${safe(p.transactionReference)}</p>
-<p><b>Payment Date:</b> ${safe(p.paymentDate)}</p>
-<p><b>Description:</b> ${safe(p.description||"None")}</p>
-<p><b>User UID:</b> ${safe(p.uid)}</p>
-<p><b>Submitted:</b> ${formatDate(p.createdAt)}</p>
-
-${p.status==="pending"?`
-<button class="primary" data-approve="${safe(p.id)}">Approve Payment</button>
-<button class="danger" data-reject="${safe(p.id)}">Reject</button>
-`:""}
-</div>
-`).join("");
-
-document.querySelectorAll("[data-approve]").forEach(btn=>{
-btn.addEventListener("click",()=>approvePayment(btn.dataset.approve));
-});
-
-document.querySelectorAll("[data-reject]").forEach(btn=>{
-btn.addEventListener("click",()=>rejectPayment(btn.dataset.reject));
-});
-
-}catch(error){
-$("paymentsList").innerHTML=`<p class="empty">${safe(error.message)}</p>`;
-}
-}
-
-/* AUTOMATIC SUBSCRIPTION ACTIVATION */
-
-async function approvePayment(paymentId){
-
-if(!confirm("Have you confirmed this payment in your OPay account? Approve and activate subscription?"))return;
-
-try{
-requireAdmin();
-
-await runTransaction(db,async transaction=>{
-
-const paymentRef=doc(db,"payments",paymentId);
-const paymentSnap=await transaction.get(paymentRef);
-
-if(!paymentSnap.exists())throw new Error("Payment record not found.");
-
-const payment=paymentSnap.data();
-
-if(payment.status!=="pending"){
-throw new Error("This payment has already been processed.");
-}
-
-const userRef=doc(db,"users",payment.uid);
-const userSnap=await transaction.get(userRef);
-
-if(!userSnap.exists())throw new Error("User account not found.");
-
-const user=userSnap.data();
-
-const durations={
-Daily:1,
-Weekly:7,
-Monthly:30,
-VIP:30
-};
-
-const days=durations[payment.plan];
-
-if(!days)throw new Error("Invalid subscription plan.");
-
-const now=new Date();
-let startDate=now;
-
-if(user.subscriptionStatus==="active"&&user.expiresAt){
-const oldExpiry=user.expiresAt.toDate();
-
-if(oldExpiry>now)startDate=oldExpiry;
-}
-
-const expiryDate=new Date(startDate);
-expiryDate.setDate(expiryDate.getDate()+days);
-
-transaction.update(paymentRef,{
-status:"approved",
-approvedAt:Timestamp.now(),
-approvedBy:currentAdmin.uid
-});
-
-transaction.update(userRef,{
-subscriptionStatus:"active",
-plan:payment.plan,
-expiresAt:Timestamp.fromDate(expiryDate)
-});
-
-});
-
-alert("Payment approved! Subscription activated successfully.");
-await refreshAll();
-
-}catch(error){
-console.error(error);
-alert("Approval failed: "+error.message);
-}
-}
-
-/* REJECT PAYMENT */
-
-async function rejectPayment(paymentId){
-
-if(!confirm("Reject this payment?"))return;
-
-try{
-requireAdmin();
-
-const ref=doc(db,"payments",paymentId);
-const snap=await getDoc(ref);
-
-if(!snap.exists())throw new Error("Payment not found.");
-if(snap.data().status!=="pending")throw new Error("Payment already processed.");
-
-await updateDoc(ref,{
-status:"rejected",
-rejectedAt:serverTimestamp(),
-rejectedBy:currentAdmin.uid
-});
-
-alert("Payment rejected.");
-await refreshAll();
-
-}catch(error){
-alert("Rejection failed: "+error.message);
-}
-}
-
-/* USERS */
-
-async function loadUsers(){
-try{
-requireAdmin();
-
-const snap=await getDocs(collection(db,"users"));
-allUsers=snap.docs.map(d=>({id:d.id,...d.data()}));
-
-$("userCount").textContent=allUsers.length;
-renderUsers();
-
-}catch(error){
-$("usersList").innerHTML=`<p class="empty">${safe(error.message)}</p>`;
-}
-}
-
-function renderUsers(){
-const search=$("userSearch").value.toLowerCase().trim();
-
-const records=allUsers.filter(u=>
-[u.fullName,u.email,u.phone,u.uid]
-.some(v=>String(v||"").toLowerCase().includes(search))
-);
-
-if(!records.length){
-$("usersList").innerHTML='<p class="empty">No users found.</p>';
-return;
-}
-
-$("usersList").innerHTML=records.map(u=>`
-<div class="item">
-<p><b>Name:</b> ${safe(u.fullName)}</p>
-<p><b>Email:</b> ${safe(u.email)}</p>
-<p><b>Phone:</b> ${safe(u.phone)}</p>
-<p><b>UID:</b> ${safe(u.uid||u.id)}</p>
-<p><b>Subscription:</b> ${safe(u.subscriptionStatus||"inactive")}</p>
-<p><b>Plan:</b> ${safe(u.plan||"None")}</p>
-<p><b>Expires:</b> ${formatDate(u.expiresAt)}</p>
-</div>
-`).join("");
-}
-
-/* PREDICTIONS */
-
-async function loadPredictions(){
-try{
-requireAdmin();
-
-const snap=await getDocs(collection(db,"predictions"));
-const records=snap.docs.map(d=>({id:d.id,...d.data()}));
-
-$("predictionCount").textContent=records.length;
-
-if(!records.length){
-$("predictionsList").innerHTML='<p class="empty">No predictions published.</p>';
-return;
-}
-
-$("predictionsList").innerHTML=records.map(p=>`
-<div class="item">
-<span class="badge">${safe(p.type||"standard").toUpperCase()}</span>
-<p><b>Match:</b> ${safe(p.match)}</p>
-<p><b>League:</b> ${safe(p.league||"Not specified")}</p>
-<p><b>Prediction:</b> ${safe(p.prediction)}</p>
-<p><b>Odds:</b> ${safe(p.odds||"Not specified")}</p>
-<p><b>Match date:</b> ${safe(p.matchDate||"Not specified")}</p>
-<p><b>Status:</b> ${p.published?"Published":"Unpublished"}</p>
-<button class="secondary" data-toggle="${safe(p.id)}" data-value="${!p.published}">
-${p.published?"Unpublish":"Publish"}
-</button>
-<button class="danger" data-delete="${safe(p.id)}">Delete</button>
-</div>
-`).join("");
-
-document.querySelectorAll("[data-toggle]").forEach(btn=>{
-btn.addEventListener("click",()=>togglePrediction(btn.dataset.toggle,btn.dataset.value==="true"));
-});
-
-document.querySelectorAll("[data-delete]").forEach(btn=>{
-btn.addEventListener("click",()=>deletePrediction(btn.dataset.delete));
-});
-
-}catch(error){
-$("predictionsList").innerHTML=`<p class="empty">${safe(error.message)}</p>`;
-}
-}
-
-/* PUBLISH PREDICTION */
-
-$("publishBtn").addEventListener("click",publishPrediction);
-
-async function publishPrediction(){
-
-try{
-requireAdmin();
-
-const match=$("matchName").value.trim();
-const league=$("leagueName").value.trim();
-const prediction=$("predictionPick").value.trim();
-const type=$("predictionType").value;
-const odds=$("predictionOdds").value.trim();
-const matchDate=$("matchDate").value;
-const info=$("predictionInfo").value.trim();
-
-if(!match||!prediction){
-alert("Enter the match and prediction.");
-return;
-}
-
-await addDoc(collection(db,"predictions"),{
-match,
-league,
-prediction,
-type,
-odds,
-matchDate,
-info,
-published:true,
-createdAt:serverTimestamp(),
-createdBy:currentAdmin.uid
-});
-
-$("matchName").value="";
-$("leagueName").value="";
-$("predictionPick").value="";
-$("predictionOdds").value="";
-$("matchDate").value="";
-$("predictionInfo").value="";
-
-$("publishMessage").textContent="Prediction published successfully.";
-
-await loadPredictions();
-
-}catch(error){
-$("publishMessage").textContent="Error: "+error.message;
-}
-}
-
-/* PUBLISH / UNPUBLISH EXISTING PREDICTION */
-
-async function togglePrediction(id,published){
-try{
-requireAdmin();
-await updateDoc(doc(db,"predictions",id),{published});
-await loadPredictions();
-}catch(error){
-alert("Update failed: "+error.message);
-}
-}
-
-/* DELETE PREDICTION */
-
-async function deletePrediction(id){
-if(!confirm("Permanently delete this prediction?"))return;
-
-try{
-requireAdmin();
-await deleteDoc(doc(db,"predictions",id));
-await loadPredictions();
-}catch(error){
-alert("Delete failed: "+error.message);
-}
-}
-
 </script></body>
-  </html>
+</html>
