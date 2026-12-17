@@ -3,10 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101827">
+<meta name="theme-color" content="#071b16">
 <title>SureBet Arena</title>
 
 <style>
+:root {
+    --bg: #071b16;
+    --card: #102820;
+    --card2: #16372b;
+    --green: #20d47b;
+    --green2: #0eaa60;
+    --white: #ffffff;
+    --muted: #a8c2b5;
+    --border: rgba(255,255,255,.09);
+    --red: #ff6565;
+}
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -15,95 +27,146 @@
 }
 
 body {
-    background: #f2f5fa;
-    color: #182235;
-}
-
-header {
-    background: #101827;
-    color: white;
-    padding: 18px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-
-header h2 {
-    color: #22c55e;
-}
-
-button {
-    border: none;
-    padding: 12px 16px;
-    border-radius: 7px;
-    cursor: pointer;
-    font-weight: bold;
-}
-
-button:disabled {
-    opacity: .6;
-    cursor: not-allowed;
-}
-
-.primary {
-    background: #16a34a;
-    color: white;
-}
-
-.secondary {
-    background: #1e293b;
-    color: white;
-}
-
-.danger {
-    background: #dc2626;
-    color: white;
-}
-
-.container {
-    max-width: 1100px;
-    margin: auto;
-    padding: 20px;
-}
-
-.card {
-    background: white;
-    padding: 20px;
-    border-radius: 12px;
-    margin-bottom: 18px;
-    box-shadow: 0 3px 12px rgba(0,0,0,.06);
-}
-
-input, select {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid #d1d5db;
-    border-radius: 7px;
-    margin: 8px 0 15px;
+    background:
+        radial-gradient(circle at top right, #164b35 0, transparent 35%),
+        linear-gradient(145deg, #061610, #0b251b 55%, #071b16);
+    color: var(--white);
+    min-height: 100vh;
     font-size: 15px;
 }
 
-label {
+button, input, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+}
+
+header {
+    background: rgba(5,20,15,.96);
+    border-bottom: 1px solid var(--border);
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    color: var(--green);
+    font-size: 19px;
+    font-weight: 900;
+}
+
+.logo span {
+    color: white;
+}
+
+.logout {
+    background: #642626;
+    color: white;
+    padding: 10px 14px;
+    border-radius: 9px;
+}
+
+.container {
+    width: 100%;
+    max-width: 650px;
+    margin: auto;
+    padding: 15px;
+}
+
+.card {
+    background: linear-gradient(145deg, #123326, #0d241c);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 18px;
+    margin-bottom: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.16);
+}
+
+.hero {
+    background:
+        linear-gradient(120deg, rgba(12,70,43,.95), rgba(9,31,23,.95));
+    border: 1px solid rgba(32,212,123,.2);
+    padding: 23px 18px;
+    border-radius: 18px;
+    margin-bottom: 16px;
+}
+
+.hero h1 {
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.hero p {
+    color: #c1d9cb;
+    line-height: 1.5;
+}
+
+h2 {
+    font-size: 19px;
+    margin-bottom: 13px;
+}
+
+h3 {
+    font-size: 16px;
+    margin-bottom: 9px;
+}
+
+p {
+    line-height: 1.6;
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.green {
+    color: var(--green);
     font-weight: bold;
 }
 
-.tabs {
+.red {
+    color: var(--red);
+    font-weight: bold;
+}
+
+.status-box {
     display: flex;
-    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(255,255,255,.045);
+    padding: 13px;
+    border-radius: 11px;
+    margin-top: 13px;
+}
+
+.tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
     gap: 8px;
-    margin-bottom: 20px;
+    margin-bottom: 16px;
 }
 
 .tabs button {
-    background: #e2e8f0;
-    color: #172033;
+    background: #16372b;
+    color: #d5e9dc;
+    padding: 12px 5px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: bold;
+    border: 1px solid var(--border);
 }
 
 .tabs button.active {
-    background: #16a34a;
-    color: white;
+    background: var(--green);
+    color: #052115;
 }
 
 .page {
@@ -118,90 +181,160 @@ label {
     display: none !important;
 }
 
-.green {
-    color: #16a34a;
+label {
+    display: block;
+    font-size: 13px;
+    color: #d5e9dc;
+    margin: 13px 0 6px;
     font-weight: bold;
 }
 
-.red {
-    color: #dc2626;
-    font-weight: bold;
+input, select {
+    width: 100%;
+    padding: 14px;
+    background: #081d15;
+    color: white;
+    border: 1px solid #315342;
+    border-radius: 10px;
+    outline: none;
+    margin-bottom: 5px;
 }
 
-.muted {
-    color: #64748b;
-    font-size: 14px;
+input:focus, select:focus {
+    border-color: var(--green);
+}
+
+input::placeholder {
+    color: #779285;
+}
+
+.primary {
+    background: linear-gradient(135deg, #20d47b, #0eaa60);
+    color: #042014;
+    font-weight: 900;
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    margin-top: 12px;
+}
+
+.secondary {
+    background: #214a36;
+    color: white;
+    padding: 12px;
+    border-radius: 9px;
+    width: 100%;
+    margin-top: 10px;
 }
 
 .plan {
-    border: 1px solid #dbe2ea;
-    padding: 15px;
-    border-radius: 9px;
-    margin: 10px 0;
+    background: #0b2118;
+    border: 1px solid #315342;
+    padding: 16px;
+    border-radius: 13px;
+    margin-bottom: 12px;
 }
 
-.plan h3 {
-    margin-bottom: 8px;
+.plan-price {
+    color: var(--green);
+    font-size: 21px;
+    font-weight: 900;
+    margin: 8px 0;
+}
+
+.bank {
+    background: #071b13;
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px dashed #39875e;
+    margin: 14px 0;
+}
+
+.bank p {
+    margin: 6px 0;
+}
+
+.notice {
+    background: rgba(255,180,60,.1);
+    color: #ffd28b;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    margin: 12px 0;
+    line-height: 1.5;
 }
 
 .prediction {
-    border-left: 4px solid #16a34a;
-    background: #f8fafc;
+    background: #0a2118;
+    border-left: 4px solid var(--green);
     padding: 15px;
-    border-radius: 7px;
+    border-radius: 10px;
     margin: 12px 0;
 }
 
 .badge {
     display: inline-block;
-    padding: 5px 9px;
-    background: #dcfce7;
-    color: #166534;
-    border-radius: 20px;
-    font-size: 12px;
+    background: rgba(32,212,123,.13);
+    color: var(--green);
+    border: 1px solid rgba(32,212,123,.3);
+    border-radius: 30px;
+    padding: 5px 10px;
+    font-size: 11px;
     font-weight: bold;
+    margin: 7px 0;
 }
 
 hr {
     border: 0;
-    border-top: 1px solid #e5e7eb;
-    margin: 15px 0;
+    border-top: 1px solid var(--border);
+    margin: 16px 0;
 }
 
-img.preview {
-    max-width: 100%;
-    max-height: 250px;
-    display: block;
-    margin: 10px 0;
-    border-radius: 8px;
+.auth-title {
+    text-align: center;
+    padding: 22px 5px;
+}
+
+.auth-title .ball {
+    font-size: 45px;
+    margin-bottom: 10px;
+}
+
+.auth-title h1 {
+    color: var(--green);
+    font-size: 27px;
+}
+
+.auth-title p {
+    color: var(--muted);
+    margin-top: 7px;
+}
+
+.message {
+    font-size: 13px;
+    margin-top: 12px;
+    line-height: 1.5;
 }
 
 footer {
     text-align: center;
-    padding: 25px;
-    color: #64748b;
-    font-size: 13px;
+    color: #779285;
+    padding: 25px 15px;
+    font-size: 12px;
+    line-height: 1.7;
 }
 
-.notice {
-    background: #fff7ed;
-    color: #9a3412;
-    padding: 12px;
-    border-radius: 8px;
-    margin: 12px 0;
-}
-
-@media(max-width:600px) {
-    header {
-        align-items: flex-start;
-    }
-
+@media (min-width: 600px) {
     .container {
-        padding: 12px;
+        padding: 22px;
     }
 
-    .card {
-        padding: 15px;
+    .tabs {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .hero h1 {
+        font-size: 27px;
     }
 }
 </style>
@@ -210,8 +343,8 @@ footer {
 <body>
 
 <header>
-    <h2>⚽ SUREBET ARENA</h2>
-    <button id="logoutBtn" class="danger hidden">Logout</button>
+    <div class="logo">⚽ SUREBET <span>ARENA</span></div>
+    <button id="logoutBtn" class="logout hidden">Logout</button>
 </header>
 
 <div class="container">
@@ -220,42 +353,47 @@ footer {
 
 <section id="authSection">
 
-    <div class="card">
-        <h2>Welcome to SureBet Arena</h2>
-        <p class="muted">Register or login to access your football predictions.</p>
+    <div class="auth-title">
+        <div class="ball">⚽</div>
+        <h1>SUREBET ARENA</h1>
+        <p>Your football prediction destination</p>
     </div>
 
     <div class="card">
-        <h3>Create Account</h3>
+        <h2>Create Account</h2>
 
         <form id="registerForm">
+
             <label>Full Name</label>
-            <input id="registerName" type="text" required placeholder="Enter your full name">
+            <input id="registerName" type="text" placeholder="Enter your full name" required>
 
             <label>Phone Number</label>
-            <input id="registerPhone" type="tel" required placeholder="Enter phone number">
+            <input id="registerPhone" type="tel" placeholder="Enter phone number" required>
 
             <label>Email Address</label>
-            <input id="registerEmail" type="email" required placeholder="Enter email">
+            <input id="registerEmail" type="email" placeholder="Enter email address" required>
 
             <label>Password</label>
-            <input id="registerPassword" type="password" minlength="6" required placeholder="Minimum 6 characters">
+            <input id="registerPassword" type="password" minlength="6" placeholder="Minimum 6 characters" required>
 
-            <button class="primary" type="submit" id="registerBtn">Create Account</button>
+            <button class="primary" type="submit" id="registerBtn">CREATE ACCOUNT</button>
+
         </form>
     </div>
 
     <div class="card">
-        <h3>Login</h3>
+        <h2>Welcome Back</h2>
 
         <form id="loginForm">
+
             <label>Email Address</label>
             <input id="loginEmail" type="email" required>
 
             <label>Password</label>
             <input id="loginPassword" type="password" required>
 
-            <button class="secondary" type="submit" id="loginBtn">Login</button>
+            <button class="primary" type="submit" id="loginBtn">LOGIN</button>
+
         </form>
     </div>
 
@@ -266,93 +404,107 @@ footer {
 
 <section id="dashboardSection" class="hidden">
 
-    <div class="card">
-        <h2>Welcome, <span id="welcomeName">User</span> 👋</h2>
+    <div class="hero">
+        <h1>Welcome, <span id="welcomeName">User</span> 👋</h1>
         <p>Welcome to your SureBet Arena dashboard.</p>
-        <hr>
-        <p>Subscription:
-            <span id="subscriptionStatus" class="red">INACTIVE</span>
-        </p>
-        <p>Plan: <strong id="currentPlan">None</strong></p>
-        <p>Expiry: <strong id="expiryDate">Not active</strong></p>
+
+        <div class="status-box">
+            <span>Subscription</span>
+            <strong id="subscriptionStatus" class="red">INACTIVE</strong>
+        </div>
+
+        <div class="status-box">
+            <span>Plan</span>
+            <strong id="currentPlan">None</strong>
+        </div>
+
+        <div class="status-box">
+            <span>Expiry</span>
+            <strong id="expiryDate">Not active</strong>
+        </div>
     </div>
 
     <nav class="tabs">
-        <button class="active" data-page="dashboardPage">Dashboard</button>
-        <button data-page="subscriptionPage">Subscription</button>
-        <button data-page="paymentPage">Make Payment</button>
-        <button data-page="standardPage">Standard Predictions</button>
-        <button data-page="vipPage">VIP Predictions</button>
-        <button data-page="accountPage">My Account</button>
+        <button class="active" data-page="dashboardPage">🏠 Home</button>
+        <button data-page="subscriptionPage">💳 Plans</button>
+        <button data-page="paymentPage">💰 Payment</button>
+        <button data-page="standardPage">⚽ Standard</button>
+        <button data-page="vipPage">👑 VIP</button>
+        <button data-page="accountPage">👤 Account</button>
     </nav>
 
 
-    <!-- DASHBOARD PAGE -->
+    <!-- HOME -->
 
     <div id="dashboardPage" class="page active">
 
         <div class="card">
-            <h2>Dashboard</h2>
-            <p>Welcome to your SureBet Arena account.</p>
-            <p class="muted">Subscribe to access available predictions.</p>
+            <h2>Dashboard Overview</h2>
+            <p>Welcome to SureBet Arena.</p>
+            <p class="muted">Choose a subscription plan to access our football predictions.</p>
         </div>
 
         <div class="card">
-            <h3>Available Services</h3>
-            <p>✓ Daily subscription</p>
-            <p>✓ Weekly subscription</p>
-            <p>✓ Monthly subscription</p>
-            <p>✓ VIP subscription</p>
-            <p>✓ Standard football predictions</p>
-            <p>✓ VIP football predictions</p>
+            <h3>Our Services</h3>
+            <p>⚽ Standard football predictions</p>
+            <p>👑 VIP football predictions</p>
+            <p>💳 Subscription plans</p>
+            <p>📋 Payment history</p>
         </div>
 
     </div>
 
 
-    <!-- SUBSCRIPTION PAGE -->
+    <!-- SUBSCRIPTIONS -->
 
     <div id="subscriptionPage" class="page">
 
         <div class="card">
-            <h2>Subscription Plans</h2>
+            <h2>Choose Your Subscription</h2>
 
             <div class="plan">
                 <h3>Daily Plan</h3>
-                <p>₦1,000 / 1 day</p>
-                <button class="primary choosePlan" data-plan="Daily">Choose Daily</button>
+                <div class="plan-price">₦1,000</div>
+                <p class="muted">Access for 1 day</p>
+                <button class="primary choosePlan" data-plan="Daily">SELECT DAILY</button>
             </div>
 
             <div class="plan">
                 <h3>Weekly Plan</h3>
-                <p>₦3,000 / 7 days</p>
-                <button class="primary choosePlan" data-plan="Weekly">Choose Weekly</button>
+                <div class="plan-price">₦3,000</div>
+                <p class="muted">Access for 7 days</p>
+                <button class="primary choosePlan" data-plan="Weekly">SELECT WEEKLY</button>
             </div>
 
             <div class="plan">
                 <h3>Monthly Plan</h3>
-                <p>₦10,000 / 30 days</p>
-                <button class="primary choosePlan" data-plan="Monthly">Choose Monthly</button>
+                <div class="plan-price">₦10,000</div>
+                <p class="muted">Access for 30 days</p>
+                <button class="primary choosePlan" data-plan="Monthly">SELECT MONTHLY</button>
             </div>
 
             <div class="plan">
-                <h3>VIP Plan</h3>
-                <p>₦20,000 / 30 days</p>
-                <button class="primary choosePlan" data-plan="VIP">Choose VIP</button>
+                <h3>👑 VIP Plan</h3>
+                <div class="plan-price">₦20,000</div>
+                <p class="muted">VIP access for 30 days</p>
+                <button class="primary choosePlan" data-plan="VIP">SELECT VIP</button>
             </div>
+
         </div>
 
     </div>
 
 
-    <!-- PAYMENT PAGE -->
+    <!-- PAYMENT -->
 
     <div id="paymentPage" class="page">
 
         <div class="card">
+
             <h2>Make Payment</h2>
 
             <label>Selected Plan</label>
+
             <select id="paymentPlan">
                 <option value="Daily">Daily</option>
                 <option value="Weekly">Weekly</option>
@@ -361,49 +513,62 @@ footer {
             </select>
 
             <label>Payment Amount</label>
+
             <input id="paymentAmount" type="text" readonly value="₦1,000">
 
             <hr>
 
             <h3>Bank Transfer Details</h3>
-            <p>Bank Name: <strong>OPay</strong></p>
-            <p>Account Number: <strong id="bankAccount">6587578800</strong></p>
-            <p>Account Name: <strong>Anslem Chukwuebuka Agbom</strong></p>
 
-            <button type="button" class="secondary" id="copyAccountBtn">Copy Account Number</button>
+            <div class="bank">
+                <p>Bank Name: <strong>OPay</strong></p>
+                <p>Account Number: <strong>6587578800</strong></p>
+                <p>Account Name: <strong>Anslem Chukwuebuka Agbom</strong></p>
+
+                <button type="button" class="secondary" id="copyAccountBtn">
+                    COPY ACCOUNT NUMBER
+                </button>
+            </div>
 
             <div class="notice">
                 Transfer the exact amount for your selected subscription.
-                Upload your payment proof image after making payment.
+                Enter your correct OPay transaction reference after making payment.
             </div>
 
             <form id="paymentForm">
 
-                <label>Upload Payment Proof Image</label>
+                <label>OPay Transaction Reference</label>
                 <input
-                    type="file"
-                    id="paymentProof"
-                    accept="image/jpeg,image/png,image/webp"
+                    type="text"
+                    id="transactionReference"
+                    placeholder="Enter transaction reference"
+                    maxlength="100"
                     required
                 >
 
-                <img id="proofPreview" class="preview hidden" alt="Payment proof preview">
+                <label>Payment Date</label>
+                <input type="date" id="paymentDate" required>
 
-                <p class="muted">
-                    Accepted formats: JPG, PNG and WEBP. Maximum size: 5MB.
-                </p>
+                <label>Payment Description (Optional)</label>
+                <input
+                    type="text"
+                    id="paymentDescription"
+                    maxlength="200"
+                    placeholder="Enter payment details"
+                >
 
-                <button class="primary" type="submit" id="submitPaymentBtn">
-                    Submit Payment for Verification
+                <button type="submit" class="primary" id="submitPaymentBtn">
+                    SUBMIT PAYMENT
                 </button>
 
             </form>
 
-            <p id="paymentMessage" class="muted"></p>
+            <p id="paymentMessage" class="message"></p>
 
             <p class="muted">
                 Your payment will remain pending until an administrator verifies it.
             </p>
+
         </div>
 
     </div>
@@ -414,8 +579,9 @@ footer {
     <div id="standardPage" class="page">
 
         <div class="card">
-            <h2>Standard Predictions</h2>
-            <p class="muted">Published standard predictions.</p>
+            <h2>⚽ Standard Predictions</h2>
+            <p class="muted">Available published predictions.</p>
+
             <div id="standardPredictions">
                 Loading predictions...
             </div>
@@ -429,7 +595,7 @@ footer {
     <div id="vipPage" class="page">
 
         <div class="card">
-            <h2>VIP Predictions</h2>
+            <h2>👑 VIP Predictions</h2>
 
             <div id="vipPredictions">
                 Loading predictions...
@@ -439,7 +605,7 @@ footer {
     </div>
 
 
-    <!-- ACCOUNT PAGE -->
+    <!-- ACCOUNT -->
 
     <div id="accountPage" class="page">
 
@@ -457,16 +623,16 @@ footer {
                 <label>Email Address</label>
                 <input id="accountEmail" type="email" readonly>
 
-                <button type="submit" class="primary">Update Account</button>
+                <button class="primary" type="submit">UPDATE ACCOUNT</button>
 
             </form>
 
-            <p id="accountMessage" class="muted"></p>
+            <p id="accountMessage" class="message"></p>
         </div>
 
         <div class="card">
-            <h3>My Payment History</h3>
-            <div id="paymentHistory">Loading payment history...</div>
+            <h2>My Payment History</h2>
+            <div id="paymentHistory">Loading...</div>
         </div>
 
     </div>
@@ -477,13 +643,12 @@ footer {
 
 <footer>
     © 2026 SureBet Arena. All rights reserved.
-    <br><br>
+    <br>
     Football predictions are estimates, not guaranteed results.
+    <br>
     Bet responsibly.
 </footer>
 
-
-<!-- FIREBASE AND CLOUDINARY -->
 
 <script type="module">
 
@@ -505,20 +670,15 @@ import {
     setDoc,
     getDoc,
     collection,
-    addDoc,
     getDocs,
     query,
     where,
-    orderBy,
-    serverTimestamp,
-    Timestamp
+    serverTimestamp
 } from
 "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
 
-// ========================================
 // FIREBASE CONFIGURATION
-// ========================================
 
 const firebaseConfig = {
     apiKey: "AIzaSyAZI3slfdnh_5h_Bl4IvnBQWq2KMaOPPec",
@@ -535,19 +695,7 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 
 
-// ========================================
-// CLOUDINARY CONFIGURATION
-// ========================================
-
-// REPLACE THESE TWO VALUES WITH YOUR OWN.
-
-const CLOUDINARY_CLOUD_NAME = "YOUR_CLOUD_NAME";
-const CLOUDINARY_UPLOAD_PRESET = "YOUR_UNSIGNED_UPLOAD_PRESET";
-
-
-// ========================================
-// APPLICATION VARIABLES
-// ========================================
+// VARIABLES
 
 let currentUser = null;
 let currentUserData = null;
@@ -560,18 +708,14 @@ const planPrices = {
 };
 
 
-// ========================================
 // ELEMENTS
-// ========================================
 
 const authSection = document.getElementById("authSection");
 const dashboardSection = document.getElementById("dashboardSection");
 const logoutBtn = document.getElementById("logoutBtn");
 
 
-// ========================================
 // PAGE NAVIGATION
-// ========================================
 
 document.querySelectorAll(".tabs button").forEach(button => {
 
@@ -605,25 +749,7 @@ document.querySelectorAll(".tabs button").forEach(button => {
 });
 
 
-// ========================================
-// SELECT SUBSCRIPTION PLAN
-// ========================================
-
-document.querySelectorAll(".choosePlan").forEach(button => {
-
-    button.addEventListener("click", () => {
-
-        const selectedPlan = button.dataset.plan;
-
-        document.getElementById("paymentPlan").value = selectedPlan;
-
-        updatePaymentAmount();
-
-        showPage("paymentPage");
-
-    });
-
-});
+// OPEN PAGE
 
 function showPage(pageId) {
 
@@ -635,170 +761,165 @@ function showPage(pageId) {
 
     document.getElementById(pageId).classList.add("active");
 
-    const matchingButton = document.querySelector(
+    const button = document.querySelector(
         `.tabs button[data-page="${pageId}"]`
     );
 
-    if (matchingButton) {
-        matchingButton.classList.add("active");
-    }
+    if (button) button.classList.add("active");
 
 }
 
 
-// ========================================
-// UPDATE PAYMENT AMOUNT
-// ========================================
+// CHOOSE PLAN
+
+document.querySelectorAll(".choosePlan").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        document.getElementById("paymentPlan").value =
+            button.dataset.plan;
+
+        updatePaymentAmount();
+
+        showPage("paymentPage");
+
+    });
+
+});
+
+
+// PAYMENT AMOUNT
 
 function updatePaymentAmount() {
 
     const plan = document.getElementById("paymentPlan").value;
 
-    const amount = planPrices[plan];
-
     document.getElementById("paymentAmount").value =
-        "₦" + amount.toLocaleString("en-NG");
+        "₦" + planPrices[plan].toLocaleString("en-NG");
 
 }
 
 document.getElementById("paymentPlan")
-    .addEventListener("change", updatePaymentAmount);
+.addEventListener("change", updatePaymentAmount);
 
 
-// ========================================
-// COPY BANK ACCOUNT
-// ========================================
+// COPY ACCOUNT NUMBER
 
 document.getElementById("copyAccountBtn")
-    .addEventListener("click", async () => {
-
-        try {
-
-            await navigator.clipboard.writeText("6587578800");
-
-            alert("OPay account number copied.");
-
-        } catch (error) {
-
-            alert("Please copy the account number manually: 6587578800");
-
-        }
-
-    });
-
-
-// ========================================
-// REGISTER
-// ========================================
-
-document.getElementById("registerForm")
-    .addEventListener("submit", async event => {
-
-        event.preventDefault();
-
-        const name = document.getElementById("registerName").value.trim();
-        const phone = document.getElementById("registerPhone").value.trim();
-        const email = document.getElementById("registerEmail").value.trim();
-        const password = document.getElementById("registerPassword").value;
-
-        const button = document.getElementById("registerBtn");
-
-        button.disabled = true;
-        button.textContent = "Creating account...";
-
-        try {
-
-            const result = await createUserWithEmailAndPassword(
-                auth,
-                email,
-                password
-            );
-
-            await setDoc(doc(db, "users", result.user.uid), {
-
-                uid: result.user.uid,
-                fullName: name,
-                phone: phone,
-                email: email,
-                subscriptionStatus: "inactive",
-                plan: "",
-                createdAt: serverTimestamp()
-
-            });
-
-            alert("Account created successfully.");
-
-        } catch (error) {
-
-            alert("Registration failed: " + error.message);
-
-        } finally {
-
-            button.disabled = false;
-            button.textContent = "Create Account";
-
-        }
-
-    });
-
-
-// ========================================
-// LOGIN
-// ========================================
-
-document.getElementById("loginForm")
-    .addEventListener("submit", async event => {
-
-        event.preventDefault();
-
-        const email = document.getElementById("loginEmail").value.trim();
-        const password = document.getElementById("loginPassword").value;
-
-        const button = document.getElementById("loginBtn");
-
-        button.disabled = true;
-        button.textContent = "Logging in...";
-
-        try {
-
-            await signInWithEmailAndPassword(auth, email, password);
-
-        } catch (error) {
-
-            alert("Login failed: " + error.message);
-
-        } finally {
-
-            button.disabled = false;
-            button.textContent = "Login";
-
-        }
-
-    });
-
-
-// ========================================
-// LOGOUT
-// ========================================
-
-logoutBtn.addEventListener("click", async () => {
+.addEventListener("click", async () => {
 
     try {
 
-        await signOut(auth);
+        await navigator.clipboard.writeText("6587578800");
 
-    } catch (error) {
+        alert("Account number copied successfully.");
 
-        alert(error.message);
+    } catch {
+
+        alert("Copy this account number: 6587578800");
 
     }
 
 });
 
 
-// ========================================
+// REGISTER
+
+document.getElementById("registerForm")
+.addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    const button = document.getElementById("registerBtn");
+
+    const name = document.getElementById("registerName").value.trim();
+    const phone = document.getElementById("registerPhone").value.trim();
+    const email = document.getElementById("registerEmail").value.trim();
+    const password = document.getElementById("registerPassword").value;
+
+    button.disabled = true;
+    button.textContent = "CREATING ACCOUNT...";
+
+    try {
+
+        const result = await createUserWithEmailAndPassword(
+            auth,
+            email,
+            password
+        );
+
+        await setDoc(doc(db, "users", result.user.uid), {
+
+            uid: result.user.uid,
+            fullName: name,
+            phone: phone,
+            email: email,
+            subscriptionStatus: "inactive",
+            plan: "",
+            createdAt: serverTimestamp()
+
+        });
+
+        alert("Account created successfully.");
+
+    } catch (error) {
+
+        alert("Registration failed: " + error.message);
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "CREATE ACCOUNT";
+
+    }
+
+});
+
+
+// LOGIN
+
+document.getElementById("loginForm")
+.addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    const button = document.getElementById("loginBtn");
+
+    button.disabled = true;
+    button.textContent = "LOGGING IN...";
+
+    try {
+
+        await signInWithEmailAndPassword(
+            auth,
+            document.getElementById("loginEmail").value.trim(),
+            document.getElementById("loginPassword").value
+        );
+
+    } catch (error) {
+
+        alert("Login failed: " + error.message);
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "LOGIN";
+
+    }
+
+});
+
+
+// LOGOUT
+
+logoutBtn.addEventListener("click", async () => {
+
+    await signOut(auth);
+
+});
+
+
 // AUTHENTICATION LISTENER
-// ========================================
 
 onAuthStateChanged(auth, async user => {
 
@@ -826,9 +947,7 @@ onAuthStateChanged(auth, async user => {
 });
 
 
-// ========================================
-// LOAD USER PROFILE
-// ========================================
+// LOAD PROFILE
 
 async function loadProfile() {
 
@@ -841,27 +960,12 @@ async function loadProfile() {
 
         if (!snapshot.exists()) {
 
-            currentUserData = {
-
-                uid: currentUser.uid,
-                fullName: currentUser.displayName || "User",
-                phone: "",
-                email: currentUser.email,
-                subscriptionStatus: "inactive",
-                plan: ""
-
-            };
-
-            await setDoc(userRef, {
-                ...currentUserData,
-                createdAt: serverTimestamp()
-            });
-
-        } else {
-
-            currentUserData = snapshot.data();
+            alert("Your user profile was not found. Please contact support.");
+            return;
 
         }
+
+        currentUserData = snapshot.data();
 
         document.getElementById("welcomeName").textContent =
             currentUserData.fullName || "User";
@@ -879,317 +983,176 @@ async function loadProfile() {
 
     } catch (error) {
 
-        console.error("Profile error:", error);
-
-        alert("Could not load your profile: " + error.message);
+        alert("Profile error: " + error.message);
 
     }
 
 }
 
 
-// ========================================
 // SUBSCRIPTION DISPLAY
-// ========================================
 
 function updateSubscriptionDisplay() {
 
     if (!currentUserData) return;
 
-    const statusElement = document.getElementById("subscriptionStatus");
-
     let active = currentUserData.subscriptionStatus === "active";
 
-    if (active && currentUserData.expiresAt) {
+    let expiry = null;
 
-        const expiry = currentUserData.expiresAt.toDate
+    if (currentUserData.expiresAt) {
+
+        expiry = currentUserData.expiresAt.toDate
             ? currentUserData.expiresAt.toDate()
             : new Date(currentUserData.expiresAt);
 
-        if (expiry <= new Date()) {
-            active = false;
-        }
-
-        document.getElementById("expiryDate").textContent =
-            expiry.toLocaleString();
-
-    } else {
-
-        document.getElementById("expiryDate").textContent = "Not active";
+        if (expiry <= new Date()) active = false;
 
     }
 
-    if (active) {
+    const status = document.getElementById("subscriptionStatus");
 
-        statusElement.textContent = "ACTIVE";
-        statusElement.className = "green";
-
-    } else {
-
-        statusElement.textContent = "INACTIVE";
-        statusElement.className = "red";
-
-    }
+    status.textContent = active ? "ACTIVE" : "INACTIVE";
+    status.className = active ? "green" : "red";
 
     document.getElementById("currentPlan").textContent =
         currentUserData.plan || "None";
 
+    document.getElementById("expiryDate").textContent =
+        expiry ? expiry.toLocaleString() : "Not active";
+
 }
 
 
-// ========================================
 // UPDATE ACCOUNT
-// ========================================
 
 document.getElementById("accountForm")
-    .addEventListener("submit", async event => {
+.addEventListener("submit", async event => {
 
-        event.preventDefault();
+    event.preventDefault();
 
-        if (!currentUser) return;
+    if (!currentUser) return;
 
-        const name = document.getElementById("accountName").value.trim();
-        const phone = document.getElementById("accountPhone").value.trim();
+    const name = document.getElementById("accountName").value.trim();
+    const phone = document.getElementById("accountPhone").value.trim();
 
-        try {
+    try {
 
-            await setDoc(
-                doc(db, "users", currentUser.uid),
-                {
-                    fullName: name,
-                    phone: phone
-                },
-                { merge: true }
-            );
+        await setDoc(
+            doc(db, "users", currentUser.uid),
+            {
+                fullName: name,
+                phone: phone
+            },
+            { merge: true }
+        );
 
-            currentUserData.fullName = name;
-            currentUserData.phone = phone;
+        currentUserData.fullName = name;
+        currentUserData.phone = phone;
 
-            document.getElementById("welcomeName").textContent = name;
+        document.getElementById("welcomeName").textContent = name;
 
-            document.getElementById("accountMessage").textContent =
-                "Account updated successfully.";
+        document.getElementById("accountMessage").textContent =
+            "Account updated successfully.";
 
-        } catch (error) {
+    } catch (error) {
 
-            document.getElementById("accountMessage").textContent =
-                "Update failed: " + error.message;
-
-        }
-
-    });
-
-
-// ========================================
-// PAYMENT IMAGE PREVIEW
-// ========================================
-
-const paymentProofInput = document.getElementById("paymentProof");
-const proofPreview = document.getElementById("proofPreview");
-
-paymentProofInput.addEventListener("change", () => {
-
-    const file = paymentProofInput.files[0];
-
-    proofPreview.classList.add("hidden");
-    proofPreview.removeAttribute("src");
-
-    if (!file) return;
-
-    const allowedTypes = [
-        "image/jpeg",
-        "image/png",
-        "image/webp"
-    ];
-
-    if (!allowedTypes.includes(file.type)) {
-
-        alert("Only JPG, PNG and WEBP images are accepted.");
-
-        paymentProofInput.value = "";
-        return;
+        document.getElementById("accountMessage").textContent =
+            "Update failed: " + error.message;
 
     }
-
-    if (file.size > 5 * 1024 * 1024) {
-
-        alert("Image must not be larger than 5MB.");
-
-        paymentProofInput.value = "";
-        return;
-
-    }
-
-    proofPreview.src = URL.createObjectURL(file);
-    proofPreview.classList.remove("hidden");
 
 });
 
 
-// ========================================
-// CLOUDINARY IMAGE UPLOAD
-// NO FIREBASE STORAGE USED
-// ========================================
-
-async function uploadPaymentProof(file, userId, paymentId) {
-
-    if (
-        CLOUDINARY_CLOUD_NAME === "YOUR_CLOUD_NAME" ||
-        CLOUDINARY_UPLOAD_PRESET === "YOUR_UNSIGNED_UPLOAD_PRESET"
-    ) {
-
-        throw new Error(
-            "Please enter your Cloudinary Cloud Name and Upload Preset in the HTML."
-        );
-
-    }
-
-    if (!file) {
-        throw new Error("Please select your payment proof image.");
-    }
-
-    const allowedTypes = [
-        "image/jpeg",
-        "image/png",
-        "image/webp"
-    ];
-
-    if (!allowedTypes.includes(file.type)) {
-        throw new Error("Only JPG, PNG and WEBP images are accepted.");
-    }
-
-    if (file.size > 5 * 1024 * 1024) {
-        throw new Error("Image must not be larger than 5MB.");
-    }
-
-    const formData = new FormData();
-
-    formData.append("file", file);
-    formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
-    formData.append("folder", "surebet-arena/payment-proofs");
-    formData.append("public_id", userId + "_" + paymentId);
-
-    const response = await fetch(
-        `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`,
-        {
-            method: "POST",
-            body: formData
-        }
-    );
-
-    const result = await response.json();
-
-    if (!response.ok) {
-
-        throw new Error(
-            result.error?.message || "Cloudinary image upload failed."
-        );
-
-    }
-
-    return result.secure_url;
-
-}
-
-
-// ========================================
 // SUBMIT PAYMENT
-// ========================================
 
 document.getElementById("paymentForm")
-    .addEventListener("submit", async event => {
+.addEventListener("submit", async event => {
 
-        event.preventDefault();
+    event.preventDefault();
 
-        if (!currentUser || !currentUserData) {
+    if (!currentUser || !currentUserData) {
 
-            alert("Please login first.");
-            return;
+        alert("Please login first.");
+        return;
 
-        }
+    }
 
-        const file = paymentProofInput.files[0];
+    const plan = document.getElementById("paymentPlan").value;
+    const reference = document.getElementById("transactionReference").value.trim();
+    const date = document.getElementById("paymentDate").value;
+    const description = document.getElementById("paymentDescription").value.trim();
 
-        const plan = document.getElementById("paymentPlan").value;
-        const amount = planPrices[plan];
+    const button = document.getElementById("submitPaymentBtn");
+    const message = document.getElementById("paymentMessage");
 
-        const button = document.getElementById("submitPaymentBtn");
-        const message = document.getElementById("paymentMessage");
+    if (!reference || !date) {
 
-        if (!file) {
+        alert("Enter your transaction reference and payment date.");
+        return;
 
-            alert("Please select your payment proof image.");
-            return;
+    }
 
-        }
+    if (!planPrices[plan]) {
 
-        button.disabled = true;
-        button.textContent = "Uploading payment proof...";
-        message.textContent = "Please wait. Your image is uploading.";
+        alert("Invalid subscription plan.");
+        return;
 
-        try {
+    }
 
-            // Create a payment ID first.
-            const paymentRef = doc(collection(db, "payments"));
+    button.disabled = true;
+    button.textContent = "SUBMITTING...";
 
-            // Upload image to Cloudinary.
-            const imageUrl = await uploadPaymentProof(
-                file,
-                currentUser.uid,
-                paymentRef.id
-            );
+    try {
 
-            // Save payment information and Cloudinary URL in Firestore.
-            await setDoc(paymentRef, {
+        const paymentRef = doc(collection(db, "payments"));
 
-                paymentId: paymentRef.id,
-                uid: currentUser.uid,
-                fullName: currentUserData.fullName || "",
-                email: currentUser.email || "",
-                plan: plan,
-                amount: amount,
-                proofUrl: imageUrl,
-                status: "pending",
-                createdAt: serverTimestamp()
+        await setDoc(paymentRef, {
 
-            });
+            paymentId: paymentRef.id,
+            uid: currentUser.uid,
+            fullName: currentUserData.fullName || "",
+            email: currentUser.email || "",
+            plan: plan,
+            amount: planPrices[plan],
+            transactionReference: reference,
+            paymentDate: date,
+            description: description,
+            status: "pending",
+            createdAt: serverTimestamp()
 
-            message.textContent =
-                "Payment submitted successfully. Awaiting administrator verification.";
+        });
 
-            message.className = "green";
+        message.textContent =
+            "Payment submitted successfully. Awaiting admin verification.";
 
-            paymentProofInput.value = "";
+        message.className = "message green";
 
-            proofPreview.classList.add("hidden");
-            proofPreview.removeAttribute("src");
+        document.getElementById("paymentForm").reset();
 
-            alert("Payment proof submitted successfully.");
+        updatePaymentAmount();
 
-            await loadPaymentHistory();
+        await loadPaymentHistory();
 
-        } catch (error) {
+    } catch (error) {
 
-            console.error("Payment error:", error);
+        message.textContent =
+            "Payment submission failed: " + error.message;
 
-            message.textContent =
-                "Payment submission failed: " + error.message;
+        message.className = "message red";
 
-            message.className = "red";
+    } finally {
 
-        } finally {
+        button.disabled = false;
+        button.textContent = "SUBMIT PAYMENT";
 
-            button.disabled = false;
-            button.textContent = "Submit Payment for Verification";
+    }
 
-        }
-
-    });
+});
 
 
-// ========================================
 // LOAD PAYMENT HISTORY
-// ========================================
 
 async function loadPaymentHistory() {
 
@@ -1197,7 +1160,7 @@ async function loadPaymentHistory() {
 
     const container = document.getElementById("paymentHistory");
 
-    container.innerHTML = "Loading payment history...";
+    container.textContent = "Loading payment history...";
 
     try {
 
@@ -1210,25 +1173,21 @@ async function loadPaymentHistory() {
 
         if (snapshot.empty) {
 
-            container.innerHTML = "<p>No payment records found.</p>";
+            container.textContent = "No payment records found.";
             return;
 
         }
 
         const payments = [];
 
-        snapshot.forEach(paymentDoc => {
-
-            payments.push(paymentDoc.data());
-
-        });
+        snapshot.forEach(item => payments.push(item.data()));
 
         payments.sort((a, b) => {
 
-            const dateA = a.createdAt?.toMillis?.() || 0;
-            const dateB = b.createdAt?.toMillis?.() || 0;
+            const timeA = a.createdAt?.toMillis?.() || 0;
+            const timeB = b.createdAt?.toMillis?.() || 0;
 
-            return dateB - dateA;
+            return timeB - timeA;
 
         });
 
@@ -1237,32 +1196,24 @@ async function loadPaymentHistory() {
         payments.forEach(payment => {
 
             const item = document.createElement("div");
-
             item.className = "prediction";
 
-            const date = payment.createdAt?.toDate
-                ? payment.createdAt.toDate().toLocaleString()
-                : "Date pending";
+            const title = document.createElement("h3");
+            title.textContent = payment.plan + " Plan";
 
-            item.innerHTML = `
-                <h3>${escapeHTML(payment.plan || "Subscription")}</h3>
-                <p>Amount: ₦${Number(payment.amount || 0).toLocaleString("en-NG")}</p>
-                <p>Status: <strong>${escapeHTML(payment.status || "pending").toUpperCase()}</strong></p>
-                <p class="muted">${escapeHTML(date)}</p>
-            `;
+            const amount = document.createElement("p");
+            amount.textContent =
+                "Amount: ₦" + Number(payment.amount).toLocaleString("en-NG");
 
-            if (payment.proofUrl) {
+            const status = document.createElement("p");
+            status.textContent =
+                "Status: " + String(payment.status || "pending").toUpperCase();
 
-                const link = document.createElement("a");
+            const reference = document.createElement("p");
+            reference.textContent =
+                "Reference: " + payment.transactionReference;
 
-                link.href = payment.proofUrl;
-                link.target = "_blank";
-                link.rel = "noopener noreferrer";
-                link.textContent = "View payment proof";
-
-                item.appendChild(link);
-
-            }
+            item.append(title, amount, status, reference);
 
             container.appendChild(item);
 
@@ -1270,42 +1221,65 @@ async function loadPaymentHistory() {
 
     } catch (error) {
 
-        console.error(error);
-
         container.textContent =
-            "Could not load payment history: " + error.message;
+            "Payment history error: " + error.message;
 
     }
 
 }
 
 
-// ========================================
+// CHECK VIP ACCESS
+
+function isVipActive() {
+
+    if (!currentUserData) return false;
+
+    if (
+        currentUserData.subscriptionStatus !== "active" ||
+        currentUserData.plan !== "VIP" ||
+        !currentUserData.expiresAt
+    ) {
+
+        return false;
+
+    }
+
+    const expiry = currentUserData.expiresAt.toDate
+        ? currentUserData.expiresAt.toDate()
+        : new Date(currentUserData.expiresAt);
+
+    return expiry > new Date();
+
+}
+
+
 // LOAD PREDICTIONS
-// ========================================
 
 async function loadPredictions(type) {
 
     const container = document.getElementById(
-        type === "standard" ? "standardPredictions" : "vipPredictions"
+        type === "standard"
+            ? "standardPredictions"
+            : "vipPredictions"
     );
 
     if (!currentUser) return;
-
-    container.innerHTML = "Loading predictions...";
 
     if (type === "vip" && !isVipActive()) {
 
         container.innerHTML = `
             <div class="notice">
-                VIP access is available to users with an active VIP subscription.
-                Please subscribe to the VIP plan to access VIP predictions.
+                VIP access requires an active VIP subscription.
+                Subscribe to the VIP plan to unlock these predictions.
             </div>
         `;
 
         return;
 
     }
+
+    container.textContent = "Loading predictions...";
 
     try {
 
@@ -1319,8 +1293,8 @@ async function loadPredictions(type) {
 
         if (snapshot.empty) {
 
-            container.innerHTML =
-                "<p>No published predictions available yet.</p>";
+            container.textContent =
+                "No published predictions available yet.";
 
             return;
 
@@ -1328,35 +1302,35 @@ async function loadPredictions(type) {
 
         container.innerHTML = "";
 
-        snapshot.forEach(predictionDoc => {
+        snapshot.forEach(item => {
 
-            const prediction = predictionDoc.data();
+            const data = item.data();
 
             const card = document.createElement("div");
-
             card.className = "prediction";
 
             const title = document.createElement("h3");
-            title.textContent = prediction.title || "Football Prediction";
-
-            const match = document.createElement("p");
-            match.textContent = "Match: " + (prediction.match || "Not specified");
-
-            const selection = document.createElement("p");
-            selection.textContent = "Prediction: " + (prediction.prediction || "Not specified");
-
-            const odds = document.createElement("p");
-            odds.textContent = "Odds: " + (prediction.odds || "Not specified");
-
-            const date = document.createElement("p");
-            date.className = "muted";
-            date.textContent = prediction.date || "";
+            title.textContent = data.title || "Football Prediction";
 
             const badge = document.createElement("span");
             badge.className = "badge";
             badge.textContent = type.toUpperCase();
 
-            card.append(title, badge, match, selection, odds, date);
+            const match = document.createElement("p");
+            match.textContent = "Match: " + (data.match || "Not specified");
+
+            const prediction = document.createElement("p");
+            prediction.textContent =
+                "Prediction: " + (data.prediction || "Not specified");
+
+            const odds = document.createElement("p");
+            odds.textContent = "Odds: " + (data.odds || "Not specified");
+
+            const date = document.createElement("p");
+            date.className = "muted";
+            date.textContent = data.date || "";
+
+            card.append(title, badge, match, prediction, odds, date);
 
             container.appendChild(card);
 
@@ -1364,66 +1338,13 @@ async function loadPredictions(type) {
 
     } catch (error) {
 
-        console.error(error);
-
         container.textContent =
-            "Could not load predictions: " + error.message;
+            "Prediction loading failed: " + error.message;
 
     }
 
 }
 
-
-// ========================================
-// CHECK VIP SUBSCRIPTION
-// ========================================
-
-function isVipActive() {
-
-    if (!currentUserData) return false;
-
-    if (currentUserData.subscriptionStatus !== "active") {
-        return false;
-    }
-
-    if (currentUserData.plan !== "VIP") {
-        return false;
-    }
-
-    if (!currentUserData.expiresAt) {
-        return false;
-    }
-
-    const expiry = currentUserData.expiresAt.toDate
-        ? currentUserData.expiresAt.toDate()
-        : new Date(currentUserData.expiresAt);
-
-    return expiry > new Date();
-
-}
-
-
-// ========================================
-// SAFE TEXT DISPLAY
-// ========================================
-
-function escapeHTML(value) {
-
-    return String(value).replace(/[&<>"']/g, character => {
-
-        const entities = {
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#039;"
-        };
-
-        return entities[character];
-
-    });
-
-}
 
 updatePaymentAmount();
 
