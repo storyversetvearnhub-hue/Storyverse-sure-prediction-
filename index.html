@@ -120,6 +120,7 @@ footer{text-align:center;color:#779285;padding:25px 15px;font-size:12px;line-hei
 
 <div class="card">
     <h2>Create Account</h2>
+
     <form id="registerForm">
         <label>Full Name</label>
         <input id="registerName" type="text" placeholder="Enter your full name" required>
@@ -139,6 +140,7 @@ footer{text-align:center;color:#779285;padding:25px 15px;font-size:12px;line-hei
 
 <div class="card">
     <h2>Welcome Back</h2>
+
     <form id="loginForm">
         <label>Email Address</label>
         <input id="loginEmail" type="email" required>
@@ -259,7 +261,7 @@ footer{text-align:center;color:#779285;padding:25px 15px;font-size:12px;line-hei
         <div class="bank">
             <p>Bank Name: <strong>OPay</strong></p>
             <p>Account Number: <strong>6587578800</strong></p>
-            <p>Account Name: <strong>Anslem Chukwuebuka Agbom</strong></p>
+            <p><strong></strong></p>
             <button type="button" class="secondary" id="copyAccountBtn">COPY ACCOUNT NUMBER</button>
         </div>
 
@@ -288,8 +290,8 @@ footer{text-align:center;color:#779285;padding:25px 15px;font-size:12px;line-hei
 <div id="standardPage" class="page">
     <div class="card">
         <h2>⚽ Standard Predictions</h2>
-        <p class="muted">Predictions approved and published by the administrator.</p>
-        <div id="standardPredictions">Loading predictions...</div>
+        <p class="muted">Available to users with an active subscription.</p>
+        <div id="standardPredictions">Checking subscription...</div>
     </div>
 
     <div class="card">
@@ -304,7 +306,7 @@ footer{text-align:center;color:#779285;padding:25px 15px;font-size:12px;line-hei
 <div id="vipPage" class="page">
     <div class="card">
         <h2>👑 VIP Predictions</h2>
-        <div id="vipPredictions">Loading predictions...</div>
+        <div id="vipPredictions">Checking subscription...</div>
     </div>
 </div>
 
@@ -336,7 +338,8 @@ footer{text-align:center;color:#779285;padding:25px 15px;font-size:12px;line-hei
 
 </div>
 
-</section></div><footer>
+</section>
+</div><footer>
     © 2026 SureBet Arena. All rights reserved.<br>
     Football predictions are estimates, not guaranteed results.<br>
     Fixture information may be incomplete or delayed. Bet responsibly.
@@ -398,6 +401,7 @@ const logoutBtn = document.getElementById("logoutBtn");
 /* PAGE NAVIGATION */
 
 function showPage(pageId) {
+
     document.querySelectorAll(".tabs button").forEach(button => {
         button.classList.remove("active");
     });
@@ -413,24 +417,24 @@ function showPage(pageId) {
     );
 
     if (button) button.classList.add("active");
+
+    if (pageId === "standardPage") {
+        loadPredictions("standard");
+        loadFreeFixtures();
+    }
+
+    if (pageId === "vipPage") {
+        loadPredictions("vip");
+    }
+
+    if (pageId === "accountPage") {
+        loadPaymentHistory();
+    }
 }
 
 document.querySelectorAll(".tabs button").forEach(button => {
     button.addEventListener("click", () => {
         showPage(button.dataset.page);
-
-        if (button.dataset.page === "standardPage") {
-            loadPredictions("standard");
-            loadFreeFixtures();
-        }
-
-        if (button.dataset.page === "vipPage") {
-            loadPredictions("vip");
-        }
-
-        if (button.dataset.page === "accountPage") {
-            loadPaymentHistory();
-        }
     });
 });
 
@@ -445,6 +449,7 @@ document.querySelectorAll(".choosePlan").forEach(button => {
 });
 
 function updatePaymentAmount() {
+
     const plan = document.getElementById("paymentPlan").value;
 
     document.getElementById("paymentAmount").value =
@@ -459,6 +464,7 @@ document.getElementById("paymentPlan").addEventListener(
 /* COPY ACCOUNT NUMBER */
 
 document.getElementById("copyAccountBtn").addEventListener("click", async () => {
+
     try {
         await navigator.clipboard.writeText("6587578800");
         alert("Account number copied successfully.");
@@ -471,7 +477,6 @@ document.getElementById("copyAccountBtn").addEventListener("click", async () => 
 
 document.getElementById("homeFixturesBtn").addEventListener("click", () => {
     showPage("standardPage");
-    loadFreeFixtures();
 });
 
 document.getElementById("refreshFixturesBtn").addEventListener(
@@ -482,6 +487,7 @@ document.getElementById("refreshFixturesBtn").addEventListener(
 /* REGISTRATION */
 
 document.getElementById("registerForm").addEventListener("submit", async event => {
+
     event.preventDefault();
 
     const button = document.getElementById("registerBtn");
@@ -495,6 +501,7 @@ document.getElementById("registerForm").addEventListener("submit", async event =
     button.textContent = "CREATING ACCOUNT...";
 
     try {
+
         const result = await createUserWithEmailAndPassword(
             auth,
             email,
@@ -508,14 +515,18 @@ document.getElementById("registerForm").addEventListener("submit", async event =
             email: email,
             subscriptionStatus: "inactive",
             plan: "",
+            expiresAt: null,
             createdAt: serverTimestamp()
         });
 
         alert("Account created successfully.");
 
     } catch (error) {
+
         alert("Registration failed: " + error.message);
+
     } finally {
+
         button.disabled = false;
         button.textContent = "CREATE ACCOUNT";
     }
@@ -524,6 +535,7 @@ document.getElementById("registerForm").addEventListener("submit", async event =
 /* LOGIN */
 
 document.getElementById("loginForm").addEventListener("submit", async event => {
+
     event.preventDefault();
 
     const button = document.getElementById("loginBtn");
@@ -532,6 +544,7 @@ document.getElementById("loginForm").addEventListener("submit", async event => {
     button.textContent = "LOGGING IN...";
 
     try {
+
         await signInWithEmailAndPassword(
             auth,
             document.getElementById("loginEmail").value.trim(),
@@ -539,8 +552,11 @@ document.getElementById("loginForm").addEventListener("submit", async event => {
         );
 
     } catch (error) {
+
         alert("Login failed: " + error.message);
+
     } finally {
+
         button.disabled = false;
         button.textContent = "LOGIN";
     }
@@ -553,9 +569,11 @@ logoutBtn.addEventListener("click", () => signOut(auth));
 /* AUTH STATE */
 
 onAuthStateChanged(auth, async user => {
+
     currentUser = user;
 
     if (user) {
+
         authSection.classList.add("hidden");
         dashboardSection.classList.remove("hidden");
         logoutBtn.classList.remove("hidden");
@@ -564,6 +582,7 @@ onAuthStateChanged(auth, async user => {
         await loadPaymentHistory();
 
     } else {
+
         currentUserData = null;
 
         authSection.classList.remove("hidden");
@@ -575,14 +594,17 @@ onAuthStateChanged(auth, async user => {
 /* LOAD USER PROFILE */
 
 async function loadProfile() {
+
     if (!currentUser) return;
 
     try {
+
         const snapshot = await getDoc(
             doc(db, "users", currentUser.uid)
         );
 
         if (!snapshot.exists()) {
+
             alert("Your user profile was not found. Please contact support.");
             return;
         }
@@ -604,13 +626,15 @@ async function loadProfile() {
         updateSubscriptionDisplay();
 
     } catch (error) {
+
         alert("Profile error: " + error.message);
     }
 }
 
-/* SUBSCRIPTION STATUS */
+/* SUBSCRIPTION STATUS AND EXPIRY */
 
 function getExpiryDate() {
+
     if (!currentUserData?.expiresAt) return null;
 
     const value = currentUserData.expiresAt;
@@ -622,14 +646,33 @@ function getExpiryDate() {
     return Number.isNaN(date.getTime()) ? null : date;
 }
 
-function updateSubscriptionDisplay() {
-    if (!currentUserData) return;
+function isSubscriptionActive() {
+
+    if (!currentUserData) return false;
 
     const expiry = getExpiryDate();
 
-    const active =
-        currentUserData.subscriptionStatus === "active" &&
-        (!expiry || expiry > new Date());
+    return (
+        String(currentUserData.subscriptionStatus || "").toLowerCase() === "active" &&
+        expiry !== null &&
+        expiry.getTime() > Date.now()
+    );
+}
+
+function isVipActive() {
+
+    return (
+        isSubscriptionActive() &&
+        String(currentUserData.plan || "").toLowerCase() === "vip"
+    );
+}
+
+function updateSubscriptionDisplay() {
+
+    if (!currentUserData) return;
+
+    const expiry = getExpiryDate();
+    const active = isSubscriptionActive();
 
     const status = document.getElementById("subscriptionStatus");
 
@@ -637,7 +680,7 @@ function updateSubscriptionDisplay() {
     status.className = active ? "green" : "red";
 
     document.getElementById("currentPlan").textContent =
-        currentUserData.plan || "None";
+        active ? currentUserData.plan : "None";
 
     document.getElementById("expiryDate").textContent =
         expiry ? expiry.toLocaleString() : "Not active";
@@ -646,6 +689,7 @@ function updateSubscriptionDisplay() {
 /* UPDATE ACCOUNT */
 
 document.getElementById("accountForm").addEventListener("submit", async event => {
+
     event.preventDefault();
 
     if (!currentUser) return;
@@ -654,6 +698,7 @@ document.getElementById("accountForm").addEventListener("submit", async event =>
     const phone = document.getElementById("accountPhone").value.trim();
 
     try {
+
         await setDoc(
             doc(db, "users", currentUser.uid),
             { fullName: name, phone: phone },
@@ -669,6 +714,7 @@ document.getElementById("accountForm").addEventListener("submit", async event =>
             "Account updated successfully.";
 
     } catch (error) {
+
         document.getElementById("accountMessage").textContent =
             "Update failed: " + error.message;
     }
@@ -677,6 +723,7 @@ document.getElementById("accountForm").addEventListener("submit", async event =>
 /* PAYMENT SUBMISSION */
 
 document.getElementById("paymentForm").addEventListener("submit", async event => {
+
     event.preventDefault();
 
     if (!currentUser || !currentUserData) {
@@ -701,6 +748,7 @@ document.getElementById("paymentForm").addEventListener("submit", async event =>
     button.textContent = "SUBMITTING...";
 
     try {
+
         const paymentRef = doc(collection(db, "payments"));
 
         await setDoc(paymentRef, {
@@ -729,12 +777,14 @@ document.getElementById("paymentForm").addEventListener("submit", async event =>
         await loadPaymentHistory();
 
     } catch (error) {
+
         message.textContent =
             "Payment submission failed: " + error.message;
 
         message.className = "message red";
 
     } finally {
+
         button.disabled = false;
         button.textContent = "SUBMIT PAYMENT";
     }
@@ -743,6 +793,7 @@ document.getElementById("paymentForm").addEventListener("submit", async event =>
 /* PAYMENT HISTORY */
 
 async function loadPaymentHistory() {
+
     if (!currentUser) return;
 
     const container = document.getElementById("paymentHistory");
@@ -750,6 +801,7 @@ async function loadPaymentHistory() {
     container.textContent = "Loading payment history...";
 
     try {
+
         const paymentQuery = query(
             collection(db, "payments"),
             where("uid", "==", currentUser.uid)
@@ -774,6 +826,7 @@ async function loadPaymentHistory() {
         container.innerHTML = "";
 
         payments.forEach(payment => {
+
             const item = document.createElement("div");
             item.className = "prediction";
 
@@ -798,47 +851,54 @@ async function loadPaymentHistory() {
         });
 
     } catch (error) {
+
         container.textContent =
             "Payment history error: " + error.message;
     }
 }
 
-/* VIP ACCESS */
-
-function isVipActive() {
-    if (
-        !currentUserData ||
-        currentUserData.subscriptionStatus !== "active" ||
-        currentUserData.plan !== "VIP"
-    ) {
-        return false;
-    }
-
-    const expiry = getExpiryDate();
-
-    return !!expiry && expiry > new Date();
-}
-
-/* LOAD PREDICTIONS */
+/* LOAD PREDICTIONS WITH SUBSCRIPTION CHECK */
 
 async function loadPredictions(type) {
+
     const container = document.getElementById(
         type === "standard"
             ? "standardPredictions"
             : "vipPredictions"
     );
 
-    if (!currentUser) return;
+    container.innerHTML = "";
+
+    if (!currentUser || !currentUserData) {
+
+        container.textContent = "Please login first.";
+        return;
+    }
+
+    // Standard and VIP both require an active subscription.
+
+    if (!isSubscriptionActive()) {
+
+        container.innerHTML =
+            '<div class="notice">🔒 Subscription required. Please choose a plan and wait for payment approval to access predictions.</div>';
+
+        return;
+    }
+
+    // Only active VIP subscribers can access VIP predictions.
 
     if (type === "vip" && !isVipActive()) {
+
         container.innerHTML =
-            '<div class="notice">VIP access requires an active VIP subscription. Subscribe to the VIP plan to unlock these predictions.</div>';
+            '<div class="notice">👑 VIP predictions require an active VIP subscription. Please subscribe to the VIP plan.</div>';
+
         return;
     }
 
     container.textContent = "Loading predictions...";
 
     try {
+
         const predictionQuery = query(
             collection(db, "predictions"),
             where("published", "==", true),
@@ -848,44 +908,53 @@ async function loadPredictions(type) {
         const snapshot = await getDocs(predictionQuery);
 
         if (snapshot.empty) {
-            container.textContent = "No published predictions available yet.";
+
+            container.textContent =
+                "No published predictions available yet.";
+
             return;
         }
 
         container.innerHTML = "";
 
         snapshot.forEach(item => {
+
             const data = item.data();
 
             const card = document.createElement("div");
             card.className = "prediction";
 
             const title = document.createElement("h3");
-            title.textContent = data.title || data.match || "Football Prediction";
+            title.textContent =
+                data.title || data.match || "Football Prediction";
 
             const badge = document.createElement("span");
             badge.className = "badge";
             badge.textContent = type.toUpperCase();
 
             const match = document.createElement("p");
-            match.textContent = "Match: " + (data.match || "Not specified");
+            match.textContent =
+                "Match: " + (data.match || "Not specified");
 
             const league = document.createElement("p");
-            league.textContent = "League: " + (data.league || "Not specified");
+            league.textContent =
+                "League: " + (data.league || "Not specified");
 
             const pick = document.createElement("p");
             pick.textContent =
-                "Prediction: " + (data.prediction || data.selection || "Not specified");
+                "Prediction: " +
+                (data.prediction || data.selection || "Not specified");
 
             const odds = document.createElement("p");
-            odds.textContent = "Odds: " + (data.odds ?? "Not supplied");
+            odds.textContent =
+                "Odds: " + (data.odds ?? "Not supplied");
 
             const date = document.createElement("p");
             date.className = "muted";
 
-            const matchDate = data.matchDate || data.date || "";
-
-            date.textContent = "Match date: " + formatMatchDate(matchDate);
+            date.textContent =
+                "Match date: " +
+                formatMatchDate(data.matchDate || data.date || "");
 
             const note = document.createElement("p");
             note.className = "muted";
@@ -897,12 +966,14 @@ async function loadPredictions(type) {
         });
 
     } catch (error) {
+
         container.textContent =
             "Prediction loading failed: " + error.message;
     }
 }
 
 function formatMatchDate(value) {
+
     if (!value) return "Not supplied";
 
     if (value.toDate) return value.toDate().toLocaleString();
@@ -930,6 +1001,7 @@ const fixtureSeason = "2026-27";
 let fixtureLoadInProgress = false;
 
 async function loadFreeFixtures() {
+
     const container = document.getElementById("freeFixtures");
     const status = document.getElementById("fixtureStatus");
 
@@ -947,8 +1019,10 @@ async function loadFreeFixtures() {
     let successfulSources = 0;
 
     try {
+
         const results = await Promise.allSettled(
             fixtureSources.map(async source => {
+
                 const url =
                     `https://raw.githubusercontent.com/openfootball/football.json/master/${fixtureSeason}/${source.file}`;
 
@@ -968,11 +1042,13 @@ async function loadFreeFixtures() {
         );
 
         results.forEach(result => {
+
             if (result.status !== "fulfilled") return;
 
             successfulSources++;
 
             result.value.matches.forEach(match => {
+
                 if (!match.date || !match.team1 || !match.team2) return;
 
                 const matchDate = new Date(match.date + "T12:00:00");
@@ -996,14 +1072,18 @@ async function loadFreeFixtures() {
         allFixtures = allFixtures.slice(0, 50);
 
         if (!successfulSources) {
+
             status.textContent =
                 "Fixture source is temporarily unavailable. Please try again later.";
+
             return;
         }
 
         if (!allFixtures.length) {
+
             status.textContent =
                 "No upcoming fixtures were found in the available datasets.";
+
             return;
         }
 
@@ -1011,6 +1091,7 @@ async function loadFreeFixtures() {
             `Loaded ${allFixtures.length} upcoming fixtures from ${successfulSources} available league datasets.`;
 
         allFixtures.forEach(fixture => {
+
             const card = document.createElement("div");
             card.className = "fixture";
 
@@ -1044,10 +1125,12 @@ async function loadFreeFixtures() {
         });
 
     } catch (error) {
+
         status.textContent =
             "Could not load fixtures: " + error.message;
 
     } finally {
+
         fixtureLoadInProgress = false;
     }
 }
@@ -1056,5 +1139,25 @@ async function loadFreeFixtures() {
 
 updatePaymentAmount();
 
+/* RECHECK SUBSCRIPTION WHEN USER RETURNS TO THE PAGE */
+
+document.addEventListener("visibilitychange", async () => {
+
+    if (document.visibilityState === "visible" && currentUser) {
+
+        await loadProfile();
+
+        const activePage = document.querySelector(".page.active");
+
+        if (activePage?.id === "standardPage") {
+            loadPredictions("standard");
+        }
+
+        if (activePage?.id === "vipPage") {
+            loadPredictions("vip");
+        }
+    }
+});
+
 </script></body>
-        </html>
+                                </html>
