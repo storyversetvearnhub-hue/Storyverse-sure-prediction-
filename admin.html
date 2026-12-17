@@ -2,68 +2,150 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SureBet Arena Admin Login</title>
-<style>
-*{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#101827;
-  color:white;
-  min-height:100vh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
+<title>SureBet Arena Admin Dashboard</title><style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#f1f5f9;color:#172033}
+header{background:#101827;color:white;padding:18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+header h2{color:#34d399;font-size:20px}
+button{border:0;padding:11px 15px;border-radius:7px;cursor:pointer;font-weight:bold}
+.logout{background:#ef4444;color:white}
+.container{max-width:1100px;margin:auto;padding:18px}
+.card{background:white;padding:18px;border-radius:12px;margin-bottom:16px;box-shadow:0 2px 9px #00000010}
+.login-box{max-width:400px;margin:70px auto}
+h2,h3{margin-bottom:13px}
+input,select,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #cbd5e1;border-radius:7px;font-size:15px}
+textarea{min-height:100px;resize:vertical}
+.primary{background:#059669;color:white}
+.danger{background:#dc2626;color:white}
+.secondary{background:#334155;color:white}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:16px}
+.tabs button{background:#dbeafe;color:#172033;white-space:nowrap}
+.tabs button.active{background:#059669;color:white}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.stat{background:#ecfdf5;padding:18px;border-radius:10px}
+.stat strong{display:block;font-size:24px;color:#047857;margin-top:8px}
+.item{border:1px solid #e2e8f0;padding:14px;border-radius:9px;margin:12px 0;overflow-wrap:anywhere}
+.item button{margin:5px 4px 0 0}
+.small{color:#64748b;font-size:13px;margin-top:5px}
+.hidden{display:none!important}
+#message{margin-top:12px;color:#dc2626;overflow-wrap:anywhere}
+.badge{display:inline-block;padding:5px 9px;border-radius:20px;background:#fef3c7;color:#92400e;font-size:12px}
+@media(max-width:500px){
+ header{align-items:flex-start}
+ .container{padding:12px}
 }
-.box{
-  width:100%;
-  max-width:400px;
-  background:#1d293b;
-  padding:28px;
-  border-radius:15px;
-}
-h2{text-align:center;color:#36d399}
-p{text-align:center;color:#cbd5e1}
-input,button{
-  width:100%;
-  padding:14px;
-  margin-top:14px;
-  border-radius:8px;
-  border:none;
-  font-size:16px;
-}
-input{background:#f1f5f9;color:#111}
-button{
-  background:#10b981;
-  color:white;
-  font-weight:bold;
-  cursor:pointer;
-}
-#message{
-  text-align:center;
-  margin-top:15px;
-  font-size:14px;
-  overflow-wrap:anywhere;
-}
-</style>
-</head>
-<body><div class="box">
-  <h2>SureBet Arena</h2>
-  <p>Admin Dashboard Login</p>  <form id="loginForm">
-    <input type="email" id="email" placeholder="Registered email" required>
-    <input type="password" id="password" placeholder="Password" required>
-    <button type="submit" id="loginBtn">LOGIN</button>
-  </form>  <div id="message"></div>
+</style></head><body><div id="loginPage">
+  <div class="card login-box">
+    <h2 style="text-align:center;color:#059669">SureBet Arena</h2>
+    <p style="text-align:center">Administrator Login</p><form id="loginForm">
+  <input id="email" type="email"
+    placeholder="Admin email" required
+    value="storyverseinternational@gmail.com">
+
+  <input id="password" type="password"
+    placeholder="Password" required>
+
+  <button class="primary" id="loginBtn" style="width:100%">
+    LOGIN
+  </button>
+</form>
+
+<p id="message"></p>
+
+  </div>
+</div><div id="dashboard" class="hidden"><header>
+  <h2>SureBet Arena Admin</h2>
+  <button class="logout" id="logoutBtn">Logout</button>
+</header><div class="container"><div class="tabs">
+  <button class="active" data-tab="overview">Overview</button>
+  <button data-tab="payments">Payments</button>
+  <button data-tab="users">Users</button>
+  <button data-tab="predictions">Predictions</button>
+  <button data-tab="publish">Publish</button>
+</div><section id="overview" class="tabPage">
+  <div class="card">
+    <h3>Dashboard Overview</h3>
+    <div class="stats">
+      <div class="stat">Registered Users<strong id="totalUsers">0</strong></div>
+      <div class="stat">Payments<strong id="totalPayments">0</strong></div>
+      <div class="stat">Pending Payments<strong id="pendingPayments">0</strong></div>
+      <div class="stat">Predictions<strong id="totalPredictions">0</strong></div>
+    </div>
+    <br>
+    <button class="primary" id="refreshBtn">Refresh Dashboard</button>
+    <p id="refreshMessage" class="small"></p>
+  </div>
+</section><section id="payments" class="tabPage hidden">
+  <div class="card">
+    <h3>Payment Submissions</h3>
+    <div id="paymentList">Loading payments...</div>
+  </div>
+</section><section id="users" class="tabPage hidden">
+  <div class="card">
+    <h3>Registered Users</h3>
+    <div id="userList">Loading users...</div>
+  </div>
+</section><section id="predictions" class="tabPage hidden">
+  <div class="card">
+    <h3>Published Predictions</h3>
+    <div id="predictionList">Loading predictions...</div>
+  </div>
+</section><section id="publish" class="tabPage hidden">
+  <div class="card">
+    <h3>Publish New Prediction</h3><form id="predictionForm">
+  <input id="match" placeholder="Match e.g. Arsenal vs Chelsea" required>
+
+  <input id="league" placeholder="League" required>
+
+  <select id="predictionType" required>
+    <option value="standard">Standard Prediction</option>
+    <option value="vip">VIP Prediction</option>
+  </select>
+
+  <input id="selection" placeholder="Prediction / Selection" required>
+
+  <input id="odds" placeholder="Odds (optional)">
+
+  <input id="matchDate" type="datetime-local">
+
+  <textarea id="predictionNote" placeholder="Additional information (optional)"></textarea>
+
+  <button class="primary" type="submit">Publish Prediction</button>
+</form>
+
+<p id="publishMessage" class="small"></p>
+
+  </div>
+</section></div>
 </div><script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+
 import {
   getAuth,
-  signInWithEmailAndPassword
-} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+  signInWithEmailAndPassword,
+  onAuthStateChanged,
+  signOut
+}
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+import {
+  getFirestore,
+  collection,
+  getDocs,
+  doc,
+  updateDoc,
+  deleteDoc,
+  addDoc,
+  Timestamp,
+  writeBatch,
+  serverTimestamp
+}
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyAZI3slfdnh_5h_Bl4IvnBQWq2KMaOPPec",
+  apiKey: "AIzaSyAZI3slfdnh_5h_Bl4IvnBQWq2K2MaOPPec",
   authDomain: "storyverse-sure-prediction.firebaseapp.com",
   databaseURL: "https://storyverse-sure-prediction-default-rtdb.firebaseio.com",
   projectId: "storyverse-sure-prediction",
@@ -73,34 +155,396 @@ const firebaseConfig = {
   measurementId: "G-7Q6EP35FV3"
 };
 
+const ADMIN_EMAIL = "storyverseinternational@gmail.com";
+
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
+const db = getFirestore(app);
 
-document.getElementById("loginForm").addEventListener("submit", async (e) => {
+const $ = id => document.getElementById(id);
+
+let currentUser = null;
+let usersData = [];
+let paymentsData = [];
+let predictionsData = [];
+
+function showMessage(id, text) {
+  $(id).textContent = text;
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[char]));
+}
+
+function dateText(value) {
+  if (!value) return "Not provided";
+  if (value.toDate) return value.toDate().toLocaleString();
+  return String(value);
+}
+
+// LOGIN
+$("loginForm").addEventListener("submit", async e => {
   e.preventDefault();
 
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-  const message = document.getElementById("message");
-  const button = document.getElementById("loginBtn");
+  const email = $("email").value.trim().toLowerCase();
+  const password = $("password").value;
 
-  button.disabled = true;
-  button.textContent = "PLEASE WAIT...";
-  message.textContent = "";
+  $("loginBtn").disabled = true;
+  $("loginBtn").textContent = "Logging in...";
+  showMessage("message", "");
 
   try {
-    await signInWithEmailAndPassword(auth, email, password);
+    const result = await signInWithEmailAndPassword(auth, email, password);
 
-    message.textContent = "Login successful. Opening dashboard...";
+    if (
+      result.user.email.toLowerCase() !== ADMIN_EMAIL ||
+      !result.user.emailVerified
+    ) {
+      await signOut(auth);
+      throw new Error("This account is not the verified administrator account.");
+    }
 
-    window.location.href = "dashboard.html";
-
-  } catch (error) {
-    message.textContent = error.message;
+  } catch(error) {
+    showMessage("message", error.message);
   } finally {
-    button.disabled = false;
-    button.textContent = "LOGIN";
+    $("loginBtn").disabled = false;
+    $("loginBtn").textContent = "LOGIN";
   }
 });
+
+// AUTHENTICATION STATE
+onAuthStateChanged(auth, async user => {
+  if (!user) {
+    currentUser = null;
+    $("loginPage").classList.remove("hidden");
+    $("dashboard").classList.add("hidden");
+    return;
+  }
+
+  if (
+    user.email.toLowerCase() !== ADMIN_EMAIL ||
+    !user.emailVerified
+  ) {
+    await signOut(auth);
+    showMessage("message", "Access denied. Use the verified admin account.");
+    return;
+  }
+
+  currentUser = user;
+  $("loginPage").classList.add("hidden");
+  $("dashboard").classList.remove("hidden");
+
+  await loadDashboard();
+});
+
+// LOGOUT
+$("logoutBtn").addEventListener("click", async () => {
+  await signOut(auth);
+});
+
+// TABS
+document.querySelectorAll("[data-tab]").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll("[data-tab]").forEach(b => b.classList.remove("active"));
+    button.classList.add("active");
+
+    document.querySelectorAll(".tabPage").forEach(page => page.classList.add("hidden"));
+    $(button.dataset.tab).classList.remove("hidden");
+  });
+});
+
+// LOAD DATA
+async function loadDashboard() {
+  try {
+    showMessage("refreshMessage", "Loading...");
+
+    const [usersSnap, paymentsSnap, predictionsSnap] = await Promise.all([
+      getDocs(collection(db, "users")),
+      getDocs(collection(db, "payments")),
+      getDocs(collection(db, "predictions"))
+    ]);
+
+    usersData = usersSnap.docs.map(d => ({id:d.id,...d.data()}));
+    paymentsData = paymentsSnap.docs.map(d => ({id:d.id,...d.data()}));
+    predictionsData = predictionsSnap.docs.map(d => ({id:d.id,...d.data()}));
+
+    $("totalUsers").textContent = usersData.length;
+    $("totalPayments").textContent = paymentsData.length;
+    $("pendingPayments").textContent =
+      paymentsData.filter(p => p.status === "pending").length;
+    $("totalPredictions").textContent = predictionsData.length;
+
+    renderPayments();
+    renderUsers();
+    renderPredictions();
+
+    showMessage("refreshMessage", "Dashboard updated successfully.");
+
+  } catch(error) {
+    showMessage("refreshMessage", "Error loading dashboard: " + error.message);
+  }
+}
+
+$("refreshBtn").addEventListener("click", loadDashboard);
+
+// PAYMENTS
+function renderPayments() {
+  const list = $("paymentList");
+
+  if (!paymentsData.length) {
+    list.innerHTML = "No payment submissions found.";
+    return;
+  }
+
+  list.innerHTML = paymentsData.map(p => `
+    <div class="item">
+      <h3>${escapeHTML(p.fullName || "Unknown User")}</h3>
+      <p>Email: ${escapeHTML(p.email)}</p>
+      <p>Plan: ${escapeHTML(p.plan)}</p>
+      <p>Amount: ₦${Number(p.amount || 0).toLocaleString()}</p>
+      <p>Transaction reference: ${escapeHTML(p.transactionReference)}</p>
+      <p>Date: ${escapeHTML(p.paymentDate)}</p>
+      <p>Status: <span class="badge">${escapeHTML(p.status)}</span></p>
+      ${p.status === "pending" ? `
+        <button class="primary" data-approve="${escapeHTML(p.id)}">Approve</button>
+        <button class="danger" data-reject="${escapeHTML(p.id)}">Reject</button>
+      ` : ""}
+    </div>
+  `).join("");
+
+  list.querySelectorAll("[data-approve]").forEach(button => {
+    button.addEventListener("click", () => approvePayment(button.dataset.approve));
+  });
+
+  list.querySelectorAll("[data-reject]").forEach(button => {
+    button.addEventListener("click", () => rejectPayment(button.dataset.reject));
+  });
+}
+
+// APPROVE PAYMENT AND ACTIVATE SUBSCRIPTION
+async function approvePayment(paymentId) {
+  const payment = paymentsData.find(p => p.id === paymentId);
+
+  if (!payment || payment.status !== "pending") {
+    alert("This payment is not pending.");
+    return;
+  }
+
+  if (!payment.uid) {
+    alert("Payment has no user ID.");
+    return;
+  }
+
+  const durations = {
+    Daily: 1,
+    Weekly: 7,
+    Monthly: 30,
+    VIP: 30
+  };
+
+  const days = durations[payment.plan];
+
+  if (!days) {
+    alert("Unknown subscription plan.");
+    return;
+  }
+
+  if (!confirm("Approve this payment and activate the user's subscription?")) return;
+
+  try {
+    const userRef = doc(db, "users", payment.uid);
+    const paymentRef = doc(db, "payments", paymentId);
+
+    const existingUser = usersData.find(u => u.id === payment.uid);
+
+    if (!existingUser) {
+      throw new Error("User account not found. Refresh and check the user's account.");
+    }
+
+    let expiry = new Date();
+    const oldExpiry = existingUser.expiresAt?.toDate
+      ? existingUser.expiresAt.toDate()
+      : null;
+
+    if (
+      existingUser.subscriptionStatus === "active" &&
+      oldExpiry &&
+      oldExpiry > expiry
+    ) {
+      expiry = oldExpiry;
+    }
+
+    expiry.setDate(expiry.getDate() + days);
+
+    const batch = writeBatch(db);
+
+    batch.update(userRef, {
+      subscriptionStatus: "active",
+      plan: payment.plan,
+      expiresAt: Timestamp.fromDate(expiry)
+    });
+
+    batch.update(paymentRef, {
+      status: "approved",
+      approvedAt: serverTimestamp(),
+      approvedBy: currentUser.uid
+    });
+
+    await batch.commit();
+
+    alert("Payment approved. Subscription activated successfully.");
+    await loadDashboard();
+
+  } catch(error) {
+    alert("Approval failed: " + error.message);
+  }
+}
+
+// REJECT PAYMENT
+async function rejectPayment(paymentId) {
+  if (!confirm("Are you sure you want to reject this payment?")) return;
+
+  try {
+    await updateDoc(doc(db, "payments", paymentId), {
+      status: "rejected",
+      rejectedAt: serverTimestamp(),
+      rejectedBy: currentUser.uid
+    });
+
+    alert("Payment rejected.");
+    await loadDashboard();
+
+  } catch(error) {
+    alert("Rejection failed: " + error.message);
+  }
+}
+
+// USERS
+function renderUsers() {
+  const list = $("userList");
+
+  if (!usersData.length) {
+    list.innerHTML = "No registered users found.";
+    return;
+  }
+
+  list.innerHTML = usersData.map(u => `
+    <div class="item">
+      <h3>${escapeHTML(u.fullName || "No name")}</h3>
+      <p>Email: ${escapeHTML(u.email)}</p>
+      <p>Phone: ${escapeHTML(u.phone)}</p>
+      <p>Subscription: ${escapeHTML(u.subscriptionStatus || "inactive")}</p>
+      <p>Plan: ${escapeHTML(u.plan || "None")}</p>
+      <p>Expires: ${escapeHTML(dateText(u.expiresAt))}</p>
+      <p class="small">User ID: ${escapeHTML(u.id)}</p>
+    </div>
+  `).join("");
+}
+
+// PREDICTIONS
+function renderPredictions() {
+  const list = $("predictionList");
+
+  if (!predictionsData.length) {
+    list.innerHTML = "No predictions found.";
+    return;
+  }
+
+  list.innerHTML = predictionsData.map(p => `
+    <div class="item">
+      <h3>${escapeHTML(p.match)}</h3>
+      <p>League: ${escapeHTML(p.league)}</p>
+      <p>Selection: ${escapeHTML(p.selection)}</p>
+      <p>Odds: ${escapeHTML(p.odds || "Not provided")}</p>
+      <p>Type: ${escapeHTML(p.type)}</p>
+      <p>Status: ${p.published ? "Published" : "Unpublished"}</p>
+      <button class="secondary" data-toggle="${escapeHTML(p.id)}">
+        ${p.published ? "Unpublish" : "Publish"}
+      </button>
+      <button class="danger" data-delete="${escapeHTML(p.id)}">Delete</button>
+    </div>
+  `).join("");
+
+  list.querySelectorAll("[data-toggle]").forEach(button => {
+    button.addEventListener("click", () => togglePrediction(button.dataset.toggle));
+  });
+
+  list.querySelectorAll("[data-delete]").forEach(button => {
+    button.addEventListener("click", () => deletePrediction(button.dataset.delete));
+  });
+}
+
+// PUBLISH PREDICTION
+$("predictionForm").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  const match = $("match").value.trim();
+  const league = $("league").value.trim();
+  const type = $("predictionType").value;
+  const selection = $("selection").value.trim();
+  const odds = $("odds").value.trim();
+  const matchDate = $("matchDate").value;
+  const note = $("predictionNote").value.trim();
+
+  try {
+    await addDoc(collection(db, "predictions"), {
+      match,
+      league,
+      type,
+      selection,
+      odds,
+      matchDate,
+      note,
+      published: true,
+      createdAt: serverTimestamp(),
+      createdBy: currentUser.uid
+    });
+
+    $("predictionForm").reset();
+    showMessage("publishMessage", "Prediction published successfully.");
+    await loadDashboard();
+
+  } catch(error) {
+    showMessage("publishMessage", "Publishing failed: " + error.message);
+  }
+});
+
+// PUBLISH / UNPUBLISH
+async function togglePrediction(id) {
+  const prediction = predictionsData.find(p => p.id === id);
+  if (!prediction) return;
+
+  try {
+    await updateDoc(doc(db, "predictions", id), {
+      published: !prediction.published
+    });
+
+    await loadDashboard();
+
+  } catch(error) {
+    alert("Update failed: " + error.message);
+  }
+}
+
+// DELETE PREDICTION
+async function deletePrediction(id) {
+  if (!confirm("Permanently delete this prediction?")) return;
+
+  try {
+    await deleteDoc(doc(db, "predictions", id));
+    alert("Prediction deleted.");
+    await loadDashboard();
+
+  } catch(error) {
+    alert("Delete failed: " + error.message);
+  }
+}
+
 </script></body>
-</html>
+                                                                            </html>
