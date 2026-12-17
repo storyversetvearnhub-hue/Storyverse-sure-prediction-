@@ -72,6 +72,7 @@ input::placeholder{color:#779285}
     background:linear-gradient(135deg,#20d47b,#0eaa60);color:#042014;
     font-weight:900;width:100%;padding:14px;border-radius:10px;margin-top:12px
 }
+.primary:disabled{opacity:.6;cursor:not-allowed}
 .secondary{background:#214a36;color:white;padding:12px;border-radius:9px;width:100%;margin-top:10px}
 .plan{background:#0b2118;border:1px solid #315342;padding:16px;border-radius:13px;margin-bottom:12px}
 .plan-price{color:var(--green);font-size:21px;font-weight:900;margin:8px 0}
@@ -111,22 +112,27 @@ footer{text-align:center;color:#779285;padding:25px 15px;font-size:12px;line-hei
 </style></head><body><header>
     <div class="logo">⚽ SUREBET <span>ARENA</span></div>
     <button id="logoutBtn" class="logout hidden">Logout</button>
-</header><div class="container"><section id="authSection">
-    <div class="auth-title">
-        <div class="ball">⚽</div>
-        <h1>SUREBET ARENA</h1>
-        <p>Your football prediction destination</p>
-    </div><div class="card">
+</header><div class="container"><section id="authSection"><div class="auth-title">
+    <div class="ball">⚽</div>
+    <h1>SUREBET ARENA</h1>
+    <p>Your football prediction destination</p>
+</div>
+
+<div class="card">
     <h2>Create Account</h2>
     <form id="registerForm">
         <label>Full Name</label>
         <input id="registerName" type="text" placeholder="Enter your full name" required>
+
         <label>Phone Number</label>
         <input id="registerPhone" type="tel" placeholder="Enter phone number" required>
+
         <label>Email Address</label>
         <input id="registerEmail" type="email" placeholder="Enter email address" required>
+
         <label>Password</label>
         <input id="registerPassword" type="password" minlength="6" placeholder="Minimum 6 characters" required>
+
         <button class="primary" type="submit" id="registerBtn">CREATE ACCOUNT</button>
     </form>
 </div>
@@ -136,8 +142,10 @@ footer{text-align:center;color:#779285;padding:25px 15px;font-size:12px;line-hei
     <form id="loginForm">
         <label>Email Address</label>
         <input id="loginEmail" type="email" required>
+
         <label>Password</label>
         <input id="loginPassword" type="password" required>
+
         <button class="primary" type="submit" id="loginBtn">LOGIN</button>
     </form>
 </div>
@@ -145,9 +153,21 @@ footer{text-align:center;color:#779285;padding:25px 15px;font-size:12px;line-hei
 </section><section id="dashboardSection" class="hidden"><div class="hero">
     <h1>Welcome, <span id="welcomeName">User</span> 👋</h1>
     <p>Welcome to your SureBet Arena dashboard.</p>
-    <div class="status-box"><span>Subscription</span><strong id="subscriptionStatus" class="red">INACTIVE</strong></div>
-    <div class="status-box"><span>Plan</span><strong id="currentPlan">None</strong></div>
-    <div class="status-box"><span>Expiry</span><strong id="expiryDate">Not active</strong></div>
+
+    <div class="status-box">
+        <span>Subscription</span>
+        <strong id="subscriptionStatus" class="red">INACTIVE</strong>
+    </div>
+
+    <div class="status-box">
+        <span>Plan</span>
+        <strong id="currentPlan">None</strong>
+    </div>
+
+    <div class="status-box">
+        <span>Expiry</span>
+        <strong id="expiryDate">Not active</strong>
+    </div>
 </div>
 
 <nav class="tabs">
@@ -160,11 +180,13 @@ footer{text-align:center;color:#779285;padding:25px 15px;font-size:12px;line-hei
 </nav>
 
 <div id="dashboardPage" class="page active">
+
     <div class="card">
         <h2>Dashboard Overview</h2>
         <p>Welcome to SureBet Arena.</p>
         <p class="muted">Choose a subscription plan to access our football predictions.</p>
     </div>
+
     <div class="card">
         <h3>Our Services</h3>
         <p>⚽ Standard football predictions</p>
@@ -173,33 +195,43 @@ footer{text-align:center;color:#779285;padding:25px 15px;font-size:12px;line-hei
         <p>💳 Subscription plans</p>
         <p>📋 Payment history</p>
     </div>
+
     <div class="card">
         <h3>Free Football Fixture Centre</h3>
         <p class="muted">Upcoming fixtures from a public football dataset.</p>
         <button class="secondary" id="homeFixturesBtn">VIEW UPCOMING FIXTURES</button>
     </div>
+
 </div>
 
 <div id="subscriptionPage" class="page">
     <div class="card">
         <h2>Choose Your Subscription</h2>
+
         <div class="plan">
-            <h3>Daily Plan</h3><div class="plan-price">₦1,000</div>
+            <h3>Daily Plan</h3>
+            <div class="plan-price">₦1,000</div>
             <p class="muted">Access for 1 day</p>
             <button class="primary choosePlan" data-plan="Daily">SELECT DAILY</button>
         </div>
+
         <div class="plan">
-            <h3>Weekly Plan</h3><div class="plan-price">₦3,000</div>
+            <h3>Weekly Plan</h3>
+            <div class="plan-price">₦3,000</div>
             <p class="muted">Access for 7 days</p>
             <button class="primary choosePlan" data-plan="Weekly">SELECT WEEKLY</button>
         </div>
+
         <div class="plan">
-            <h3>Monthly Plan</h3><div class="plan-price">₦10,000</div>
+            <h3>Monthly Plan</h3>
+            <div class="plan-price">₦10,000</div>
             <p class="muted">Access for 30 days</p>
             <button class="primary choosePlan" data-plan="Monthly">SELECT MONTHLY</button>
         </div>
+
         <div class="plan">
-            <h3>👑 VIP Plan</h3><div class="plan-price">₦20,000</div>
+            <h3>👑 VIP Plan</h3>
+            <div class="plan-price">₦20,000</div>
             <p class="muted">VIP access for 30 days</p>
             <button class="primary choosePlan" data-plan="VIP">SELECT VIP</button>
         </div>
@@ -209,6 +241,7 @@ footer{text-align:center;color:#779285;padding:25px 15px;font-size:12px;line-hei
 <div id="paymentPage" class="page">
     <div class="card">
         <h2>Make Payment</h2>
+
         <label>Selected Plan</label>
         <select id="paymentPlan">
             <option value="Daily">Daily</option>
@@ -216,9 +249,12 @@ footer{text-align:center;color:#779285;padding:25px 15px;font-size:12px;line-hei
             <option value="Monthly">Monthly</option>
             <option value="VIP">VIP</option>
         </select>
+
         <label>Payment Amount</label>
         <input id="paymentAmount" type="text" readonly value="₦1,000">
+
         <hr>
+
         <h3>Bank Transfer Details</h3>
         <div class="bank">
             <p>Bank Name: <strong>OPay</strong></p>
@@ -226,16 +262,24 @@ footer{text-align:center;color:#779285;padding:25px 15px;font-size:12px;line-hei
             <p>Account Name: <strong>Anslem Chukwuebuka Agbom</strong></p>
             <button type="button" class="secondary" id="copyAccountBtn">COPY ACCOUNT NUMBER</button>
         </div>
-        <div class="notice">Transfer the exact amount for your selected subscription. Enter your correct OPay transaction reference after making payment.</div>
+
+        <div class="notice">
+            Transfer the exact amount for your selected subscription. Enter your correct OPay transaction reference after making payment.
+        </div>
+
         <form id="paymentForm">
             <label>OPay Transaction Reference</label>
             <input type="text" id="transactionReference" placeholder="Enter transaction reference" maxlength="100" required>
+
             <label>Payment Date</label>
             <input type="date" id="paymentDate" required>
+
             <label>Payment Description (Optional)</label>
             <input type="text" id="paymentDescription" maxlength="200" placeholder="Enter payment details">
+
             <button type="submit" class="primary" id="submitPaymentBtn">SUBMIT PAYMENT</button>
         </form>
+
         <p id="paymentMessage" class="message"></p>
         <p class="muted">Your payment will remain pending until an administrator verifies it.</p>
     </div>
@@ -265,362 +309,614 @@ footer{text-align:center;color:#779285;padding:25px 15px;font-size:12px;line-hei
 </div>
 
 <div id="accountPage" class="page">
+
     <div class="card">
         <h2>My Account</h2>
+
         <form id="accountForm">
             <label>Full Name</label>
             <input id="accountName" type="text" required>
+
             <label>Phone Number</label>
             <input id="accountPhone" type="tel" required>
+
             <label>Email Address</label>
             <input id="accountEmail" type="email" readonly>
+
             <button class="primary" type="submit">UPDATE ACCOUNT</button>
         </form>
+
         <p id="accountMessage" class="message"></p>
     </div>
+
     <div class="card">
         <h2>My Payment History</h2>
         <div id="paymentHistory">Loading...</div>
     </div>
+
 </div>
 
-</section>
-</div><footer>
+</section></div><footer>
     © 2026 SureBet Arena. All rights reserved.<br>
     Football predictions are estimates, not guaranteed results.<br>
     Fixture information may be incomplete or delayed. Bet responsibly.
 </footer><script type="module">
+
 import {initializeApp} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+
 import {
-    getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,
-    signOut,onAuthStateChanged
+    getAuth,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    signOut,
+    onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
 import {
-    getFirestore,doc,setDoc,getDoc,collection,getDocs,
-    query,where,serverTimestamp
+    getFirestore,
+    doc,
+    setDoc,
+    getDoc,
+    collection,
+    getDocs,
+    query,
+    where,
+    serverTimestamp
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
+/* FIREBASE CONFIGURATION */
+
 const firebaseConfig = {
-    apiKey:"AIzaSyAZI3slfdnh_5h_Bl4IvnBQWq2K2MaOPPec",
-    authDomain:"storyverse-sure-prediction.firebaseapp.com",
-    projectId:"storyverse-sure-prediction",
-    storageBucket:"storyverse-sure-prediction.firebasestorage.app",
-    messagingSenderId:"277810608816",
-    appId:"1:277810608816:web:48a27a911f3da4a4181975",
-    measurementId:"G-7Q6EP35FV3"
+    apiKey: "AIzaSyAZI3slfdnh_5h_Bl4IvnBQWq2KMaOPPec",
+    authDomain: "storyverse-sure-prediction.firebaseapp.com",
+    databaseURL: "https://storyverse-sure-prediction-default-rtdb.firebaseio.com",
+    projectId: "storyverse-sure-prediction",
+    storageBucket: "storyverse-sure-prediction.firebasestorage.app",
+    messagingSenderId: "277810608816",
+    appId: "1:277810608816:web:48a27a911f3da4a4181975",
+    measurementId: "G-7Q6EP35FV3"
 };
 
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const db=getFirestore(app);
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
 
-let currentUser=null;
-let currentUserData=null;
+let currentUser = null;
+let currentUserData = null;
 
-const planPrices={Daily:1000,Weekly:3000,Monthly:10000,VIP:20000};
+const planPrices = {
+    Daily: 1000,
+    Weekly: 3000,
+    Monthly: 10000,
+    VIP: 20000
+};
 
-const authSection=document.getElementById("authSection");
-const dashboardSection=document.getElementById("dashboardSection");
-const logoutBtn=document.getElementById("logoutBtn");
+const authSection = document.getElementById("authSection");
+const dashboardSection = document.getElementById("dashboardSection");
+const logoutBtn = document.getElementById("logoutBtn");
 
-function showPage(pageId){
-    document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
-    document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+/* PAGE NAVIGATION */
+
+function showPage(pageId) {
+    document.querySelectorAll(".tabs button").forEach(button => {
+        button.classList.remove("active");
+    });
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
     document.getElementById(pageId).classList.add("active");
-    const button=document.querySelector(`.tabs button[data-page="${pageId}"]`);
-    if(button)button.classList.add("active");
+
+    const button = document.querySelector(
+        `.tabs button[data-page="${pageId}"]`
+    );
+
+    if (button) button.classList.add("active");
 }
 
-document.querySelectorAll(".tabs button").forEach(button=>{
-    button.addEventListener("click",()=>{
+document.querySelectorAll(".tabs button").forEach(button => {
+    button.addEventListener("click", () => {
         showPage(button.dataset.page);
-        if(button.dataset.page==="standardPage"){
+
+        if (button.dataset.page === "standardPage") {
             loadPredictions("standard");
             loadFreeFixtures();
         }
-        if(button.dataset.page==="vipPage")loadPredictions("vip");
-        if(button.dataset.page==="accountPage")loadPaymentHistory();
+
+        if (button.dataset.page === "vipPage") {
+            loadPredictions("vip");
+        }
+
+        if (button.dataset.page === "accountPage") {
+            loadPaymentHistory();
+        }
     });
 });
 
-document.querySelectorAll(".choosePlan").forEach(button=>{
-    button.addEventListener("click",()=>{
-        document.getElementById("paymentPlan").value=button.dataset.plan;
+/* SUBSCRIPTION PLANS */
+
+document.querySelectorAll(".choosePlan").forEach(button => {
+    button.addEventListener("click", () => {
+        document.getElementById("paymentPlan").value = button.dataset.plan;
         updatePaymentAmount();
         showPage("paymentPage");
     });
 });
 
-function updatePaymentAmount(){
-    const plan=document.getElementById("paymentPlan").value;
-    document.getElementById("paymentAmount").value=
-        "₦"+planPrices[plan].toLocaleString("en-NG");
-}
-document.getElementById("paymentPlan").addEventListener("change",updatePaymentAmount);
+function updatePaymentAmount() {
+    const plan = document.getElementById("paymentPlan").value;
 
-document.getElementById("copyAccountBtn").addEventListener("click",async()=>{
-    try{
+    document.getElementById("paymentAmount").value =
+        "₦" + planPrices[plan].toLocaleString("en-NG");
+}
+
+document.getElementById("paymentPlan").addEventListener(
+    "change",
+    updatePaymentAmount
+);
+
+/* COPY ACCOUNT NUMBER */
+
+document.getElementById("copyAccountBtn").addEventListener("click", async () => {
+    try {
         await navigator.clipboard.writeText("6587578800");
         alert("Account number copied successfully.");
-    }catch{
+    } catch {
         alert("Copy this account number: 6587578800");
     }
 });
 
-document.getElementById("homeFixturesBtn").addEventListener("click",()=>{
+/* FIXTURE BUTTONS */
+
+document.getElementById("homeFixturesBtn").addEventListener("click", () => {
     showPage("standardPage");
     loadFreeFixtures();
 });
 
-document.getElementById("refreshFixturesBtn").addEventListener("click",loadFreeFixtures);
+document.getElementById("refreshFixturesBtn").addEventListener(
+    "click",
+    loadFreeFixtures
+);
 
-document.getElementById("registerForm").addEventListener("submit",async event=>{
+/* REGISTRATION */
+
+document.getElementById("registerForm").addEventListener("submit", async event => {
     event.preventDefault();
-    const button=document.getElementById("registerBtn");
-    const name=document.getElementById("registerName").value.trim();
-    const phone=document.getElementById("registerPhone").value.trim();
-    const email=document.getElementById("registerEmail").value.trim();
-    const password=document.getElementById("registerPassword").value;
-    button.disabled=true;
-    button.textContent="CREATING ACCOUNT...";
-    try{
-        const result=await createUserWithEmailAndPassword(auth,email,password);
-        await setDoc(doc(db,"users",result.user.uid),{
-            uid:result.user.uid,fullName:name,phone,email,
-            subscriptionStatus:"inactive",plan:"",createdAt:serverTimestamp()
+
+    const button = document.getElementById("registerBtn");
+
+    const name = document.getElementById("registerName").value.trim();
+    const phone = document.getElementById("registerPhone").value.trim();
+    const email = document.getElementById("registerEmail").value.trim();
+    const password = document.getElementById("registerPassword").value;
+
+    button.disabled = true;
+    button.textContent = "CREATING ACCOUNT...";
+
+    try {
+        const result = await createUserWithEmailAndPassword(
+            auth,
+            email,
+            password
+        );
+
+        await setDoc(doc(db, "users", result.user.uid), {
+            uid: result.user.uid,
+            fullName: name,
+            phone: phone,
+            email: email,
+            subscriptionStatus: "inactive",
+            plan: "",
+            createdAt: serverTimestamp()
         });
+
         alert("Account created successfully.");
-    }catch(error){
-        alert("Registration failed: "+error.message);
-    }finally{
-        button.disabled=false;
-        button.textContent="CREATE ACCOUNT";
+
+    } catch (error) {
+        alert("Registration failed: " + error.message);
+    } finally {
+        button.disabled = false;
+        button.textContent = "CREATE ACCOUNT";
     }
 });
 
-document.getElementById("loginForm").addEventListener("submit",async event=>{
+/* LOGIN */
+
+document.getElementById("loginForm").addEventListener("submit", async event => {
     event.preventDefault();
-    const button=document.getElementById("loginBtn");
-    button.disabled=true;
-    button.textContent="LOGGING IN...";
-    try{
+
+    const button = document.getElementById("loginBtn");
+
+    button.disabled = true;
+    button.textContent = "LOGGING IN...";
+
+    try {
         await signInWithEmailAndPassword(
             auth,
             document.getElementById("loginEmail").value.trim(),
             document.getElementById("loginPassword").value
         );
-    }catch(error){
-        alert("Login failed: "+error.message);
-    }finally{
-        button.disabled=false;
-        button.textContent="LOGIN";
+
+    } catch (error) {
+        alert("Login failed: " + error.message);
+    } finally {
+        button.disabled = false;
+        button.textContent = "LOGIN";
     }
 });
 
-logoutBtn.addEventListener("click",()=>signOut(auth));
+/* LOGOUT */
 
-onAuthStateChanged(auth,async user=>{
-    currentUser=user;
-    if(user){
+logoutBtn.addEventListener("click", () => signOut(auth));
+
+/* AUTH STATE */
+
+onAuthStateChanged(auth, async user => {
+    currentUser = user;
+
+    if (user) {
         authSection.classList.add("hidden");
         dashboardSection.classList.remove("hidden");
         logoutBtn.classList.remove("hidden");
+
         await loadProfile();
         await loadPaymentHistory();
-    }else{
-        currentUserData=null;
+
+    } else {
+        currentUserData = null;
+
         authSection.classList.remove("hidden");
         dashboardSection.classList.add("hidden");
         logoutBtn.classList.add("hidden");
     }
 });
 
-async function loadProfile(){
-    if(!currentUser)return;
-    try{
-        const snapshot=await getDoc(doc(db,"users",currentUser.uid));
-        if(!snapshot.exists()){
+/* LOAD USER PROFILE */
+
+async function loadProfile() {
+    if (!currentUser) return;
+
+    try {
+        const snapshot = await getDoc(
+            doc(db, "users", currentUser.uid)
+        );
+
+        if (!snapshot.exists()) {
             alert("Your user profile was not found. Please contact support.");
             return;
         }
-        currentUserData=snapshot.data();
-        document.getElementById("welcomeName").textContent=currentUserData.fullName||"User";
-        document.getElementById("accountName").value=currentUserData.fullName||"";
-        document.getElementById("accountPhone").value=currentUserData.phone||"";
-        document.getElementById("accountEmail").value=currentUser.email||"";
+
+        currentUserData = snapshot.data();
+
+        document.getElementById("welcomeName").textContent =
+            currentUserData.fullName || "User";
+
+        document.getElementById("accountName").value =
+            currentUserData.fullName || "";
+
+        document.getElementById("accountPhone").value =
+            currentUserData.phone || "";
+
+        document.getElementById("accountEmail").value =
+            currentUser.email || "";
+
         updateSubscriptionDisplay();
-    }catch(error){
-        alert("Profile error: "+error.message);
+
+    } catch (error) {
+        alert("Profile error: " + error.message);
     }
 }
 
-function getExpiryDate(){
-    if(!currentUserData?.expiresAt)return null;
-    const value=currentUserData.expiresAt;
-    const date=value.toDate?value.toDate():new Date(value);
-    return Number.isNaN(date.getTime())?null:date;
+/* SUBSCRIPTION STATUS */
+
+function getExpiryDate() {
+    if (!currentUserData?.expiresAt) return null;
+
+    const value = currentUserData.expiresAt;
+
+    const date = value.toDate
+        ? value.toDate()
+        : new Date(value);
+
+    return Number.isNaN(date.getTime()) ? null : date;
 }
 
-function updateSubscriptionDisplay(){
-    if(!currentUserData)return;
-    const expiry=getExpiryDate();
-    const active=currentUserData.subscriptionStatus==="active"&&(!expiry||expiry>new Date());
-    const status=document.getElementById("subscriptionStatus");
-    status.textContent=active?"ACTIVE":"INACTIVE";
-    status.className=active?"green":"red";
-    document.getElementById("currentPlan").textContent=currentUserData.plan||"None";
-    document.getElementById("expiryDate").textContent=expiry?expiry.toLocaleString():"Not active";
+function updateSubscriptionDisplay() {
+    if (!currentUserData) return;
+
+    const expiry = getExpiryDate();
+
+    const active =
+        currentUserData.subscriptionStatus === "active" &&
+        (!expiry || expiry > new Date());
+
+    const status = document.getElementById("subscriptionStatus");
+
+    status.textContent = active ? "ACTIVE" : "INACTIVE";
+    status.className = active ? "green" : "red";
+
+    document.getElementById("currentPlan").textContent =
+        currentUserData.plan || "None";
+
+    document.getElementById("expiryDate").textContent =
+        expiry ? expiry.toLocaleString() : "Not active";
 }
 
-document.getElementById("accountForm").addEventListener("submit",async event=>{
+/* UPDATE ACCOUNT */
+
+document.getElementById("accountForm").addEventListener("submit", async event => {
     event.preventDefault();
-    if(!currentUser)return;
-    const name=document.getElementById("accountName").value.trim();
-    const phone=document.getElementById("accountPhone").value.trim();
-    try{
-        await setDoc(doc(db,"users",currentUser.uid),{fullName:name,phone},{merge:true});
-        currentUserData.fullName=name;
-        currentUserData.phone=phone;
-        document.getElementById("welcomeName").textContent=name;
-        document.getElementById("accountMessage").textContent="Account updated successfully.";
-    }catch(error){
-        document.getElementById("accountMessage").textContent="Update failed: "+error.message;
+
+    if (!currentUser) return;
+
+    const name = document.getElementById("accountName").value.trim();
+    const phone = document.getElementById("accountPhone").value.trim();
+
+    try {
+        await setDoc(
+            doc(db, "users", currentUser.uid),
+            { fullName: name, phone: phone },
+            { merge: true }
+        );
+
+        currentUserData.fullName = name;
+        currentUserData.phone = phone;
+
+        document.getElementById("welcomeName").textContent = name;
+
+        document.getElementById("accountMessage").textContent =
+            "Account updated successfully.";
+
+    } catch (error) {
+        document.getElementById("accountMessage").textContent =
+            "Update failed: " + error.message;
     }
 });
 
-document.getElementById("paymentForm").addEventListener("submit",async event=>{
+/* PAYMENT SUBMISSION */
+
+document.getElementById("paymentForm").addEventListener("submit", async event => {
     event.preventDefault();
-    if(!currentUser||!currentUserData){alert("Please login first.");return;}
-    const plan=document.getElementById("paymentPlan").value;
-    const reference=document.getElementById("transactionReference").value.trim();
-    const date=document.getElementById("paymentDate").value;
-    const description=document.getElementById("paymentDescription").value.trim();
-    const button=document.getElementById("submitPaymentBtn");
-    const message=document.getElementById("paymentMessage");
-    if(!reference||!date||!planPrices[plan]){alert("Enter valid payment details.");return;}
-    button.disabled=true;
-    button.textContent="SUBMITTING...";
-    try{
-        const paymentRef=doc(collection(db,"payments"));
-        await setDoc(paymentRef,{
-            paymentId:paymentRef.id,uid:currentUser.uid,
-            fullName:currentUserData.fullName||"",
-            email:currentUser.email||"",plan,amount:planPrices[plan],
-            transactionReference:reference,paymentDate:date,
-            description,status:"pending",createdAt:serverTimestamp()
-        });
-        message.textContent="Payment submitted successfully. Awaiting admin verification.";
-        message.className="message green";
-        document.getElementById("paymentForm").reset();
-        updatePaymentAmount();
-        await loadPaymentHistory();
-    }catch(error){
-        message.textContent="Payment submission failed: "+error.message;
-        message.className="message red";
-    }finally{
-        button.disabled=false;
-        button.textContent="SUBMIT PAYMENT";
-    }
-});
 
-async function loadPaymentHistory(){
-    if(!currentUser)return;
-    const container=document.getElementById("paymentHistory");
-    container.textContent="Loading payment history...";
-    try{
-        const paymentQuery=query(collection(db,"payments"),where("uid","==",currentUser.uid));
-        const snapshot=await getDocs(paymentQuery);
-        if(snapshot.empty){container.textContent="No payment records found.";return;}
-        const payments=[];
-        snapshot.forEach(item=>payments.push(item.data()));
-        payments.sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));
-        container.innerHTML="";
-        payments.forEach(payment=>{
-            const item=document.createElement("div");
-            item.className="prediction";
-            const title=document.createElement("h3");
-            title.textContent=(payment.plan||"Subscription")+" Plan";
-            const amount=document.createElement("p");
-            amount.textContent="Amount: ₦"+Number(payment.amount||0).toLocaleString("en-NG");
-            const status=document.createElement("p");
-            status.textContent="Status: "+String(payment.status||"pending").toUpperCase();
-            const reference=document.createElement("p");
-            reference.textContent="Reference: "+(payment.transactionReference||"");
-            item.append(title,amount,status,reference);
-            container.appendChild(item);
-        });
-    }catch(error){
-        container.textContent="Payment history error: "+error.message;
-    }
-}
-
-function isVipActive(){
-    if(!currentUserData||currentUserData.subscriptionStatus!=="active"||currentUserData.plan!=="VIP")return false;
-    const expiry=getExpiryDate();
-    return !!expiry&&expiry>new Date();
-}
-
-async function loadPredictions(type){
-    const container=document.getElementById(type==="standard"?"standardPredictions":"vipPredictions");
-    if(!currentUser)return;
-    if(type==="vip"&&!isVipActive()){
-        container.innerHTML='<div class="notice">VIP access requires an active VIP subscription. Subscribe to the VIP plan to unlock these predictions.</div>';
+    if (!currentUser || !currentUserData) {
+        alert("Please login first.");
         return;
     }
-    container.textContent="Loading predictions...";
-    try{
-        const predictionQuery=query(
-            collection(db,"predictions"),
-            where("published","==",true),
-            where("type","==",type)
-        );
-        const snapshot=await getDocs(predictionQuery);
-        if(snapshot.empty){container.textContent="No published predictions available yet.";return;}
-        container.innerHTML="";
-        snapshot.forEach(item=>{
-            const data=item.data();
-            const card=document.createElement("div");
-            card.className="prediction";
-            const title=document.createElement("h3");
-            title.textContent=data.title||data.match||"Football Prediction";
-            const badge=document.createElement("span");
-            badge.className="badge";
-            badge.textContent=type.toUpperCase();
-            const match=document.createElement("p");
-            match.textContent="Match: "+(data.match||"Not specified");
-            const league=document.createElement("p");
-            league.textContent="League: "+(data.league||"Not specified");
-            const pick=document.createElement("p");
-            pick.textContent="Prediction: "+(data.prediction||data.selection||"Not specified");
-            const odds=document.createElement("p");
-            odds.textContent="Odds: "+(data.odds??"Not supplied");
-            const date=document.createElement("p");
-            date.className="muted";
-            const matchDate=data.matchDate||data.date||"";
-            date.textContent="Match date: "+formatMatchDate(matchDate);
-            const note=document.createElement("p");
-            note.className="muted";
-            note.textContent=data.note||"";
-            card.append(title,badge,match,league,pick,odds,date,note);
-            container.appendChild(card);
+
+    const plan = document.getElementById("paymentPlan").value;
+    const reference = document.getElementById("transactionReference").value.trim();
+    const date = document.getElementById("paymentDate").value;
+    const description = document.getElementById("paymentDescription").value.trim();
+
+    const button = document.getElementById("submitPaymentBtn");
+    const message = document.getElementById("paymentMessage");
+
+    if (!reference || !date || !planPrices[plan]) {
+        alert("Enter valid payment details.");
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "SUBMITTING...";
+
+    try {
+        const paymentRef = doc(collection(db, "payments"));
+
+        await setDoc(paymentRef, {
+            paymentId: paymentRef.id,
+            uid: currentUser.uid,
+            fullName: currentUserData.fullName || "",
+            email: currentUser.email || "",
+            plan: plan,
+            amount: planPrices[plan],
+            transactionReference: reference,
+            paymentDate: date,
+            description: description,
+            status: "pending",
+            createdAt: serverTimestamp()
         });
-    }catch(error){
-        container.textContent="Prediction loading failed: "+error.message;
+
+        message.textContent =
+            "Payment submitted successfully. Awaiting admin verification.";
+
+        message.className = "message green";
+
+        document.getElementById("paymentForm").reset();
+
+        updatePaymentAmount();
+
+        await loadPaymentHistory();
+
+    } catch (error) {
+        message.textContent =
+            "Payment submission failed: " + error.message;
+
+        message.className = "message red";
+
+    } finally {
+        button.disabled = false;
+        button.textContent = "SUBMIT PAYMENT";
+    }
+});
+
+/* PAYMENT HISTORY */
+
+async function loadPaymentHistory() {
+    if (!currentUser) return;
+
+    const container = document.getElementById("paymentHistory");
+
+    container.textContent = "Loading payment history...";
+
+    try {
+        const paymentQuery = query(
+            collection(db, "payments"),
+            where("uid", "==", currentUser.uid)
+        );
+
+        const snapshot = await getDocs(paymentQuery);
+
+        if (snapshot.empty) {
+            container.textContent = "No payment records found.";
+            return;
+        }
+
+        const payments = [];
+
+        snapshot.forEach(item => payments.push(item.data()));
+
+        payments.sort((a, b) =>
+            (b.createdAt?.toMillis?.() || 0) -
+            (a.createdAt?.toMillis?.() || 0)
+        );
+
+        container.innerHTML = "";
+
+        payments.forEach(payment => {
+            const item = document.createElement("div");
+            item.className = "prediction";
+
+            const title = document.createElement("h3");
+            title.textContent = (payment.plan || "Subscription") + " Plan";
+
+            const amount = document.createElement("p");
+            amount.textContent =
+                "Amount: ₦" + Number(payment.amount || 0).toLocaleString("en-NG");
+
+            const status = document.createElement("p");
+            status.textContent =
+                "Status: " + String(payment.status || "pending").toUpperCase();
+
+            const reference = document.createElement("p");
+            reference.textContent =
+                "Reference: " + (payment.transactionReference || "");
+
+            item.append(title, amount, status, reference);
+
+            container.appendChild(item);
+        });
+
+    } catch (error) {
+        container.textContent =
+            "Payment history error: " + error.message;
     }
 }
 
-function formatMatchDate(value){
-    if(!value)return "Not supplied";
-    if(value.toDate)return value.toDate().toLocaleString();
-    const date=new Date(value);
-    return Number.isNaN(date.getTime())?String(value):date.toLocaleString();
+/* VIP ACCESS */
+
+function isVipActive() {
+    if (
+        !currentUserData ||
+        currentUserData.subscriptionStatus !== "active" ||
+        currentUserData.plan !== "VIP"
+    ) {
+        return false;
+    }
+
+    const expiry = getExpiryDate();
+
+    return !!expiry && expiry > new Date();
 }
 
-/* FREE OPENFOOTBALL FIXTURES
-   Public match schedule data. No API key required.
-   It does not provide live scores or bookmaker odds.
-*/
-const fixtureSources=[
+/* LOAD PREDICTIONS */
+
+async function loadPredictions(type) {
+    const container = document.getElementById(
+        type === "standard"
+            ? "standardPredictions"
+            : "vipPredictions"
+    );
+
+    if (!currentUser) return;
+
+    if (type === "vip" && !isVipActive()) {
+        container.innerHTML =
+            '<div class="notice">VIP access requires an active VIP subscription. Subscribe to the VIP plan to unlock these predictions.</div>';
+        return;
+    }
+
+    container.textContent = "Loading predictions...";
+
+    try {
+        const predictionQuery = query(
+            collection(db, "predictions"),
+            where("published", "==", true),
+            where("type", "==", type)
+        );
+
+        const snapshot = await getDocs(predictionQuery);
+
+        if (snapshot.empty) {
+            container.textContent = "No published predictions available yet.";
+            return;
+        }
+
+        container.innerHTML = "";
+
+        snapshot.forEach(item => {
+            const data = item.data();
+
+            const card = document.createElement("div");
+            card.className = "prediction";
+
+            const title = document.createElement("h3");
+            title.textContent = data.title || data.match || "Football Prediction";
+
+            const badge = document.createElement("span");
+            badge.className = "badge";
+            badge.textContent = type.toUpperCase();
+
+            const match = document.createElement("p");
+            match.textContent = "Match: " + (data.match || "Not specified");
+
+            const league = document.createElement("p");
+            league.textContent = "League: " + (data.league || "Not specified");
+
+            const pick = document.createElement("p");
+            pick.textContent =
+                "Prediction: " + (data.prediction || data.selection || "Not specified");
+
+            const odds = document.createElement("p");
+            odds.textContent = "Odds: " + (data.odds ?? "Not supplied");
+
+            const date = document.createElement("p");
+            date.className = "muted";
+
+            const matchDate = data.matchDate || data.date || "";
+
+            date.textContent = "Match date: " + formatMatchDate(matchDate);
+
+            const note = document.createElement("p");
+            note.className = "muted";
+            note.textContent = data.note || "";
+
+            card.append(title, badge, match, league, pick, odds, date, note);
+
+            container.appendChild(card);
+        });
+
+    } catch (error) {
+        container.textContent =
+            "Prediction loading failed: " + error.message;
+    }
+}
+
+function formatMatchDate(value) {
+    if (!value) return "Not supplied";
+
+    if (value.toDate) return value.toDate().toLocaleString();
+
+    const date = new Date(value);
+
+    return Number.isNaN(date.getTime())
+        ? String(value)
+        : date.toLocaleString();
+}
+
+/* FREE OPENFOOTBALL FIXTURES */
+
+const fixtureSources = [
     {name:"English Premier League",file:"en.1.json"},
     {name:"English Championship",file:"en.2.json"},
     {name:"German Bundesliga",file:"de.1.json"},
@@ -629,97 +925,136 @@ const fixtureSources=[
     {name:"French Ligue 1",file:"fr.1.json"}
 ];
 
-const fixtureSeason="2026-27";
-let fixtureLoadInProgress=false;
+const fixtureSeason = "2026-27";
 
-async function loadFreeFixtures(){
-    const container=document.getElementById("freeFixtures");
-    const status=document.getElementById("fixtureStatus");
-    if(fixtureLoadInProgress)return;
-    fixtureLoadInProgress=true;
-    container.innerHTML="";
-    status.textContent="Loading free football fixtures...";
-    const today=new Date();
-    today.setHours(0,0,0,0);
-    let allFixtures=[];
-    let successfulSources=0;
+let fixtureLoadInProgress = false;
 
-    try{
-        const results=await Promise.allSettled(
-            fixtureSources.map(async source=>{
-                const url=`https://raw.githubusercontent.com/openfootball/football.json/master/${fixtureSeason}/${source.file}`;
-                const response=await fetch(url,{cache:"no-store"});
-                if(!response.ok)throw new Error("Dataset unavailable");
-                const data=await response.json();
-                return {league:source.name,matches:data.matches||[]};
+async function loadFreeFixtures() {
+    const container = document.getElementById("freeFixtures");
+    const status = document.getElementById("fixtureStatus");
+
+    if (fixtureLoadInProgress) return;
+
+    fixtureLoadInProgress = true;
+
+    container.innerHTML = "";
+    status.textContent = "Loading free football fixtures...";
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    let allFixtures = [];
+    let successfulSources = 0;
+
+    try {
+        const results = await Promise.allSettled(
+            fixtureSources.map(async source => {
+                const url =
+                    `https://raw.githubusercontent.com/openfootball/football.json/master/${fixtureSeason}/${source.file}`;
+
+                const response = await fetch(url, { cache: "no-store" });
+
+                if (!response.ok) {
+                    throw new Error("Dataset unavailable");
+                }
+
+                const data = await response.json();
+
+                return {
+                    league: source.name,
+                    matches: data.matches || []
+                };
             })
         );
 
-        results.forEach(result=>{
-            if(result.status!=="fulfilled")return;
+        results.forEach(result => {
+            if (result.status !== "fulfilled") return;
+
             successfulSources++;
-            result.value.matches.forEach(match=>{
-                if(!match.date||!match.team1||!match.team2)return;
-                const matchDate=new Date(match.date+"T12:00:00");
-                if(Number.isNaN(matchDate.getTime())||matchDate<today)return;
-                if(match.score?.ft)return;
+
+            result.value.matches.forEach(match => {
+                if (!match.date || !match.team1 || !match.team2) return;
+
+                const matchDate = new Date(match.date + "T12:00:00");
+
+                if (Number.isNaN(matchDate.getTime()) || matchDate < today) return;
+
+                if (match.score?.ft) return;
+
                 allFixtures.push({
-                    league:result.value.league,
-                    date:match.date,
-                    home:match.team1,
-                    away:match.team2,
-                    round:match.round||"Fixture"
+                    league: result.value.league,
+                    date: match.date,
+                    home: match.team1,
+                    away: match.team2,
+                    round: match.round || "Fixture"
                 });
             });
         });
 
-        allFixtures.sort((a,b)=>a.date.localeCompare(b.date));
-        allFixtures=allFixtures.slice(0,50);
+        allFixtures.sort((a, b) => a.date.localeCompare(b.date));
 
-        if(!successfulSources){
-            status.textContent="Fixture source is temporarily unavailable. Please try again later.";
+        allFixtures = allFixtures.slice(0, 50);
+
+        if (!successfulSources) {
+            status.textContent =
+                "Fixture source is temporarily unavailable. Please try again later.";
             return;
         }
-        if(!allFixtures.length){
-            status.textContent="No upcoming fixtures were found in the available datasets.";
+
+        if (!allFixtures.length) {
+            status.textContent =
+                "No upcoming fixtures were found in the available datasets.";
             return;
         }
 
-        status.textContent=`Loaded ${allFixtures.length} upcoming fixtures from ${successfulSources} available league datasets.`;
+        status.textContent =
+            `Loaded ${allFixtures.length} upcoming fixtures from ${successfulSources} available league datasets.`;
 
-        allFixtures.forEach(fixture=>{
-            const card=document.createElement("div");
-            card.className="fixture";
+        allFixtures.forEach(fixture => {
+            const card = document.createElement("div");
+            card.className = "fixture";
 
-            const league=document.createElement("div");
-            league.className="fixture-league";
-            league.textContent=fixture.league;
+            const league = document.createElement("div");
+            league.className = "fixture-league";
+            league.textContent = fixture.league;
 
-            const teams=document.createElement("div");
-            teams.className="fixture-teams";
-            teams.textContent=fixture.home+" vs "+fixture.away;
+            const teams = document.createElement("div");
+            teams.className = "fixture-teams";
+            teams.textContent = fixture.home + " vs " + fixture.away;
 
-            const date=document.createElement("div");
-            date.className="fixture-date";
-            date.textContent=new Date(fixture.date+"T12:00:00").toLocaleDateString(
-                undefined,{weekday:"short",year:"numeric",month:"short",day:"numeric"}
-            );
+            const date = document.createElement("div");
+            date.className = "fixture-date";
 
-            const round=document.createElement("div");
-            round.className="fixture-date";
-            round.textContent=fixture.round;
+            date.textContent = new Date(
+                fixture.date + "T12:00:00"
+            ).toLocaleDateString(undefined, {
+                weekday: "short",
+                year: "numeric",
+                month: "short",
+                day: "numeric"
+            });
 
-            card.append(league,teams,date,round);
+            const round = document.createElement("div");
+            round.className = "fixture-date";
+            round.textContent = fixture.round;
+
+            card.append(league, teams, date, round);
+
             container.appendChild(card);
         });
 
-    }catch(error){
-        status.textContent="Could not load fixtures: "+error.message;
-    }finally{
-        fixtureLoadInProgress=false;
+    } catch (error) {
+        status.textContent =
+            "Could not load fixtures: " + error.message;
+
+    } finally {
+        fixtureLoadInProgress = false;
     }
 }
 
+/* INITIAL PAYMENT AMOUNT */
+
 updatePaymentAmount();
+
 </script></body>
-            </html>
+        </html>
