@@ -47,7 +47,11 @@ td button{margin:3px;padding:8px 10px;font-size:12px}
 .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .empty{padding:20px;text-align:center;color:#718096}
 #notice{position:fixed;bottom:15px;left:15px;right:15px;max-width:450px;margin:auto;background:#172033;color:white;padding:13px;border-radius:8px;display:none;z-index:10}
-@media(max-width:500px){header h2{font-size:17px}main{padding:10px}.panel{padding:10px}}
+@media(max-width:500px){
+header h2{font-size:17px}
+main{padding:10px}
+.panel{padding:10px}
+}
 </style></head><body><div id="loginPage" class="login-page">
   <div class="login-card">
     <h2>SureBet Arena</h2>
@@ -80,17 +84,15 @@ td button{margin:3px;padding:8px 10px;font-size:12px}
   <button data-tab="predictions">Predictions</button>
   <button data-tab="publish">Publish Prediction</button>
 </nav><main><section id="overview" class="section active">
-  <h3>Dashboard Overview</h3>
-  <div class="cards">
+  <h3>Dashboard Overview</h3>  <div class="cards">
     <div class="card"><span>Total Users</span><strong id="totalUsers">0</strong></div>
     <div class="card"><span>Total Payments</span><strong id="totalPayments">0</strong></div>
     <div class="card"><span>Pending Payments</span><strong id="pendingPayments">0</strong></div>
     <div class="card"><span>Active Subscribers</span><strong id="activeUsers">0</strong></div>
     <div class="card"><span>Predictions</span><strong id="totalPredictions">0</strong></div>
-  </div>
-  <div class="panel">
+  </div>  <div class="panel">
     <h3>Admin Information</h3>
-    <p>Use the menu above to manage registered users, approve payments and publish predictions.</p>
+    <p>Manage registered users, approve payments and publish predictions.</p>
   </div>
 </section><section id="users" class="section">
   <h3>Registered Users</h3>
@@ -98,8 +100,12 @@ td button{margin:3px;padding:8px 10px;font-size:12px}
     <table>
       <thead>
         <tr>
-          <th>Name</th><th>Email</th><th>Phone</th>
-          <th>Subscription</th><th>Plan</th><th>Expiry</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Subscription</th>
+          <th>Plan</th>
+          <th>Expiry</th>
         </tr>
       </thead>
       <tbody id="usersTable"></tbody>
@@ -111,8 +117,13 @@ td button{margin:3px;padding:8px 10px;font-size:12px}
     <table>
       <thead>
         <tr>
-          <th>User</th><th>Plan</th><th>Amount</th>
-          <th>Reference</th><th>Date</th><th>Status</th><th>Action</th>
+          <th>User</th>
+          <th>Plan</th>
+          <th>Amount</th>
+          <th>Reference</th>
+          <th>Date</th>
+          <th>Status</th>
+          <th>Action</th>
         </tr>
       </thead>
       <tbody id="paymentsTable"></tbody>
@@ -124,19 +135,24 @@ td button{margin:3px;padding:8px 10px;font-size:12px}
     <table>
       <thead>
         <tr>
-          <th>Match</th><th>League</th><th>Prediction</th>
-          <th>Odds</th><th>Type</th><th>Status</th><th>Actions</th>
+          <th>Match</th>
+          <th>League</th>
+          <th>Prediction</th>
+          <th>Odds</th>
+          <th>Type</th>
+          <th>Status</th>
+          <th>Actions</th>
         </tr>
       </thead>
       <tbody id="predictionsTable"></tbody>
     </table>
   </div>
 </section><section id="publish" class="section">
-  <h3>Publish New Prediction</h3>
-  <div class="panel">
-    <form id="predictionForm">
-      <label>Match</label>
-      <input id="match" required placeholder="Example: Arsenal vs Chelsea">  <label>League</label>
+  <h3>Publish New Prediction</h3>  <div class="panel">
+    <form id="predictionForm">  <label>Match</label>
+  <input id="match" required placeholder="Example: Arsenal vs Chelsea">
+
+  <label>League</label>
   <input id="league" required placeholder="Example: Premier League">
 
   <label>Prediction / Selection</label>
@@ -150,6 +166,7 @@ td button{margin:3px;padding:8px 10px;font-size:12px}
       <label>Match Date</label>
       <input id="matchDate" type="datetime-local">
     </div>
+
     <div>
       <label>Prediction Type</label>
       <select id="predictionType">
@@ -163,11 +180,13 @@ td button{margin:3px;padding:8px 10px;font-size:12px}
   <textarea id="note" placeholder="Enter additional information"></textarea>
 
   <button class="primary" type="submit">Publish Prediction</button>
+
 </form>
 
   </div>
 </section></main>
 </div><div id="notice"></div><script type="module">
+
 import { initializeApp }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
@@ -189,6 +208,15 @@ import {
   deleteDoc,
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+
+/* ADMIN ACCOUNT DETAILS */
+
+const ADMIN_EMAIL = "storyverseinternational@gmail.com";
+const ADMIN_UID = "huF308WYujMaGaQBA2c9jAb5glJ2";
+
+
+/* FIREBASE CONFIGURATION */
 
 const firebaseConfig = {
   apiKey: "AIzaSyAZI3slfdnh_5h_Bl4IvnBQWq2KMaOPPec",
@@ -212,11 +240,15 @@ let usersData = [];
 let paymentsData = [];
 let predictionsData = [];
 
+
 function showNotice(message){
   const box = $("notice");
   box.textContent = message;
   box.style.display = "block";
-  setTimeout(()=>box.style.display="none",3500);
+
+  setTimeout(()=>{
+    box.style.display = "none";
+  },3500);
 }
 
 function loginMessage(message){
@@ -225,7 +257,11 @@ function loginMessage(message){
 
 function escapeHTML(value){
   return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
   })[char]);
 }
 
@@ -235,12 +271,23 @@ function money(value){
 
 function dateText(value){
   if(!value) return "-";
-  if(value.toDate) return value.toDate().toLocaleString();
+
+  if(value.toDate){
+    return value.toDate().toLocaleString();
+  }
+
   const date = new Date(value);
-  return isNaN(date.getTime()) ? String(value) : date.toLocaleString();
+
+  return isNaN(date.getTime())
+    ? String(value)
+    : date.toLocaleString();
 }
 
-$("loginBtn").addEventListener("click", async()=>{
+
+/* LOGIN WITH EMAIL AND PASSWORD */
+
+$("loginBtn").addEventListener("click",async()=>{
+
   const email = $("adminEmail").value.trim();
   const password = $("adminPassword").value;
 
@@ -253,79 +300,155 @@ $("loginBtn").addEventListener("click", async()=>{
   $("loginBtn").textContent = "Signing in...";
 
   try{
+
     await signInWithEmailAndPassword(auth,email,password);
+
     loginMessage("");
+
   }catch(error){
+
     loginMessage("Login failed: " + error.message);
+
   }finally{
+
     $("loginBtn").disabled = false;
     $("loginBtn").textContent = "Login to Admin";
+
+  }
+
+});
+
+
+$("adminPassword").addEventListener("keydown",event=>{
+  if(event.key==="Enter"){
+    $("loginBtn").click();
   }
 });
 
-$("adminPassword").addEventListener("keydown",event=>{
-  if(event.key==="Enter") $("loginBtn").click();
-});
+
+/* AUTOMATIC EMAIL AND UID VERIFICATION */
 
 onAuthStateChanged(auth,async user=>{
+
   if(!user){
+
     currentAdmin = null;
+
     $("loginPage").classList.remove("hidden");
     $("dashboard").classList.add("hidden");
+
+    return;
+  }
+
+  const email = (user.email || "").trim().toLowerCase();
+
+  const emailMatches = email === ADMIN_EMAIL.toLowerCase();
+  const uidMatches = user.uid === ADMIN_UID;
+
+  if(!emailMatches || !uidMatches){
+
+    currentAdmin = null;
+
+    await signOut(auth);
+
+    $("loginPage").classList.remove("hidden");
+    $("dashboard").classList.add("hidden");
+
+    loginMessage("Access denied. This account is not authorized.");
+
     return;
   }
 
   currentAdmin = user;
+
   $("loginPage").classList.add("hidden");
   $("dashboard").classList.remove("hidden");
-  $("adminAccount").textContent = user.email || "Signed in";
+
+  $("adminAccount").textContent = user.email;
 
   try{
+
     await loadAllData();
+
   }catch(error){
+
     showNotice("Dashboard error: " + error.message);
     console.error(error);
+
   }
+
 });
+
+
+/* LOGOUT */
 
 $("logoutBtn").addEventListener("click",async()=>{
   await signOut(auth);
 });
 
+
+/* NAVIGATION */
+
 document.querySelectorAll("nav button").forEach(button=>{
+
   button.addEventListener("click",()=>{
-    document.querySelectorAll("nav button").forEach(item=>item.classList.remove("active"));
-    document.querySelectorAll(".section").forEach(item=>item.classList.remove("active"));
+
+    document.querySelectorAll("nav button")
+      .forEach(item=>item.classList.remove("active"));
+
+    document.querySelectorAll(".section")
+      .forEach(item=>item.classList.remove("active"));
 
     button.classList.add("active");
     $(button.dataset.tab).classList.add("active");
+
   });
+
 });
 
+
+/* LOAD ALL DATA */
+
 async function loadAllData(){
+
+  if(!currentAdmin) return;
+
   await Promise.all([
     loadUsers(),
     loadPayments(),
     loadPredictions()
   ]);
+
   updateOverview();
+
 }
 
+
+/* LOAD USERS */
+
 async function loadUsers(){
+
   const snapshot = await getDocs(collection(db,"users"));
+
   usersData = snapshot.docs.map(item=>({
-    id:item.id,...item.data()
+    id:item.id,
+    ...item.data()
   }));
 
   $("usersTable").innerHTML = "";
 
   if(!usersData.length){
-    $("usersTable").innerHTML = '<tr><td colspan="6" class="empty">No registered users found.</td></tr>';
+
+    $("usersTable").innerHTML =
+      '<tr><td colspan="6" class="empty">No registered users found.</td></tr>';
+
     return;
   }
 
   usersData.forEach(user=>{
+
     const row = document.createElement("tr");
+
     row.innerHTML = `
       <td>${escapeHTML(user.fullName || user.name || "-")}</td>
       <td>${escapeHTML(user.email || "-")}</td>
@@ -334,20 +457,32 @@ async function loadUsers(){
       <td>${escapeHTML(user.plan || "-")}</td>
       <td>${escapeHTML(dateText(user.expiresAt))}</td>
     `;
+
     $("usersTable").appendChild(row);
+
   });
+
 }
 
+
+/* LOAD PAYMENTS */
+
 async function loadPayments(){
+
   const snapshot = await getDocs(collection(db,"payments"));
+
   paymentsData = snapshot.docs.map(item=>({
-    id:item.id,...item.data()
+    id:item.id,
+    ...item.data()
   }));
 
   $("paymentsTable").innerHTML = "";
 
   if(!paymentsData.length){
-    $("paymentsTable").innerHTML = '<tr><td colspan="7" class="empty">No payments found.</td></tr>';
+
+    $("paymentsTable").innerHTML =
+      '<tr><td colspan="7" class="empty">No payments found.</td></tr>';
+
     return;
   }
 
@@ -356,17 +491,29 @@ async function loadPayments(){
   );
 
   paymentsData.forEach(payment=>{
+
     const row = document.createElement("tr");
+
     const status = String(payment.status || "pending").toLowerCase();
 
     let action = "";
+
     if(status==="pending"){
+
       action = `
-        <button class="success" data-action="approve" data-id="${escapeHTML(payment.id)}">Approve</button>
-        <button class="danger" data-action="reject" data-id="${escapeHTML(payment.id)}">Reject</button>
+        <button class="success"
+          data-action="approve"
+          data-id="${escapeHTML(payment.id)}">Approve</button>
+
+        <button class="danger"
+          data-action="reject"
+          data-id="${escapeHTML(payment.id)}">Reject</button>
       `;
+
     }else{
+
       action = '<span class="badge">Processed</span>';
+
     }
 
     row.innerHTML = `
@@ -375,41 +522,69 @@ async function loadPayments(){
       <td>${money(payment.amount)}</td>
       <td>${escapeHTML(payment.transactionReference || "-")}</td>
       <td>${escapeHTML(dateText(payment.paymentDate || payment.createdAt))}</td>
-      <td><span class="badge ${status==="approved"?"green":status==="rejected"?"red":"orange"}">${escapeHTML(status)}</span></td>
+      <td>
+        <span class="badge ${
+          status==="approved"?"green":
+          status==="rejected"?"red":"orange"
+        }">${escapeHTML(status)}</span>
+      </td>
       <td>${action}</td>
     `;
+
     $("paymentsTable").appendChild(row);
+
   });
+
 }
 
+
+/* PAYMENT ACTIONS */
+
 $("paymentsTable").addEventListener("click",async event=>{
+
   const button = event.target.closest("button[data-action]");
+
   if(!button) return;
 
   const payment = paymentsData.find(item=>item.id===button.dataset.id);
+
   if(!payment) return;
 
   if(button.dataset.action==="approve"){
     await approvePayment(payment);
-  }else if(button.dataset.action==="reject"){
+  }
+
+  if(button.dataset.action==="reject"){
     await rejectPayment(payment);
   }
+
 });
 
+
+/* APPROVE PAYMENT */
+
 async function approvePayment(payment){
+
   if(!payment.uid){
+
     showNotice("This payment has no user UID. Cannot credit account.");
+
     return;
   }
 
-  if(!confirm("Approve this payment and activate the user's subscription?")) return;
+  if(!confirm("Approve this payment and activate the user's subscription?")){
+    return;
+  }
 
   try{
+
     const userRef = doc(db,"users",payment.uid);
     const userSnap = await getDoc(userRef);
 
     if(!userSnap.exists()){
+
       showNotice("User account was not found.");
+
       return;
     }
 
@@ -421,23 +596,33 @@ async function approvePayment(payment){
     };
 
     const days = durations[payment.plan];
+
     if(!days){
+
       showNotice("Unknown subscription plan.");
+
       return;
     }
 
     const userData = userSnap.data();
+
     let start = Date.now();
 
     if(userData.expiresAt){
-      let oldExpiry = userData.expiresAt.toDate
+
+      const oldExpiry = userData.expiresAt.toDate
         ? userData.expiresAt.toDate().getTime()
         : new Date(userData.expiresAt).getTime();
 
-      if(oldExpiry > start) start = oldExpiry;
+      if(oldExpiry > start){
+        start = oldExpiry;
+      }
+
     }
 
-    const expiry = new Date(start + days*24*60*60*1000);
+    const expiry = new Date(
+      start + days*24*60*60*1000
+    );
 
     await updateDoc(userRef,{
       subscriptionStatus:"active",
@@ -451,91 +636,162 @@ async function approvePayment(payment){
     });
 
     showNotice("Payment approved. User subscription activated.");
+
     await loadAllData();
 
   }catch(error){
+
     showNotice("Approval failed: " + error.message);
+
     console.error(error);
+
   }
+
 }
 
+
+/* REJECT PAYMENT */
+
 async function rejectPayment(payment){
+
   if(!confirm("Reject this payment?")) return;
 
   try{
+
     await updateDoc(doc(db,"payments",payment.id),{
       status:"rejected",
       rejectedAt:serverTimestamp()
     });
 
     showNotice("Payment rejected.");
+
     await loadAllData();
+
   }catch(error){
+
     showNotice("Rejection failed: " + error.message);
+
   }
+
 }
 
+
+/* LOAD PREDICTIONS */
+
 async function loadPredictions(){
+
   const snapshot = await getDocs(collection(db,"predictions"));
+
   predictionsData = snapshot.docs.map(item=>({
-    id:item.id,...item.data()
+    id:item.id,
+    ...item.data()
   }));
 
   $("predictionsTable").innerHTML = "";
 
   if(!predictionsData.length){
-    $("predictionsTable").innerHTML = '<tr><td colspan="7" class="empty">No predictions published yet.</td></tr>';
+
+    $("predictionsTable").innerHTML =
+      '<tr><td colspan="7" class="empty">No predictions published yet.</td></tr>';
+
     return;
   }
 
   predictionsData.forEach(prediction=>{
+
     const row = document.createElement("tr");
+
     row.innerHTML = `
       <td>${escapeHTML(prediction.match || "-")}</td>
       <td>${escapeHTML(prediction.league || "-")}</td>
       <td>${escapeHTML(prediction.prediction || prediction.selection || "-")}</td>
       <td>${escapeHTML(prediction.odds || "-")}</td>
       <td>${escapeHTML(prediction.type || "standard")}</td>
-      <td><span class="badge ${prediction.published?"green":"orange"}">${prediction.published?"Published":"Hidden"}</span></td>
       <td>
-        <button class="warning" data-action="toggle" data-id="${escapeHTML(prediction.id)}">${prediction.published?"Hide":"Publish"}</button>
-        <button class="danger" data-action="delete" data-id="${escapeHTML(prediction.id)}">Delete</button>
+        <span class="badge ${prediction.published?"green":"orange"}">
+          ${prediction.published?"Published":"Hidden"}
+        </span>
+      </td>
+      <td>
+        <button class="warning"
+          data-action="toggle"
+          data-id="${escapeHTML(prediction.id)}">
+          ${prediction.published?"Hide":"Publish"}
+        </button>
+
+        <button class="danger"
+          data-action="delete"
+          data-id="${escapeHTML(prediction.id)}">
+          Delete
+        </button>
       </td>
     `;
+
     $("predictionsTable").appendChild(row);
+
   });
+
 }
 
+
+/* PREDICTION ACTIONS */
+
 $("predictionsTable").addEventListener("click",async event=>{
+
   const button = event.target.closest("button[data-action]");
+
   if(!button) return;
 
-  const prediction = predictionsData.find(item=>item.id===button.dataset.id);
+  const prediction = predictionsData.find(
+    item=>item.id===button.dataset.id
+  );
+
   if(!prediction) return;
 
   try{
+
     if(button.dataset.action==="toggle"){
+
       await updateDoc(doc(db,"predictions",prediction.id),{
         published:!prediction.published
       });
-      showNotice(prediction.published?"Prediction hidden.":"Prediction published.");
+
+      showNotice(
+        prediction.published
+        ? "Prediction hidden."
+        : "Prediction published."
+      );
+
     }
 
     if(button.dataset.action==="delete"){
-      if(!confirm("Permanently delete this prediction?")) return;
+
+      if(!confirm("Permanently delete this prediction?")){
+        return;
+      }
+
       await deleteDoc(doc(db,"predictions",prediction.id));
+
       showNotice("Prediction deleted.");
+
     }
 
     await loadPredictions();
     updateOverview();
 
   }catch(error){
+
     showNotice("Action failed: " + error.message);
+
   }
+
 });
 
+
+/* PUBLISH PREDICTION */
+
 $("predictionForm").addEventListener("submit",async event=>{
+
   event.preventDefault();
 
   const match = $("match").value.trim();
@@ -547,12 +803,16 @@ $("predictionForm").addEventListener("submit",async event=>{
   const note = $("note").value.trim();
 
   if(!match || !league || !prediction || !odds){
+
     showNotice("Please fill in all required fields.");
+
     return;
   }
 
   try{
+
     await addDoc(collection(db,"predictions"),{
+
       match,
       league,
       prediction,
@@ -564,32 +824,57 @@ $("predictionForm").addEventListener("submit",async event=>{
       note,
       published:true,
       createdAt:serverTimestamp()
+
     });
 
     $("predictionForm").reset();
+
     showNotice("Prediction published successfully.");
+
     await loadPredictions();
+
     updateOverview();
 
   }catch(error){
+
     showNotice("Publishing failed: " + error.message);
+
   }
+
 });
 
-function updateOverview(){
-  $("totalUsers").textContent = usersData.length;
-  $("totalPayments").textContent = paymentsData.length;
-  $("pendingPayments").textContent =
-    paymentsData.filter(p=>String(p.status).toLowerCase()==="pending").length;
 
-  $("activeUsers").textContent =
-    usersData.filter(user=>
-      user.subscriptionStatus==="active" &&
-      user.expiresAt &&
-      new Date(user.expiresAt.toDate ? user.expiresAt.toDate() : user.expiresAt).getTime()>Date.now()
+/* DASHBOARD STATISTICS */
+
+function updateOverview(){
+
+  $("totalUsers").textContent = usersData.length;
+
+  $("totalPayments").textContent = paymentsData.length;
+
+  $("pendingPayments").textContent =
+    paymentsData.filter(p=>
+      String(p.status).toLowerCase()==="pending"
     ).length;
 
+  $("activeUsers").textContent =
+    usersData.filter(user=>{
+
+      if(user.subscriptionStatus!=="active" || !user.expiresAt){
+        return false;
+      }
+
+      const expiry = user.expiresAt.toDate
+        ? user.expiresAt.toDate().getTime()
+        : new Date(user.expiresAt).getTime();
+
+      return expiry > Date.now();
+
+    }).length;
+
   $("totalPredictions").textContent = predictionsData.length;
+
 }
+
 </script></body>
   </html>
