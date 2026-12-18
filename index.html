@@ -30,6 +30,20 @@ header{
 .logo span{color:white}
 .logout{background:#642626;color:white;padding:10px 14px;border-radius:9px}
 .container{width:100%;max-width:650px;margin:auto;padding:15px}
+
+.app-downloads{
+    display:flex;justify-content:center;gap:10px;
+    flex-wrap:wrap;margin:16px 0
+}
+.download-btn{
+    display:inline-flex;align-items:center;justify-content:center;
+    gap:6px;padding:10px 14px;border-radius:9px;
+    font-size:12px;font-weight:bold;text-decoration:none;min-width:145px
+}
+.android-download{background:#20d47b;color:#052115}
+.ios-download{background:#fff;color:#111}
+.download-btn:active{transform:scale(.97)}
+
 .card{
     background:linear-gradient(145deg,#123326,#0d241c);
     border:1px solid var(--border);border-radius:17px;padding:18px;
@@ -50,12 +64,14 @@ p{line-height:1.6}
 .red{color:var(--red);font-weight:bold}
 .status-box{
     display:flex;justify-content:space-between;gap:10px;
-    background:rgba(255,255,255,.045);padding:13px;border-radius:11px;margin-top:13px
+    background:rgba(255,255,255,.045);padding:13px;
+    border-radius:11px;margin-top:13px
 }
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
 .tabs button{
-    background:#16372b;color:#d5e9dc;padding:12px 5px;border-radius:10px;
-    font-size:12px;font-weight:bold;border:1px solid var(--border)
+    background:#16372b;color:#d5e9dc;padding:12px 5px;
+    border-radius:10px;font-size:12px;font-weight:bold;
+    border:1px solid var(--border)
 }
 .tabs button.active{background:var(--green);color:#052115}
 .page{display:none}
@@ -79,8 +95,8 @@ input::placeholder{color:#779285}
 .bank{background:#071b13;padding:15px;border-radius:12px;border:1px dashed #39875e;margin:14px 0}
 .bank p{margin:6px 0}
 .notice{
-    background:rgba(255,180,60,.1);color:#ffd28b;padding:12px;border-radius:10px;
-    font-size:13px;margin:12px 0;line-height:1.5
+    background:rgba(255,180,60,.1);color:#ffd28b;padding:12px;
+    border-radius:10px;font-size:13px;margin:12px 0;line-height:1.5
 }
 .prediction{
     background:#0a2118;border-left:4px solid var(--green);
@@ -112,7 +128,16 @@ footer{text-align:center;color:#779285;padding:25px 15px;font-size:12px;line-hei
 </style></head><body><header>
     <div class="logo">⚽ SUREBET <span>ARENA</span></div>
     <button id="logoutBtn" class="logout hidden">Logout</button>
-</header><div class="container"><section id="authSection"><div class="auth-title">
+</header><div class="container"><div class="app-downloads">
+    <a class="download-btn android-download"
+       href="https://github.com/storyversetvearnhub-hue/anslem-surebet-arena/releases/download/v1/app-debug.apk">
+       🤖 Android Download
+    </a><button class="download-btn ios-download" type="button"
+    onclick="alert('🍎 SureBet Arena for iPhone (iOS) will be available soon. Stay tuned!')">
+    🍎 iPhone – Coming Soon
+</button>
+
+</div><section id="authSection"><div class="auth-title">
     <div class="ball">⚽</div>
     <h1>SUREBET ARENA</h1>
     <p>Your football prediction destination</p>
@@ -189,6 +214,49 @@ footer{text-align:center;color:#779285;padding:25px 15px;font-size:12px;line-hei
         <p class="muted">Choose a subscription plan to access our football predictions.</p>
     </div>
 
+    <!-- REFERRAL SYSTEM -->
+    <div class="card">
+        <h2>🎁 Invite Friends & Earn VIP</h2>
+        <p>Invite friends to SureBet Arena and earn free VIP access.</p>
+
+        <div class="status-box">
+            <span>Total Referrals</span>
+            <strong id="referralCount" class="green">0</strong>
+        </div>
+
+        <div class="status-box">
+            <span>VIP Days Qualified</span>
+            <strong id="vipDaysEarned" class="green">0 Days</strong>
+        </div>
+
+        <div class="status-box">
+            <span>Next Reward</span>
+            <strong id="nextReferralReward">5 Referrals</strong>
+        </div>
+
+        <label>Your Referral Link</label>
+        <input id="referralLink" type="text" readonly placeholder="Your referral link will appear here">
+
+        <button class="primary" id="copyReferralBtn" type="button">
+            COPY REFERRAL LINK
+        </button>
+
+        <button class="secondary" id="shareReferralBtn" type="button">
+            SHARE WITH FRIENDS
+        </button>
+
+        <p id="referralMessage" class="message"></p>
+
+        <hr>
+        <h3>My Referral Rewards</h3>
+        <div id="referralRewardHistory" class="muted">Loading rewards...</div>
+
+        <p class="muted">
+            Every 5 successful referrals qualifies you for 2 free VIP days.
+            Rewards must be approved by the administrator.
+        </p>
+    </div>
+
     <div class="card">
         <h3>Our Services</h3>
         <p>⚽ Standard football predictions</p>
@@ -226,14 +294,14 @@ footer{text-align:center;color:#779285;padding:25px 15px;font-size:12px;line-hei
 
         <div class="plan">
             <h3>Monthly Plan</h3>
-            <div class="plan-price">₦10,000</div>
+            <div class="plan-price">₦8,000</div>
             <p class="muted">Access for 30 days</p>
             <button class="primary choosePlan" data-plan="Monthly">SELECT MONTHLY</button>
         </div>
 
         <div class="plan">
             <h3>👑 VIP Plan</h3>
-            <div class="plan-price">₦20,000</div>
+            <div class="plan-price">₦9,000</div>
             <p class="muted">VIP access for 30 days</p>
             <button class="primary choosePlan" data-plan="VIP">SELECT VIP</button>
         </div>
@@ -261,12 +329,12 @@ footer{text-align:center;color:#779285;padding:25px 15px;font-size:12px;line-hei
         <div class="bank">
             <p>Bank Name: <strong>OPay</strong></p>
             <p>Account Number: <strong>6587578800</strong></p>
-            <p><strong></strong></p>
             <button type="button" class="secondary" id="copyAccountBtn">COPY ACCOUNT NUMBER</button>
         </div>
 
         <div class="notice">
-            Transfer the exact amount for your selected subscription. Enter your correct OPay transaction reference after making payment.
+            Transfer the exact amount for your selected subscription.
+            Enter your correct OPay transaction reference after making payment.
         </div>
 
         <form id="paymentForm">
@@ -311,7 +379,6 @@ footer{text-align:center;color:#779285;padding:25px 15px;font-size:12px;line-hei
 </div>
 
 <div id="accountPage" class="page">
-
     <div class="card">
         <h2>My Account</h2>
 
@@ -335,7 +402,6 @@ footer{text-align:center;color:#779285;padding:25px 15px;font-size:12px;line-hei
         <h2>My Payment History</h2>
         <div id="paymentHistory">Loading...</div>
     </div>
-
 </div>
 
 </section>
@@ -364,7 +430,8 @@ import {
     getDocs,
     query,
     where,
-    serverTimestamp
+    serverTimestamp,
+    runTransaction
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
 /* FIREBASE CONFIGURATION */
@@ -390,13 +457,245 @@ let currentUserData = null;
 const planPrices = {
     Daily: 1000,
     Weekly: 3000,
-    Monthly: 10000,
-    VIP: 20000
+    Monthly: 8000,
+    VIP: 9000
 };
 
 const authSection = document.getElementById("authSection");
 const dashboardSection = document.getElementById("dashboardSection");
 const logoutBtn = document.getElementById("logoutBtn");
+
+/* REFERRAL HELPERS */
+
+function generateReferralCode(uid) {
+    return "SB" + uid.substring(0, 10).toUpperCase();
+}
+
+function getReferralLink(code) {
+    return window.location.origin +
+        window.location.pathname +
+        "?ref=" + encodeURIComponent(code);
+}
+
+/*
+A referral is counted only once for each newly registered account.
+The referred account must be a different account from the referrer.
+*/
+
+async function processReferral(newUser, referralCode) {
+
+    if (!referralCode) return;
+
+    const usersQuery = query(
+        collection(db, "users"),
+        where("referralCode", "==", referralCode)
+    );
+
+    const result = await getDocs(usersQuery);
+
+    if (result.empty) return;
+
+    const referrer = result.docs[0];
+
+    if (referrer.id === newUser.uid) return;
+
+    const referrerRef = doc(db, "users", referrer.id);
+    const referralRef = doc(db, "referrals", newUser.uid);
+
+    await runTransaction(db, async transaction => {
+
+        const referralSnapshot = await transaction.get(referralRef);
+
+        if (referralSnapshot.exists()) return;
+
+        const referrerSnapshot = await transaction.get(referrerRef);
+
+        if (!referrerSnapshot.exists()) return;
+
+        const oldCount = Number(
+            referrerSnapshot.data().referralsCount || 0
+        );
+
+        const newCount = oldCount + 1;
+
+        const oldMilestones = Number(
+            referrerSnapshot.data().referralMilestones || 0
+        );
+
+        const newMilestones = Math.floor(newCount / 5);
+
+        let rewardRef = null;
+
+        if (newMilestones > oldMilestones) {
+
+            rewardRef = doc(
+                db,
+                "referralRewards",
+                referrer.id + "_" + newMilestones
+            );
+
+            const rewardSnapshot = await transaction.get(rewardRef);
+
+            if (rewardSnapshot.exists()) {
+                rewardRef = null;
+            }
+        }
+
+        transaction.set(referralRef, {
+            referralId: newUser.uid,
+            referrerUid: referrer.id,
+            referredUid: newUser.uid,
+            status: "successful",
+            createdAt: serverTimestamp()
+        });
+
+        transaction.update(referrerRef, {
+            referralsCount: newCount,
+            referralMilestones: newMilestones
+        });
+
+        if (rewardRef) {
+
+            transaction.set(rewardRef, {
+                uid: referrer.id,
+                milestone: newMilestones,
+                referralsRequired: newMilestones * 5,
+                vipDays: 2,
+                status: "pending",
+                createdAt: serverTimestamp()
+            });
+        }
+    });
+}
+
+/* REFERRAL DASHBOARD */
+
+async function loadReferralDetails() {
+
+    if (!currentUser || !currentUserData) return;
+
+    const code = currentUserData.referralCode;
+
+    document.getElementById("referralLink").value =
+        getReferralLink(code);
+
+    const count = Number(currentUserData.referralsCount || 0);
+
+    document.getElementById("referralCount").textContent = count;
+
+    document.getElementById("vipDaysEarned").textContent =
+        (Math.floor(count / 5) * 2) + " Days";
+
+    const remaining = 5 - (count % 5);
+
+    document.getElementById("nextReferralReward").textContent =
+        remaining + " More Referrals";
+
+    await loadReferralRewards();
+}
+
+async function loadReferralRewards() {
+
+    if (!currentUser) return;
+
+    const container = document.getElementById("referralRewardHistory");
+
+    container.textContent = "Loading rewards...";
+
+    try {
+
+        const rewardQuery = query(
+            collection(db, "referralRewards"),
+            where("uid", "==", currentUser.uid)
+        );
+
+        const snapshot = await getDocs(rewardQuery);
+
+        if (snapshot.empty) {
+            container.textContent = "No referral rewards yet.";
+            return;
+        }
+
+        container.innerHTML = "";
+
+        snapshot.forEach(item => {
+
+            const reward = item.data();
+
+            const card = document.createElement("div");
+            card.className = "prediction";
+
+            const title = document.createElement("h3");
+            title.textContent =
+                reward.referralsRequired + " Referrals Reward";
+
+            const days = document.createElement("p");
+            days.textContent =
+                "Reward: " + reward.vipDays + " free VIP days";
+
+            const status = document.createElement("p");
+            status.textContent =
+                "Status: " + String(reward.status || "pending").toUpperCase();
+
+            card.append(title, days, status);
+            container.appendChild(card);
+        });
+
+    } catch (error) {
+
+        container.textContent =
+            "Could not load rewards: " + error.message;
+    }
+}
+
+document.getElementById("copyReferralBtn").addEventListener("click", async () => {
+
+    const link = document.getElementById("referralLink").value;
+
+    try {
+
+        await navigator.clipboard.writeText(link);
+
+        document.getElementById("referralMessage").textContent =
+            "Referral link copied successfully!";
+
+    } catch {
+
+        document.getElementById("referralLink").select();
+
+        document.getElementById("referralMessage").textContent =
+            "Select and copy your referral link.";
+    }
+});
+
+document.getElementById("shareReferralBtn").addEventListener("click", async () => {
+
+    const link = document.getElementById("referralLink").value;
+
+    if (navigator.share) {
+
+        try {
+            await navigator.share({
+                title: "Join SureBet Arena",
+                text: "Join SureBet Arena using my referral link!",
+                url: link
+            });
+        } catch (error) {
+            if (error.name !== "AbortError") {
+                alert("Unable to share. Please copy your referral link.");
+            }
+        }
+
+    } else {
+
+        try {
+            await navigator.clipboard.writeText(link);
+            alert("Referral link copied. Share it with your friends.");
+        } catch {
+            alert("Please copy your referral link manually.");
+        }
+    }
+});
 
 /* PAGE NAVIGATION */
 
@@ -502,22 +801,40 @@ document.getElementById("registerForm").addEventListener("submit", async event =
 
     try {
 
+        const invitedBy = new URLSearchParams(
+            window.location.search
+        ).get("ref");
+
         const result = await createUserWithEmailAndPassword(
             auth,
             email,
             password
         );
 
+        const referralCode = generateReferralCode(result.user.uid);
+
         await setDoc(doc(db, "users", result.user.uid), {
             uid: result.user.uid,
             fullName: name,
             phone: phone,
             email: email,
+            referralCode: referralCode,
+            referralsCount: 0,
+            referralMilestones: 0,
             subscriptionStatus: "inactive",
             plan: "",
             expiresAt: null,
             createdAt: serverTimestamp()
         });
+
+        if (invitedBy) {
+
+            try {
+                await processReferral(result.user, invitedBy);
+            } catch (referralError) {
+                console.error("Referral processing error:", referralError);
+            }
+        }
 
         alert("Account created successfully.");
 
@@ -599,9 +916,9 @@ async function loadProfile() {
 
     try {
 
-        const snapshot = await getDoc(
-            doc(db, "users", currentUser.uid)
-        );
+        const userRef = doc(db, "users", currentUser.uid);
+
+        const snapshot = await getDoc(userRef);
 
         if (!snapshot.exists()) {
 
@@ -610,6 +927,26 @@ async function loadProfile() {
         }
 
         currentUserData = snapshot.data();
+
+        /*
+        Create referral codes for existing accounts that were
+        registered before the referral system was added.
+        */
+
+        if (!currentUserData.referralCode) {
+
+            const newCode = generateReferralCode(currentUser.uid);
+
+            await setDoc(userRef, {
+                referralCode: newCode,
+                referralsCount: 0,
+                referralMilestones: 0
+            }, { merge: true });
+
+            currentUserData.referralCode = newCode;
+            currentUserData.referralsCount = 0;
+            currentUserData.referralMilestones = 0;
+        }
 
         document.getElementById("welcomeName").textContent =
             currentUserData.fullName || "User";
@@ -624,6 +961,8 @@ async function loadProfile() {
             currentUser.email || "";
 
         updateSubscriptionDisplay();
+
+        await loadReferralDetails();
 
     } catch (error) {
 
@@ -875,8 +1214,6 @@ async function loadPredictions(type) {
         return;
     }
 
-    // Standard and VIP both require an active subscription.
-
     if (!isSubscriptionActive()) {
 
         container.innerHTML =
@@ -884,8 +1221,6 @@ async function loadPredictions(type) {
 
         return;
     }
-
-    // Only active VIP subscribers can access VIP predictions.
 
     if (type === "vip" && !isVipActive()) {
 
@@ -1160,4 +1495,4 @@ document.addEventListener("visibilitychange", async () => {
 });
 
 </script></body>
-                                </html>
+        </html>
