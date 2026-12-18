@@ -2,8 +2,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SureBet Arena Admin Login</title>
-<style>
+<meta name="theme-color" content="#071b16">
+<title>SureBet Arena Admin Login</title><style>
 *{box-sizing:border-box}
 body{
   margin:0;
@@ -22,6 +22,7 @@ body{
   background:#102820;
   padding:30px 22px;
   border-radius:15px;
+  border:1px solid #315342;
 }
 h2{text-align:center;color:#20d47b}
 p{text-align:center;color:#aaa}
@@ -48,14 +49,22 @@ button:disabled{opacity:.6}
   margin-top:15px;
   overflow-wrap:anywhere;
 }
-</style>
-</head>
-<body><div class="box">
-  <h2>SureBet Arena</h2>
+</style></head><body><div class="box">
+  <h2>⚽ SureBet Arena</h2>
   <p>Administrator Login</p>  <form id="loginForm">
-    <input type="email" id="email"
-      placeholder="Email Address" required><input type="password" id="password"
-  placeholder="Password" required>
+    <input
+      type="email"
+      id="email"
+      placeholder="Email Address"
+      autocomplete="username"
+      required
+    ><input
+  type="password"
+  id="password"
+  placeholder="Password"
+  autocomplete="current-password"
+  required
+>
 
 <button type="submit" id="loginBtn">
   LOGIN TO DASHBOARD
@@ -63,18 +72,20 @@ button:disabled{opacity:.6}
 
   </form>  <div id="message"></div>
 </div><script type="module">
+
 import { initializeApp }
 from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 
 import {
   getAuth,
   signInWithEmailAndPassword,
-  signOut
+  signOut,
+  setPersistence,
+  browserLocalPersistence
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
-// YOUR MAIN FIREBASE CONFIGURATION
 const firebaseConfig = {
-  apiKey: "AIzaSyAZI3slfdnh_5h_Bl4IvnBQWq2KMaOPPec",
+  apiKey: "AIzaSyAZI3slfdnh_5h_Bl4IvnBQWq2K2MaOPPec",
   authDomain: "storyverse-sure-prediction.firebaseapp.com",
   databaseURL: "https://storyverse-sure-prediction-default-rtdb.firebaseio.com",
   projectId: "storyverse-sure-prediction",
@@ -84,7 +95,6 @@ const firebaseConfig = {
   measurementId: "G-N3SVSQ4TGY"
 };
 
-// ADMIN UID
 const ADMIN_UID = "huF308WYujMaGaQBA2c9jAb5glJ2";
 
 const app = initializeApp(firebaseConfig);
@@ -105,6 +115,9 @@ form.addEventListener("submit", async (e) => {
   const password = document.getElementById("password").value;
 
   try {
+
+    await setPersistence(auth, browserLocalPersistence);
+
     const result = await signInWithEmailAndPassword(
       auth,
       email,
@@ -113,16 +126,21 @@ form.addEventListener("submit", async (e) => {
 
     if (result.user.uid !== ADMIN_UID) {
       await signOut(auth);
-      throw new Error("You are not authorized as administrator.");
+      throw new Error(
+        "Access denied. This account is not the authorized administrator."
+      );
     }
 
-    window.location.href = "./admin-dashboard.html";
+    window.location.replace("./admin-dashboard.html");
 
   } catch (error) {
+
     message.textContent = error.message;
     button.disabled = false;
     button.textContent = "LOGIN TO DASHBOARD";
+
   }
 });
+
 </script></body>
 </html>
