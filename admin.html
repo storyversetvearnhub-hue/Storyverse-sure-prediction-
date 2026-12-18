@@ -4,77 +4,89 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#071b16">
 <title>SureBet Arena Admin Login</title><style>
-*{
-  box-sizing:border-box;
-  font-family:Arial,sans-serif;
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
 }
-body{
-  margin:0;
-  background:#071b16;
-  min-height:100vh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
+
+body {
+  margin: 0;
+  background: #071b16;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
 }
-.login-box{
-  background:white;
-  width:100%;
-  max-width:390px;
-  padding:28px;
-  border-radius:15px;
+
+.login-box {
+  background: white;
+  width: 100%;
+  max-width: 390px;
+  padding: 28px;
+  border-radius: 15px;
 }
-h2{
-  text-align:center;
-  color:#087c4b;
+
+h2 {
+  text-align: center;
+  color: #087c4b;
 }
-p{
-  text-align:center;
-  color:#718078;
+
+p {
+  text-align: center;
+  color: #718078;
 }
-label{
-  font-weight:bold;
-  font-size:14px;
+
+label {
+  font-weight: bold;
+  font-size: 14px;
 }
-input{
-  width:100%;
-  padding:13px;
-  margin:9px 0 17px;
-  border:1px solid #ddd;
-  border-radius:7px;
+
+input {
+  width: 100%;
+  padding: 13px;
+  margin: 9px 0 17px;
+  border: 1px solid #ddd;
+  border-radius: 7px;
 }
-button{
-  width:100%;
-  padding:14px;
-  background:#087c4b;
-  color:white;
-  border:0;
-  border-radius:7px;
-  font-weight:bold;
-  cursor:pointer;
+
+button {
+  width: 100%;
+  padding: 14px;
+  background: #087c4b;
+  color: white;
+  border: 0;
+  border-radius: 7px;
+  font-weight: bold;
+  cursor: pointer;
 }
-button:disabled{
-  opacity:.6;
-  cursor:not-allowed;
+
+button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
 }
-#message{
-  font-size:13px;
-  overflow-wrap:anywhere;
+
+#message {
+  font-size: 13px;
+  overflow-wrap: anywhere;
 }
 </style></head><body><div class="login-box">
   <h2>SureBet Arena</h2>
-  <p>Administrator Login</p>  <form id="loginForm">
-    <label>Email Address</label>
-    <input
-      type="email"
-      id="email"
-      value="storyverseinternational@gmail.com"
-      required
-    ><label>Password</label>
+  <p>Administrator Login</p>  <form id="loginForm"><label>Email Address</label>
+<input
+  type="email"
+  id="email"
+  value="storyverseinternational@gmail.com"
+  autocomplete="username"
+  required
+>
+
+<label>Password</label>
 <input
   type="password"
   id="password"
   placeholder="Enter admin password"
+  autocomplete="current-password"
   required
 >
 
@@ -82,7 +94,7 @@ button:disabled{
   Login to Dashboard
 </button>
 
-<p id="message"></p>
+<p id="message" role="status"></p>
 
   </form>
 </div><script type="module">
@@ -97,7 +109,7 @@ import {
 }
 from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
-// NEW FIREBASE WEB APP CONFIGURATION
+// YOUR NEW FIREBASE WEB APP CONFIGURATION
 const firebaseConfig = {
   apiKey: "AIzaSyAZI3slfdnh_5h_Bl4IvnBQWq2KMaOPPec",
   authDomain: "storyverse-sure-prediction.firebaseapp.com",
@@ -113,15 +125,20 @@ const firebaseConfig = {
 const ADMIN_EMAIL = "storyverseinternational@gmail.com";
 const ADMIN_UID = "huF308WYujMaGaQBA2c9jAb5glJ2";
 
+// INITIALIZE FIREBASE
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
+// ADMIN LOGIN
 document.getElementById("loginForm").addEventListener("submit", async (e) => {
 
   e.preventDefault();
 
   const button = document.getElementById("loginButton");
   const message = document.getElementById("message");
+
+  const email = document.getElementById("email").value.trim().toLowerCase();
+  const password = document.getElementById("password").value;
 
   button.disabled = true;
   message.textContent = "Checking login...";
@@ -130,23 +147,29 @@ document.getElementById("loginForm").addEventListener("submit", async (e) => {
 
     const credential = await signInWithEmailAndPassword(
       auth,
-      document.getElementById("email").value.trim(),
-      document.getElementById("password").value
+      email,
+      password
     );
 
     const user = credential.user;
 
+    // VERIFY ADMIN UID AND EMAIL
     if (
       user.uid !== ADMIN_UID ||
       user.email?.toLowerCase() !== ADMIN_EMAIL
     ) {
+
       await signOut(auth);
-      throw new Error("Access denied. Administrator account not recognized.");
+
+      throw new Error(
+        "Access denied. This account is not the authorized administrator."
+      );
+
     }
 
     message.textContent = "Login successful! Opening dashboard...";
 
-    window.location.href = "admin-dashboard.html";
+    window.location.href = "./admin-dashboard.html";
 
   } catch (error) {
 
