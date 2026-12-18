@@ -3,95 +3,162 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#071b16">
-<title>SureBet Arena Admin Login</title>
-<style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#071b16;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
-.login-box{background:white;width:100%;max-width:390px;padding:28px;border-radius:15px}
-h2{text-align:center;color:#087c4b}
-p{text-align:center;color:#718078}
-label{font-weight:bold;font-size:14px}
-input{width:100%;padding:13px;margin:9px 0 17px;border:1px solid #ddd;border-radius:7px}
-button{width:100%;padding:14px;background:#087c4b;color:white;border:0;border-radius:7px;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.6}
-#message{font-size:13px;overflow-wrap:anywhere}
-</style>
-</head>
-<body><div class="login-box">
-<h2>SureBet Arena</h2>
-<p>Administrator Login</p><form id="loginForm">
-<label>Email Address</label>
-<input type="email" id="email"
-value="storyverseinternational@gmail.com" required><label>Password</label>
-<input type="password" id="password"
-placeholder="Enter admin password" required>
+<title>SureBet Arena Admin Login</title><style>
+*{
+  box-sizing:border-box;
+  font-family:Arial,sans-serif;
+}
+body{
+  margin:0;
+  background:#071b16;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.login-box{
+  background:white;
+  width:100%;
+  max-width:390px;
+  padding:28px;
+  border-radius:15px;
+}
+h2{
+  text-align:center;
+  color:#087c4b;
+}
+p{
+  text-align:center;
+  color:#718078;
+}
+label{
+  font-weight:bold;
+  font-size:14px;
+}
+input{
+  width:100%;
+  padding:13px;
+  margin:9px 0 17px;
+  border:1px solid #ddd;
+  border-radius:7px;
+}
+button{
+  width:100%;
+  padding:14px;
+  background:#087c4b;
+  color:white;
+  border:0;
+  border-radius:7px;
+  font-weight:bold;
+  cursor:pointer;
+}
+button:disabled{
+  opacity:.6;
+  cursor:not-allowed;
+}
+#message{
+  font-size:13px;
+  overflow-wrap:anywhere;
+}
+</style></head><body><div class="login-box">
+  <h2>SureBet Arena</h2>
+  <p>Administrator Login</p>  <form id="loginForm">
+    <label>Email Address</label>
+    <input
+      type="email"
+      id="email"
+      value="storyverseinternational@gmail.com"
+      required
+    ><label>Password</label>
+<input
+  type="password"
+  id="password"
+  placeholder="Enter admin password"
+  required
+>
 
-<button type="submit" id="loginButton">Login to Dashboard</button>
+<button type="submit" id="loginButton">
+  Login to Dashboard
+</button>
 
 <p id="message"></p>
-</form>
+
+  </form>
 </div><script type="module">
-import {initializeApp}
+
+import { initializeApp }
 from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 
 import {
-getAuth,
-signInWithEmailAndPassword,
-signOut
-} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+  getAuth,
+  signInWithEmailAndPassword,
+  signOut
+}
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
+// NEW FIREBASE WEB APP CONFIGURATION
 const firebaseConfig = {
-apiKey: "PASTE_YOUR_CORRECT_FIREBASE_API_KEY",
-authDomain: "storyverse-sure-prediction.firebaseapp.com",
-databaseURL: "https://storyverse-sure-prediction-default-rtdb.firebaseio.com",
-projectId: "storyverse-sure-prediction",
-storageBucket: "storyverse-sure-prediction.firebasestorage.app",
-messagingSenderId: "277810608816",
-appId: "1:277810608816:web:48a27a911f3da4a4181975",
-measurementId: "G-7Q6EP35FV3"
+  apiKey: "AIzaSyAZI3slfdnh_5h_Bl4IvnBQWq2KMaOPPec",
+  authDomain: "storyverse-sure-prediction.firebaseapp.com",
+  databaseURL: "https://storyverse-sure-prediction-default-rtdb.firebaseio.com",
+  projectId: "storyverse-sure-prediction",
+  storageBucket: "storyverse-sure-prediction.firebasestorage.app",
+  messagingSenderId: "277810608816",
+  appId: "1:277810608816:web:dcc803d5e4b3d38d181975",
+  measurementId: "G-N3SVSQ4TGY"
 };
 
+// ADMIN ACCOUNT DETAILS
 const ADMIN_EMAIL = "storyverseinternational@gmail.com";
 const ADMIN_UID = "huF308WYujMaGaQBA2c9jAb5glJ2";
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
-document.getElementById("loginForm").addEventListener("submit",async e=>{
-e.preventDefault();
+document.getElementById("loginForm").addEventListener("submit", async (e) => {
 
-const button=document.getElementById("loginButton");
-const message=document.getElementById("message");
+  e.preventDefault();
 
-button.disabled=true;
-message.textContent="Checking login...";
+  const button = document.getElementById("loginButton");
+  const message = document.getElementById("message");
 
-try{
-const credential=await signInWithEmailAndPassword(
-auth,
-document.getElementById("email").value.trim(),
-document.getElementById("password").value
-);
+  button.disabled = true;
+  message.textContent = "Checking login...";
 
-const user=credential.user;
+  try {
 
-if(
-user.uid!==ADMIN_UID ||
-user.email?.toLowerCase()!==ADMIN_EMAIL
-){
-await signOut(auth);
-throw new Error("Access denied. Administrator account not recognized.");
-}
+    const credential = await signInWithEmailAndPassword(
+      auth,
+      document.getElementById("email").value.trim(),
+      document.getElementById("password").value
+    );
 
-message.textContent="Login successful!";
+    const user = credential.user;
 
-window.location.href="admin-dashboard.html";
+    if (
+      user.uid !== ADMIN_UID ||
+      user.email?.toLowerCase() !== ADMIN_EMAIL
+    ) {
+      await signOut(auth);
+      throw new Error("Access denied. Administrator account not recognized.");
+    }
 
-}catch(error){
-message.textContent="Login failed: "+error.message;
-}finally{
-button.disabled=false;
-}
+    message.textContent = "Login successful! Opening dashboard...";
+
+    window.location.href = "admin-dashboard.html";
+
+  } catch (error) {
+
+    message.textContent = "Login failed: " + error.message;
+
+  } finally {
+
+    button.disabled = false;
+
+  }
+
 });
+
 </script></body>
-</html>
+  </html>
