@@ -3,622 +3,95 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#071b16">
-<title>SureBet Arena Admin</title><style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#f3f6f5;color:#17251f}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer;border:0;border-radius:7px;padding:10px 14px}
-.login-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
-.login-box{background:#fff;width:100%;max-width:390px;padding:28px;border-radius:14px;box-shadow:0 5px 25px #0001}
-h1,h2,h3{margin-bottom:15px}
-.login-box h2{text-align:center;color:#087c4b}
-input,select,textarea{width:100%;padding:12px;border:1px solid #d7dfda;border-radius:7px;margin:7px 0 14px;background:#fff}
-label{font-size:14px;font-weight:bold}
-button.primary{background:#087c4b;color:white}
-button.danger{background:#d93636;color:white}
-button.secondary{background:#e8efeb;color:#183b2b}
-button.warning{background:#e9a323;color:#fff}
-.message{font-size:13px;margin-top:10px;color:#d93636;overflow-wrap:anywhere}
-.dashboard{display:none;min-height:100vh}
-.topbar{background:#082b20;color:#fff;padding:17px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.topbar h2{margin:0}
-.layout{display:flex;min-height:calc(100vh - 65px)}
-.sidebar{width:210px;background:#103b2d;padding:15px}
-.sidebar button{width:100%;display:block;text-align:left;background:transparent;color:#d9eee3;margin-bottom:7px}
-.sidebar button.active,.sidebar button:hover{background:#087c4b;color:#fff}
-.main{flex:1;padding:20px;min-width:0}
-.tab{display:none}
-.tab.active{display:block}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px;margin:15px 0 25px}
-.card{background:#fff;padding:18px;border-radius:10px;box-shadow:0 2px 9px #0000000b}
-.card p{font-size:13px;color:#718078;margin-bottom:8px}
-.card h2{margin:0;color:#087c4b}
-.panel{background:#fff;padding:16px;border-radius:10px;margin:15px 0;overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:650px}
-th,td{padding:11px;text-align:left;border-bottom:1px solid #edf0ed;font-size:13px}
-th{background:#f3f7f4}
-.actions{display:flex;gap:6px;flex-wrap:wrap}
-.actions button{font-size:12px;padding:7px 10px}
-.badge{display:inline-block;padding:5px 8px;border-radius:20px;font-size:11px;background:#e7eee9;color:#315b43}
-.badge.active,.badge.approved{background:#d9f7e5;color:#087c4b}
-.badge.pending{background:#fff0cf;color:#986100}
-.badge.rejected,.badge.hidden{background:#ffe0e0;color:#b32323}
-.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
-.empty{text-align:center;padding:25px;color:#77837b}
-.notice{padding:11px;border-radius:7px;background:#e5f5eb;color:#087c4b;margin:10px 0;display:none;overflow-wrap:anywhere}
-.notice.error{background:#ffe5e5;color:#b32323}
-@media(max-width:700px){
-.layout{display:block}
-.sidebar{width:100%;display:flex;overflow-x:auto;gap:5px;padding:8px}
-.sidebar button{white-space:nowrap;width:auto;margin:0;font-size:12px}
-.main{padding:13px}
-.topbar{padding:13px}
-}
-</style></head><body><section class="login-screen" id="loginScreen">
-  <div class="login-box">
-    <h2>SureBet Arena</h2>
-    <p style="text-align:center;color:#718078;margin-bottom:20px">Administrator Login</p><form id="loginForm">
-  <label>Email Address</label>
-  <input type="email" id="loginEmail" value="StoryVerseTVearnhub@gmail.com" required>
+<title>SureBet Arena Admin Login</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#071b16;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.login-box{background:white;width:100%;max-width:390px;padding:28px;border-radius:15px}
+h2{text-align:center;color:#087c4b}
+p{text-align:center;color:#718078}
+label{font-weight:bold;font-size:14px}
+input{width:100%;padding:13px;margin:9px 0 17px;border:1px solid #ddd;border-radius:7px}
+button{width:100%;padding:14px;background:#087c4b;color:white;border:0;border-radius:7px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.6}
+#message{font-size:13px;overflow-wrap:anywhere}
+</style>
+</head>
+<body><div class="login-box">
+<h2>SureBet Arena</h2>
+<p>Administrator Login</p><form id="loginForm">
+<label>Email Address</label>
+<input type="email" id="email"
+value="storyverseinternational@gmail.com" required><label>Password</label>
+<input type="password" id="password"
+placeholder="Enter admin password" required>
 
-  <label>Password</label>
-  <input type="password" id="loginPassword" placeholder="Enter admin password" required>
+<button type="submit" id="loginButton">Login to Dashboard</button>
 
-  <button class="primary" type="submit" style="width:100%">Login to Dashboard</button>
-  <p class="message" id="loginMessage"></p>
+<p id="message"></p>
 </form>
-
-  </div>
-</section><section class="dashboard" id="dashboard">
-  <header class="topbar">
-    <h2>SureBet Arena Admin</h2>
-    <button class="danger" id="logoutBtn">Logout</button>
-  </header>  <div class="layout">
-    <aside class="sidebar">
-      <button class="active" data-tab="overview">Overview</button>
-      <button data-tab="users">Users</button>
-      <button data-tab="payments">Payments</button>
-      <button data-tab="predictions">Predictions</button>
-      <button data-tab="publish">Publish Prediction</button>
-    </aside><main class="main">
-  <div class="notice" id="notice"></div>
-
-  <section class="tab active" id="overview">
-    <h2>Dashboard Overview</h2>
-    <div class="cards">
-      <div class="card"><p>Total Users</p><h2 id="totalUsers">0</h2></div>
-      <div class="card"><p>Total Payments</p><h2 id="totalPayments">0</h2></div>
-      <div class="card"><p>Pending Payments</p><h2 id="pendingPayments">0</h2></div>
-      <div class="card"><p>Active Subscribers</p><h2 id="activeUsers">0</h2></div>
-      <div class="card"><p>Total Predictions</p><h2 id="totalPredictions">0</h2></div>
-    </div>
-    <div class="panel">
-      <h3>Admin Dashboard</h3>
-      <p>Use the navigation buttons to manage registered users, payment requests and football predictions.</p>
-    </div>
-  </section>
-
-  <section class="tab" id="users">
-    <h2>Registered Users</h2>
-    <div class="panel">
-      <table>
-        <thead>
-          <tr><th>Name</th><th>Email</th><th>Phone</th><th>Subscription</th><th>Plan</th><th>Expiry</th></tr>
-        </thead>
-        <tbody id="usersTable"></tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="tab" id="payments">
-    <h2>Payment Management</h2>
-    <div class="panel">
-      <table>
-        <thead>
-          <tr><th>User UID</th><th>Plan</th><th>Amount</th><th>Reference</th><th>Date</th><th>Status</th><th>Action</th></tr>
-        </thead>
-        <tbody id="paymentsTable"></tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="tab" id="predictions">
-    <h2>Manage Predictions</h2>
-    <div class="panel">
-      <table>
-        <thead>
-          <tr><th>Match</th><th>League</th><th>Prediction</th><th>Odds</th><th>Type</th><th>Status</th><th>Action</th></tr>
-        </thead>
-        <tbody id="predictionsTable"></tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="tab" id="publish">
-    <h2>Publish New Prediction</h2>
-    <div class="panel">
-      <form id="predictionForm">
-        <div class="form-grid">
-          <div>
-            <label>Match</label>
-            <input id="match" placeholder="Example: Arsenal vs Chelsea" required>
-          </div>
-          <div>
-            <label>League</label>
-            <input id="league" placeholder="Example: Premier League" required>
-          </div>
-          <div>
-            <label>Prediction</label>
-            <input id="prediction" placeholder="Example: Over 1.5 Goals" required>
-          </div>
-          <div>
-            <label>Selection</label>
-            <input id="selection" placeholder="Enter selection">
-          </div>
-          <div>
-            <label>Odds</label>
-            <input id="odds" placeholder="Example: 1.50" required>
-          </div>
-          <div>
-            <label>Match Date</label>
-            <input type="datetime-local" id="matchDate">
-          </div>
-          <div>
-            <label>Prediction Type</label>
-            <select id="type">
-              <option value="Free">Free</option>
-              <option value="VIP">VIP</option>
-              <option value="Premium">Premium</option>
-            </select>
-          </div>
-        </div>
-
-        <label>Additional Note</label>
-        <textarea id="note" rows="3" placeholder="Optional information"></textarea>
-
-        <button class="primary" type="submit">Publish Prediction</button>
-      </form>
-    </div>
-  </section>
-
-</main>
-
-  </div>
-</section><script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+</div><script type="module">
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 
 import {
-  getAuth,
-  signInWithEmailAndPassword,
-  signOut,
-  onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+getAuth,
+signInWithEmailAndPassword,
+signOut
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
-import {
-  getFirestore,
-  collection,
-  getDocs,
-  doc,
-  getDoc,
-  updateDoc,
-  addDoc,
-  deleteDoc,
-  serverTimestamp
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-// YOUR UPDATED FIREBASE CONFIGURATION
 const firebaseConfig = {
-  apiKey: "AIzaSyAZI3slfdnh_5h_Bl4IvnBQWq2K2MaOPPec",
-  authDomain: "storyverse-sure-prediction.firebaseapp.com",
-  databaseURL: "https://storyverse-sure-prediction-default-rtdb.firebaseio.com",
-  projectId: "storyverse-sure-prediction",
-  storageBucket: "storyverse-sure-prediction.firebasestorage.app",
-  messagingSenderId: "277810608816",
-  appId: "1:277810608816:web:48a27a911f3da4a4181975",
-  measurementId: "G-7Q6EP35FV3"
+apiKey: "PASTE_YOUR_CORRECT_FIREBASE_API_KEY",
+authDomain: "storyverse-sure-prediction.firebaseapp.com",
+databaseURL: "https://storyverse-sure-prediction-default-rtdb.firebaseio.com",
+projectId: "storyverse-sure-prediction",
+storageBucket: "storyverse-sure-prediction.firebasestorage.app",
+messagingSenderId: "277810608816",
+appId: "1:277810608816:web:48a27a911f3da4a4181975",
+measurementId: "G-7Q6EP35FV3"
 };
 
-const ADMIN_EMAIL = "StoryVerseTVearnhub@gmail.com";
-
-// IMPORTANT: Confirm that this UID belongs to the administrator email above.
+const ADMIN_EMAIL = "storyverseinternational@gmail.com";
 const ADMIN_UID = "huF308WYujMaGaQBA2c9jAb5glJ2";
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
-const db = getFirestore(app);
 
-let currentUsers = [];
-let currentPayments = [];
-let currentPredictions = [];
+document.getElementById("loginForm").addEventListener("submit",async e=>{
+e.preventDefault();
 
-const $ = id => document.getElementById(id);
+const button=document.getElementById("loginButton");
+const message=document.getElementById("message");
 
-function escapeHTML(value){
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[char]);
+button.disabled=true;
+message.textContent="Checking login...";
+
+try{
+const credential=await signInWithEmailAndPassword(
+auth,
+document.getElementById("email").value.trim(),
+document.getElementById("password").value
+);
+
+const user=credential.user;
+
+if(
+user.uid!==ADMIN_UID ||
+user.email?.toLowerCase()!==ADMIN_EMAIL
+){
+await signOut(auth);
+throw new Error("Access denied. Administrator account not recognized.");
 }
 
-function money(value){
-  return "₦" + Number(value || 0).toLocaleString("en-NG");
+message.textContent="Login successful!";
+
+window.location.href="admin-dashboard.html";
+
+}catch(error){
+message.textContent="Login failed: "+error.message;
+}finally{
+button.disabled=false;
 }
-
-function dateText(value){
-  if(!value) return "—";
-  try{
-    if(value.toDate) value = value.toDate();
-    const date = new Date(value);
-    if(Number.isNaN(date.getTime())) return "—";
-    return date.toLocaleString();
-  }catch(error){
-    return "—";
-  }
-}
-
-function showNotice(message,error=false){
-  const notice = $("notice");
-  notice.textContent = message;
-  notice.className = error ? "notice error" : "notice";
-  notice.style.display = "block";
-  window.scrollTo({top:0,behavior:"smooth"});
-  setTimeout(()=>notice.style.display="none",4500);
-}
-
-function loginMessage(message){
-  $("loginMessage").textContent = message;
-}
-
-function showTab(tabName){
-  document.querySelectorAll(".tab").forEach(tab=>{
-    tab.classList.toggle("active",tab.id===tabName);
-  });
-
-  document.querySelectorAll(".sidebar button").forEach(button=>{
-    button.classList.toggle("active",button.dataset.tab===tabName);
-  });
-}
-
-document.querySelectorAll(".sidebar button").forEach(button=>{
-  button.addEventListener("click",()=>{
-    showTab(button.dataset.tab);
-  });
 });
-
-$("loginForm").addEventListener("submit",async event=>{
-  event.preventDefault();
-  loginMessage("Signing in...");
-
-  try{
-    await signInWithEmailAndPassword(
-      auth,
-      $("loginEmail").value.trim(),
-      $("loginPassword").value
-    );
-  }catch(error){
-    loginMessage("Login failed: "+error.message);
-  }
-});
-
-$("logoutBtn").addEventListener("click",async()=>{
-  try{
-    await signOut(auth);
-  }catch(error){
-    showNotice(error.message,true);
-  }
-});
-
-onAuthStateChanged(auth,async user=>{
-  if(!user){
-    $("loginScreen").style.display="flex";
-    $("dashboard").style.display="none";
-    return;
-  }
-
-  if(user.uid!==ADMIN_UID || user.email?.toLowerCase()!==ADMIN_EMAIL.toLowerCase()){
-    await signOut(auth);
-    loginMessage("Access denied. This account is not an administrator.");
-    return;
-  }
-
-  $("loginScreen").style.display="none";
-  $("dashboard").style.display="block";
-  loginMessage("");
-  await loadAllData();
-});
-
-async function loadAllData(){
-  try{
-    await Promise.all([
-      loadUsers(),
-      loadPayments(),
-      loadPredictions()
-    ]);
-    updateOverview();
-  }catch(error){
-    showNotice("Could not load dashboard data: "+error.message,true);
-  }
-}
-
-async function loadUsers(){
-  const snapshot = await getDocs(collection(db,"users"));
-  currentUsers = snapshot.docs.map(item=>({
-    id:item.id,
-    ...item.data()
-  }));
-
-  const tbody = $("usersTable");
-
-  if(!currentUsers.length){
-    tbody.innerHTML='<tr><td colspan="6" class="empty">No registered users found.</td></tr>';
-    return;
-  }
-
-  tbody.innerHTML=currentUsers.map(user=>`
-    <tr>
-      <td>${escapeHTML(user.fullName || user.name || "No name")}</td>
-      <td>${escapeHTML(user.email || "—")}</td>
-      <td>${escapeHTML(user.phone || "—")}</td>
-      <td><span class="badge ${user.subscriptionStatus==="active"?"active":""}">${escapeHTML(user.subscriptionStatus || "inactive")}</span></td>
-      <td>${escapeHTML(user.plan || "—")}</td>
-      <td>${escapeHTML(dateText(user.expiresAt))}</td>
-    </tr>
-  `).join("");
-}
-
-async function loadPayments(){
-  const snapshot = await getDocs(collection(db,"payments"));
-  currentPayments = snapshot.docs.map(item=>({
-    id:item.id,
-    ...item.data()
-  }));
-
-  const tbody = $("paymentsTable");
-
-  if(!currentPayments.length){
-    tbody.innerHTML='<tr><td colspan="7" class="empty">No payments found.</td></tr>';
-    return;
-  }
-
-  tbody.innerHTML=currentPayments.map(payment=>`
-    <tr>
-      <td>${escapeHTML(payment.uid || "—")}</td>
-      <td>${escapeHTML(payment.plan || "—")}</td>
-      <td>${money(payment.amount)}</td>
-      <td>${escapeHTML(payment.transactionReference || "—")}</td>
-      <td>${escapeHTML(dateText(payment.paymentDate || payment.createdAt))}</td>
-      <td><span class="badge ${escapeHTML(String(payment.status || "pending").toLowerCase())}">${escapeHTML(payment.status || "pending")}</span></td>
-      <td>
-        ${String(payment.status || "pending").toLowerCase()==="pending" ? `
-          <div class="actions">
-            <button class="primary" data-payment-action="approve" data-id="${escapeHTML(payment.id)}">Approve</button>
-            <button class="danger" data-payment-action="reject" data-id="${escapeHTML(payment.id)}">Reject</button>
-          </div>
-        ` : "—"}
-      </td>
-    </tr>
-  `).join("");
-}
-
-async function loadPredictions(){
-  const snapshot = await getDocs(collection(db,"predictions"));
-  currentPredictions = snapshot.docs.map(item=>({
-    id:item.id,
-    ...item.data()
-  }));
-
-  const tbody = $("predictionsTable");
-
-  if(!currentPredictions.length){
-    tbody.innerHTML='<tr><td colspan="7" class="empty">No predictions found.</td></tr>';
-    return;
-  }
-
-  tbody.innerHTML=currentPredictions.map(item=>`
-    <tr>
-      <td>${escapeHTML(item.match || "—")}</td>
-      <td>${escapeHTML(item.league || "—")}</td>
-      <td>${escapeHTML(item.prediction || item.selection || "—")}</td>
-      <td>${escapeHTML(item.odds || "—")}</td>
-      <td>${escapeHTML(item.type || "Free")}</td>
-      <td><span class="badge ${item.published?"active":"hidden"}">${item.published?"Published":"Hidden"}</span></td>
-      <td>
-        <div class="actions">
-          <button class="warning" data-prediction-action="toggle" data-id="${escapeHTML(item.id)}">${item.published?"Hide":"Publish"}</button>
-          <button class="danger" data-prediction-action="delete" data-id="${escapeHTML(item.id)}">Delete</button>
-        </div>
-      </td>
-    </tr>
-  `).join("");
-}
-
-function updateOverview(){
-  $("totalUsers").textContent=currentUsers.length;
-  $("totalPayments").textContent=currentPayments.length;
-  $("pendingPayments").textContent=currentPayments.filter(
-    item=>String(item.status || "pending").toLowerCase()==="pending"
-  ).length;
-
-  const now = Date.now();
-
-  $("activeUsers").textContent=currentUsers.filter(user=>{
-    if(user.subscriptionStatus!=="active" || !user.expiresAt) return false;
-    const expiry=new Date(user.expiresAt).getTime();
-    return Number.isFinite(expiry) && expiry>now;
-  }).length;
-
-  $("totalPredictions").textContent=currentPredictions.length;
-}
-
-function planDays(plan){
-  const value=String(plan || "").toLowerCase();
-
-  if(value==="daily") return 1;
-  if(value==="weekly") return 7;
-  if(value==="monthly" || value==="vip") return 30;
-
-  return 0;
-}
-
-async function approvePayment(payment){
-  if(!payment.uid){
-    throw new Error("This payment has no user UID.");
-  }
-
-  const days=planDays(payment.plan);
-
-  if(!days){
-    throw new Error("Unknown plan. Cannot calculate subscription duration.");
-  }
-
-  const userRef=doc(db,"users",payment.uid);
-  const userSnapshot=await getDoc(userRef);
-
-  if(!userSnapshot.exists()){
-    throw new Error("The user account for this payment was not found.");
-  }
-
-  const userData=userSnapshot.data();
-
-  let currentExpiry=Date.now();
-
-  if(userData.expiresAt){
-    const oldExpiry=new Date(userData.expiresAt).getTime();
-    if(Number.isFinite(oldExpiry) && oldExpiry>currentExpiry){
-      currentExpiry=oldExpiry;
-    }
-  }
-
-  const newExpiry=new Date(
-    currentExpiry + days*24*60*60*1000
-  ).toISOString();
-
-  await updateDoc(userRef,{
-    subscriptionStatus:"active",
-    plan:payment.plan,
-    expiresAt:newExpiry
-  });
-
-  await updateDoc(doc(db,"payments",payment.id),{
-    status:"approved",
-    approvedAt:serverTimestamp()
-  });
-}
-
-$("paymentsTable").addEventListener("click",async event=>{
-  const button=event.target.closest("button[data-payment-action]");
-  if(!button) return;
-
-  const payment=currentPayments.find(item=>item.id===button.dataset.id);
-  if(!payment) return;
-
-  const action=button.dataset.paymentAction;
-
-  if(!confirm(action==="approve" ?
-    "Approve this payment and activate the user's subscription?" :
-    "Reject this payment?")) return;
-
-  button.disabled=true;
-
-  try{
-    if(action==="approve"){
-      await approvePayment(payment);
-      showNotice("Payment approved. The user's subscription has been updated.");
-    }else{
-      await updateDoc(doc(db,"payments",payment.id),{
-        status:"rejected",
-        rejectedAt:serverTimestamp()
-      });
-      showNotice("Payment rejected.");
-    }
-
-    await loadAllData();
-  }catch(error){
-    showNotice("Payment action failed: "+error.message,true);
-    button.disabled=false;
-  }
-});
-
-$("predictionsTable").addEventListener("click",async event=>{
-  const button=event.target.closest("button[data-prediction-action]");
-  if(!button) return;
-
-  const item=currentPredictions.find(row=>row.id===button.dataset.id);
-  if(!item) return;
-
-  const action=button.dataset.predictionAction;
-
-  if(action==="delete" && !confirm("Delete this prediction permanently?")) return;
-  if(action==="toggle" && !confirm(item.published?"Hide this prediction?":"Publish this prediction?")) return;
-
-  button.disabled=true;
-
-  try{
-    if(action==="delete"){
-      await deleteDoc(doc(db,"predictions",item.id));
-      showNotice("Prediction deleted.");
-    }else{
-      await updateDoc(doc(db,"predictions",item.id),{
-        published:!item.published
-      });
-      showNotice(item.published?"Prediction hidden.":"Prediction published.");
-    }
-
-    await loadAllData();
-  }catch(error){
-    showNotice("Prediction action failed: "+error.message,true);
-    button.disabled=false;
-  }
-});
-
-$("predictionForm").addEventListener("submit",async event=>{
-  event.preventDefault();
-
-  const button=event.submitter;
-  if(button) button.disabled=true;
-
-  try{
-    const match=$("match").value.trim();
-    const league=$("league").value.trim();
-    const prediction=$("prediction").value.trim();
-    const selection=$("selection").value.trim();
-    const odds=$("odds").value.trim();
-    const matchDate=$("matchDate").value;
-    const type=$("type").value;
-    const note=$("note").value.trim();
-
-    if(!match || !league || !prediction || !odds){
-      throw new Error("Please complete all required fields.");
-    }
-
-    await addDoc(collection(db,"predictions"),{
-      match,
-      league,
-      prediction,
-      selection,
-      odds,
-      matchDate,
-      date:matchDate,
-      type,
-      note,
-      published:true,
-      createdAt:serverTimestamp()
-    });
-
-    $("predictionForm").reset();
-    showNotice("Prediction published successfully.");
-    await loadAllData();
-    showTab("predictions");
-
-  }catch(error){
-    showNotice("Could not publish prediction: "+error.message,true);
-  }finally{
-    if(button) button.disabled=false;
-  }
-});
-
 </script></body>
-        </html>
+</html>
