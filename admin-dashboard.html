@@ -6,44 +6,69 @@
 <title>SureBet Arena Admin Dashboard</title><style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
 body{background:#071b16;color:white;min-height:100vh}
+
 header{
 background:#102820;padding:18px;display:flex;
 justify-content:space-between;align-items:center;
 border-bottom:1px solid #315342
 }
+
 .logo{font-size:20px;font-weight:bold;color:#20d47b}
+
 button{border:0;padding:11px 14px;border-radius:8px;cursor:pointer;font-weight:bold}
+
 .logout,.danger{background:#a52d2d;color:white}
+
 .container{max-width:1100px;margin:auto;padding:16px}
+
 h2{margin:15px 0;color:#20d47b}
 h3{margin-bottom:10px}
-.card{background:#102820;border:1px solid #315342;border-radius:13px;padding:16px;margin-bottom:15px;overflow:hidden}
+
+.card{
+background:#102820;border:1px solid #315342;
+border-radius:13px;padding:16px;margin-bottom:15px;overflow:hidden
+}
+
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+
 .stat{background:#071b16;padding:17px;border-radius:10px}
+
 .stat strong{display:block;font-size:25px;color:#20d47b;margin-top:8px}
+
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+
 .tabs button{background:#214a36;color:white}
 .tabs button.active{background:#20d47b;color:#052115}
+
 .page{display:none}
 .page.active{display:block}
+
 input,select,textarea{
 width:100%;padding:12px;margin:7px 0 12px;
 background:#071b16;color:white;border:1px solid #315342;border-radius:8px
 }
+
 label{display:block;color:#c5ddce;font-size:13px}
+
 .primary{background:#20d47b;color:#052115}
 .secondary{background:#315342;color:white}
+
 .item{
 background:#071b16;border:1px solid #315342;
 padding:13px;border-radius:9px;margin:10px 0;overflow-wrap:anywhere
 }
+
 .item p{margin:6px 0;font-size:14px}
+
 .actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+
 .actions button{font-size:12px}
+
 .muted{color:#a8c2b5;font-size:13px}
 .message{margin:10px 0;color:#20d47b}
 .hidden{display:none!important}
 .error{color:#ff8585}
+
 @media(max-width:500px){
 header{align-items:flex-start;gap:10px;flex-wrap:wrap}
 .container{padding:10px}
@@ -56,7 +81,7 @@ Checking administrator access...
 </div><div id="accessError" class="card hidden">
 <h2 class="error">Access problem</h2>
 <p id="accessErrorText"></p>
-<button class="primary" onclick="location.href='./admin.html'">
+<button class="primary" onclick="location.replace('./admin.html')">
 RETURN TO LOGIN
 </button>
 </div><div id="adminPanel" class="hidden"><div class="card">
@@ -136,8 +161,8 @@ import {
 getAuth,
 onAuthStateChanged,
 signOut,
-setPersistence,
-browserLocalPersistence
+browserLocalPersistence,
+setPersistence
 }
 from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
@@ -157,20 +182,17 @@ Timestamp
 }
 from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
-// SAME MAIN FIREBASE CONFIGURATION AS ADMIN LOGIN
-
 const firebaseConfig = {
-apiKey: "AIzaSyAZI3slfdnh_5h_Bl4IvnBQWq2K2MaOPPec",
-authDomain: "storyverse-sure-prediction.firebaseapp.com",
-databaseURL: "https://storyverse-sure-prediction-default-rtdb.firebaseio.com",
-projectId: "storyverse-sure-prediction",
-storageBucket: "storyverse-sure-prediction.firebasestorage.app",
-messagingSenderId: "277810608816",
-appId: "1:277810608816:web:dcc803d5e4b3d38d181975",
-measurementId: "G-N3SVSQ4TGY"
+  apiKey: "AIzaSyAZI3slfdnh_5h_Bl4IvnBQWq2K2MaOPPec",
+  authDomain: "storyverse-sure-prediction.firebaseapp.com",
+  databaseURL: "https://storyverse-sure-prediction-default-rtdb.firebaseio.com",
+  projectId: "storyverse-sure-prediction",
+  storageBucket: "storyverse-sure-prediction.firebasestorage.app",
+  messagingSenderId: "277810608816",
+  appId: "1:277810608816:web:dcc803d5e4b3d38d181975",
+  measurementId: "G-N3SVSQ4TGY"
 };
 
-// ADMIN UID ONLY
 const ADMIN_UID = "huF308WYujMaGaQBA2c9jAb5glJ2";
 
 const app = initializeApp(firebaseConfig);
@@ -187,531 +209,525 @@ const adminPanel = document.getElementById("adminPanel");
 const accessError = document.getElementById("accessError");
 
 function showAccessError(message){
-loading.classList.add("hidden");
-adminPanel.classList.add("hidden");
-accessError.classList.remove("hidden");
-document.getElementById("accessErrorText").textContent = message;
+  loading.classList.add("hidden");
+  adminPanel.classList.add("hidden");
+  accessError.classList.remove("hidden");
+  document.getElementById("accessErrorText").textContent = message;
 }
 
-// ADMIN RECOGNITION USING UID ONLY
-
-async function checkAdmin(user){
-
-if(!user){
-showAccessError("Please log in again using your administrator email and password.");
-return;
-}
-
-if(user.uid !== ADMIN_UID){
-
-await signOut(auth);
-
-showAccessError("Access denied. This account is not authorized as administrator.");
-return;
-
-}
-
-loading.classList.add("hidden");
-accessError.classList.add("hidden");
-adminPanel.classList.remove("hidden");
-
-await refreshDashboard();
-
-}
-
+// Wait for Firebase to restore the saved login session.
 async function startDashboard(){
 
-try{
+  try{
 
-await setPersistence(auth,browserLocalPersistence);
+    await setPersistence(auth,browserLocalPersistence);
 
-onAuthStateChanged(auth,async user=>{
+    await auth.authStateReady();
 
-try{
-await checkAdmin(user);
-}catch(error){
-showAccessError("Unable to verify administrator: "+error.message);
-}
+    const user = auth.currentUser;
 
-});
+    if(!user){
+      showAccessError("Your administrator session was not found. Please log in again.");
+      return;
+    }
 
-}catch(error){
+    if(user.uid !== ADMIN_UID){
+      await signOut(auth);
+      showAccessError("Access denied. This account is not authorized as administrator.");
+      return;
+    }
 
-showAccessError("Authentication error: "+error.message);
+    loading.classList.add("hidden");
+    accessError.classList.add("hidden");
+    adminPanel.classList.remove("hidden");
 
-}
+    await refreshDashboard();
+
+  }catch(error){
+
+    showAccessError("Unable to verify administrator: "+error.message);
+
+  }
 
 }
 
 startDashboard();
 
+// LOGOUT
 document.getElementById("logoutBtn").onclick = async () => {
-await signOut(auth);
-window.location.replace("./admin.html");
+  try{
+    await signOut(auth);
+    window.location.replace("./admin.html");
+  }catch(error){
+    alert("Logout failed: "+error.message);
+  }
 };
 
+// NAVIGATION
 document.querySelectorAll(".tabs button").forEach(button=>{
 
-button.onclick=()=>{
+  button.onclick=()=>{
 
-document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
-document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+    document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+    document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
 
-button.classList.add("active");
-document.getElementById(button.dataset.page).classList.add("active");
+    button.classList.add("active");
+    document.getElementById(button.dataset.page).classList.add("active");
 
-};
+  };
 
 });
 
 document.getElementById("refreshBtn").onclick = refreshDashboard;
 
+// LOAD DASHBOARD DATA
 async function refreshDashboard(){
 
-try{
+  try{
 
-const [u,p,pr,r] = await Promise.all([
+    const [u,p,pr,r] = await Promise.all([
 
-getDocs(collection(db,"users")),
-getDocs(collection(db,"payments")),
-getDocs(collection(db,"predictions")),
-getDocs(query(
-collection(db,"referralRewards"),
-where("status","==","pending")
-))
+      getDocs(collection(db,"users")),
+      getDocs(collection(db,"payments")),
+      getDocs(collection(db,"predictions")),
+      getDocs(query(
+        collection(db,"referralRewards"),
+        where("status","==","pending")
+      ))
 
-]);
+    ]);
 
-usersData = u.docs.map(d=>({id:d.id,...d.data()}));
-paymentsData = p.docs.map(d=>({id:d.id,...d.data()}));
-predictionsData = pr.docs.map(d=>({id:d.id,...d.data()}));
-rewardsData = r.docs.map(d=>({id:d.id,...d.data()}));
+    usersData = u.docs.map(d=>({id:d.id,...d.data()}));
+    paymentsData = p.docs.map(d=>({id:d.id,...d.data()}));
+    predictionsData = pr.docs.map(d=>({id:d.id,...d.data()}));
+    rewardsData = r.docs.map(d=>({id:d.id,...d.data()}));
 
-document.getElementById("totalUsers").textContent=usersData.length;
-document.getElementById("totalPayments").textContent=paymentsData.length;
-document.getElementById("pendingPayments").textContent=paymentsData.filter(x=>x.status==="pending").length;
-document.getElementById("totalPredictions").textContent=predictionsData.length;
-document.getElementById("pendingRewards").textContent=rewardsData.length;
+    document.getElementById("totalUsers").textContent=usersData.length;
+    document.getElementById("totalPayments").textContent=paymentsData.length;
+    document.getElementById("pendingPayments").textContent=paymentsData.filter(x=>x.status==="pending").length;
+    document.getElementById("totalPredictions").textContent=predictionsData.length;
+    document.getElementById("pendingRewards").textContent=rewardsData.length;
 
-renderUsers();
-renderPayments();
-renderPredictions();
-renderRewards();
+    renderUsers();
+    renderPayments();
+    renderPredictions();
+    renderRewards();
 
-document.getElementById("dashboardMessage").textContent="Dashboard updated successfully.";
+    document.getElementById("dashboardMessage").textContent="Dashboard updated successfully.";
 
-}catch(error){
+  }catch(error){
 
-document.getElementById("dashboardMessage").textContent="Error loading dashboard: "+error.message;
+    document.getElementById("dashboardMessage").textContent="Error loading dashboard: "+error.message;
+
+  }
 
 }
 
-}
-
+// USERS
 function renderUsers(){
 
-const box=document.getElementById("usersList");
-box.innerHTML="";
+  const box=document.getElementById("usersList");
+  box.innerHTML="";
 
-if(!usersData.length){
-box.textContent="No registered users found.";
-return;
-}
+  if(!usersData.length){
+    box.textContent="No registered users found.";
+    return;
+  }
 
-usersData.forEach(user=>{
+  usersData.forEach(user=>{
 
-const item=document.createElement("div");
-item.className="item";
+    const item=document.createElement("div");
+    item.className="item";
 
-const title=document.createElement("h3");
-title.textContent=user.fullName||"Unnamed User";
+    const title=document.createElement("h3");
+    title.textContent=user.fullName||"Unnamed User";
 
-const info=document.createElement("p");
-info.textContent="Email: "+(user.email||"");
+    const info=document.createElement("p");
+    info.textContent="Email: "+(user.email||"");
 
-const phone=document.createElement("p");
-phone.textContent="Phone: "+(user.phone||"");
+    const phone=document.createElement("p");
+    phone.textContent="Phone: "+(user.phone||"");
 
-const plan=document.createElement("p");
-plan.textContent="Plan: "+(user.plan||"None");
+    const plan=document.createElement("p");
+    plan.textContent="Plan: "+(user.plan||"None");
 
-const status=document.createElement("p");
-status.textContent="Subscription: "+(user.subscriptionStatus||"inactive");
+    const status=document.createElement("p");
+    status.textContent="Subscription: "+(user.subscriptionStatus||"inactive");
 
-const referrals=document.createElement("p");
-referrals.textContent="Referrals: "+(user.referralsCount||0);
+    const referrals=document.createElement("p");
+    referrals.textContent="Referrals: "+(user.referralsCount||0);
 
-item.append(title,info,phone,plan,status,referrals);
-box.appendChild(item);
+    item.append(title,info,phone,plan,status,referrals);
+    box.appendChild(item);
 
-});
+  });
 
 }
 
 document.getElementById("userSearch").addEventListener("input",function(){
 
-const term=this.value.toLowerCase();
+  const term=this.value.toLowerCase();
 
-document.querySelectorAll("#usersList .item").forEach((item,index)=>{
+  document.querySelectorAll("#usersList .item").forEach(item=>{
 
-const user=usersData[index];
+    const text=item.textContent.toLowerCase();
+    item.classList.toggle("hidden",!text.includes(term));
 
-if(user){
-const text=[user.fullName,user.email,user.phone].join(" ").toLowerCase();
-item.classList.toggle("hidden",!text.includes(term));
-}
+  });
 
 });
 
-});
-
+// PAYMENTS
 function renderPayments(){
 
-const box=document.getElementById("paymentsList");
-box.innerHTML="";
+  const box=document.getElementById("paymentsList");
+  box.innerHTML="";
 
-if(!paymentsData.length){
-box.textContent="No payment records found.";
-return;
-}
+  if(!paymentsData.length){
+    box.textContent="No payment records found.";
+    return;
+  }
 
-paymentsData.forEach(payment=>{
+  paymentsData.forEach(payment=>{
 
-const item=document.createElement("div");
-item.className="item";
+    const item=document.createElement("div");
+    item.className="item";
 
-const title=document.createElement("h3");
-title.textContent=(payment.fullName||"User")+" — "+(payment.plan||"Plan");
+    const title=document.createElement("h3");
+    title.textContent=(payment.fullName||"User")+" — "+(payment.plan||"Plan");
 
-const details=document.createElement("p");
-details.textContent="Email: "+(payment.email||"");
+    const details=document.createElement("p");
+    details.textContent="Email: "+(payment.email||"");
 
-const amount=document.createElement("p");
-amount.textContent="Amount: ₦"+Number(payment.amount||0).toLocaleString("en-NG");
+    const amount=document.createElement("p");
+    amount.textContent="Amount: ₦"+Number(payment.amount||0).toLocaleString("en-NG");
 
-const reference=document.createElement("p");
-reference.textContent="Transaction Reference: "+(payment.transactionReference||"");
+    const reference=document.createElement("p");
+    reference.textContent="Transaction Reference: "+(payment.transactionReference||"");
 
-const date=document.createElement("p");
-date.textContent="Payment Date: "+(payment.paymentDate||"");
+    const date=document.createElement("p");
+    date.textContent="Payment Date: "+(payment.paymentDate||"");
 
-const status=document.createElement("p");
-status.textContent="Status: "+(payment.status||"pending");
+    const status=document.createElement("p");
+    status.textContent="Status: "+(payment.status||"pending");
 
-item.append(title,details,amount,reference,date,status);
+    item.append(title,details,amount,reference,date,status);
 
-if(payment.status==="pending"){
+    if(payment.status==="pending"){
 
-const actions=document.createElement("div");
-actions.className="actions";
+      const actions=document.createElement("div");
+      actions.className="actions";
 
-const approve=document.createElement("button");
-approve.className="primary";
-approve.textContent="APPROVE";
-approve.onclick=()=>approvePayment(payment);
+      const approve=document.createElement("button");
+      approve.className="primary";
+      approve.textContent="APPROVE";
+      approve.onclick=()=>approvePayment(payment);
 
-const reject=document.createElement("button");
-reject.className="danger";
-reject.textContent="REJECT";
-reject.onclick=()=>rejectPayment(payment);
+      const reject=document.createElement("button");
+      reject.className="danger";
+      reject.textContent="REJECT";
+      reject.onclick=()=>rejectPayment(payment);
 
-actions.append(approve,reject);
-item.appendChild(actions);
+      actions.append(approve,reject);
+      item.appendChild(actions);
 
-}
+    }
 
-box.appendChild(item);
+    box.appendChild(item);
 
-});
+  });
 
 }
 
 async function approvePayment(payment){
 
-if(!confirm("Approve this payment?"))return;
+  if(!confirm("Approve this payment?"))return;
 
-try{
+  try{
 
-const durations={Daily:1,Weekly:7,Monthly:30,VIP:30};
-const days=durations[payment.plan];
+    const durations={Daily:1,Weekly:7,Monthly:30,VIP:30};
+    const days=durations[payment.plan];
 
-if(!days)throw new Error("Unknown subscription plan.");
-if(!payment.uid)throw new Error("Payment record has no user UID.");
+    if(!days)throw new Error("Unknown subscription plan.");
+    if(!payment.uid)throw new Error("Payment record has no user UID.");
 
-const userRef=doc(db,"users",payment.uid);
-const userSnap=await getDoc(userRef);
+    const userRef=doc(db,"users",payment.uid);
+    const userSnap=await getDoc(userRef);
 
-if(!userSnap.exists())throw new Error("User account not found.");
+    if(!userSnap.exists())throw new Error("User account not found.");
 
-const oldData=userSnap.data();
-let startDate=new Date();
+    const oldData=userSnap.data();
+    let startDate=new Date();
 
-if(oldData.subscriptionStatus==="active" && oldData.expiresAt){
+    if(oldData.subscriptionStatus==="active" && oldData.expiresAt){
 
-const oldExpiry=oldData.expiresAt.toDate
-?oldData.expiresAt.toDate()
-:new Date(oldData.expiresAt);
+      const oldExpiry=oldData.expiresAt.toDate
+        ?oldData.expiresAt.toDate()
+        :new Date(oldData.expiresAt);
 
-if(oldExpiry>startDate)startDate=oldExpiry;
+      if(oldExpiry>startDate)startDate=oldExpiry;
 
-}
+    }
 
-const expiry=new Date(startDate);
-expiry.setDate(expiry.getDate()+days);
+    const expiry=new Date(startDate);
+    expiry.setDate(expiry.getDate()+days);
 
-await updateDoc(userRef,{
-subscriptionStatus:"active",
-plan:payment.plan,
-expiresAt:Timestamp.fromDate(expiry)
-});
+    await updateDoc(userRef,{
+      subscriptionStatus:"active",
+      plan:payment.plan,
+      expiresAt:Timestamp.fromDate(expiry)
+    });
 
-await updateDoc(doc(db,"payments",payment.id),{
-status:"approved",
-approvedAt:serverTimestamp()
-});
+    await updateDoc(doc(db,"payments",payment.id),{
+      status:"approved",
+      approvedAt:serverTimestamp()
+    });
 
-alert("Payment approved and subscription activated.");
-await refreshDashboard();
+    alert("Payment approved and subscription activated.");
+    await refreshDashboard();
 
-}catch(error){
+  }catch(error){
 
-alert("Approval failed: "+error.message);
+    alert("Approval failed: "+error.message);
 
-}
+  }
 
 }
 
 async function rejectPayment(payment){
 
-if(!confirm("Reject this payment?"))return;
+  if(!confirm("Reject this payment?"))return;
 
-try{
+  try{
 
-await updateDoc(doc(db,"payments",payment.id),{
-status:"rejected",
-rejectedAt:serverTimestamp()
-});
+    await updateDoc(doc(db,"payments",payment.id),{
+      status:"rejected",
+      rejectedAt:serverTimestamp()
+    });
 
-alert("Payment rejected.");
-await refreshDashboard();
+    alert("Payment rejected.");
+    await refreshDashboard();
 
-}catch(error){
+  }catch(error){
 
-alert("Rejection failed: "+error.message);
+    alert("Rejection failed: "+error.message);
+
+  }
 
 }
 
-}
-
+// PUBLISH PREDICTION
 document.getElementById("publishBtn").onclick=async()=>{
 
-const match=document.getElementById("match").value.trim();
-const league=document.getElementById("league").value.trim();
-const prediction=document.getElementById("prediction").value.trim();
-const odds=document.getElementById("odds").value.trim();
-const matchDate=document.getElementById("matchDate").value;
-const type=document.getElementById("predictionType").value;
-const note=document.getElementById("note").value.trim();
+  const match=document.getElementById("match").value.trim();
+  const league=document.getElementById("league").value.trim();
+  const prediction=document.getElementById("prediction").value.trim();
+  const odds=document.getElementById("odds").value.trim();
+  const matchDate=document.getElementById("matchDate").value;
+  const type=document.getElementById("predictionType").value;
+  const note=document.getElementById("note").value.trim();
 
-const message=document.getElementById("predictionMessage");
+  const message=document.getElementById("predictionMessage");
 
-if(!match||!prediction){
-message.textContent="Enter the match and prediction.";
-return;
-}
+  if(!match||!prediction){
+    message.textContent="Enter the match and prediction.";
+    return;
+  }
 
-try{
+  try{
 
-await addDoc(collection(db,"predictions"),{
-match,
-title:match,
-league,
-prediction,
-odds,
-matchDate,
-type,
-note,
-published:true,
-createdAt:serverTimestamp()
-});
+    await addDoc(collection(db,"predictions"),{
+      match,
+      title:match,
+      league,
+      prediction,
+      odds,
+      matchDate,
+      type,
+      note,
+      published:true,
+      createdAt:serverTimestamp()
+    });
 
-message.textContent="Prediction published successfully.";
+    message.textContent="Prediction published successfully.";
 
-document.getElementById("match").value="";
-document.getElementById("league").value="";
-document.getElementById("prediction").value="";
-document.getElementById("odds").value="";
-document.getElementById("matchDate").value="";
-document.getElementById("note").value="";
+    document.getElementById("match").value="";
+    document.getElementById("league").value="";
+    document.getElementById("prediction").value="";
+    document.getElementById("odds").value="";
+    document.getElementById("matchDate").value="";
+    document.getElementById("note").value="";
 
-await refreshDashboard();
+    await refreshDashboard();
 
-}catch(error){
+  }catch(error){
 
-message.textContent="Publish failed: "+error.message;
+    message.textContent="Publish failed: "+error.message;
 
-}
+  }
 
 };
 
+// PREDICTIONS
 function renderPredictions(){
 
-const box=document.getElementById("predictionsList");
-box.innerHTML="";
+  const box=document.getElementById("predictionsList");
+  box.innerHTML="";
 
-if(!predictionsData.length){
-box.textContent="No predictions found.";
-return;
+  if(!predictionsData.length){
+    box.textContent="No predictions found.";
+    return;
+  }
+
+  predictionsData.forEach(prediction=>{
+
+    const item=document.createElement("div");
+    item.className="item";
+
+    const title=document.createElement("h3");
+    title.textContent=prediction.match||prediction.title||"Prediction";
+
+    const details=document.createElement("p");
+    details.textContent="Pick: "+(prediction.prediction||"");
+
+    const type=document.createElement("p");
+    type.textContent="Type: "+(prediction.type||"standard");
+
+    const status=document.createElement("p");
+    status.textContent="Published: "+(prediction.published?"Yes":"No");
+
+    const actions=document.createElement("div");
+    actions.className="actions";
+
+    const toggle=document.createElement("button");
+    toggle.className="secondary";
+    toggle.textContent=prediction.published?"HIDE":"PUBLISH";
+
+    toggle.onclick=async()=>{
+
+      try{
+        await updateDoc(doc(db,"predictions",prediction.id),{
+          published:!prediction.published
+        });
+        await refreshDashboard();
+      }catch(error){
+        alert("Update failed: "+error.message);
+      }
+
+    };
+
+    const remove=document.createElement("button");
+    remove.className="danger";
+    remove.textContent="DELETE";
+
+    remove.onclick=async()=>{
+
+      if(!confirm("Permanently delete this prediction?"))return;
+
+      try{
+        await deleteDoc(doc(db,"predictions",prediction.id));
+        await refreshDashboard();
+      }catch(error){
+        alert("Delete failed: "+error.message);
+      }
+
+    };
+
+    actions.append(toggle,remove);
+    item.append(title,details,type,status,actions);
+    box.appendChild(item);
+
+  });
+
 }
 
-predictionsData.forEach(prediction=>{
-
-const item=document.createElement("div");
-item.className="item";
-
-const title=document.createElement("h3");
-title.textContent=prediction.match||prediction.title||"Prediction";
-
-const details=document.createElement("p");
-details.textContent="Pick: "+(prediction.prediction||"");
-
-const type=document.createElement("p");
-type.textContent="Type: "+(prediction.type||"standard");
-
-const status=document.createElement("p");
-status.textContent="Published: "+(prediction.published?"Yes":"No");
-
-const actions=document.createElement("div");
-actions.className="actions";
-
-const toggle=document.createElement("button");
-toggle.className="secondary";
-toggle.textContent=prediction.published?"HIDE":"PUBLISH";
-
-toggle.onclick=async()=>{
-
-try{
-await updateDoc(doc(db,"predictions",prediction.id),{
-published:!prediction.published
-});
-await refreshDashboard();
-}catch(error){
-alert("Update failed: "+error.message);
-}
-
-};
-
-const remove=document.createElement("button");
-remove.className="danger";
-remove.textContent="DELETE";
-
-remove.onclick=async()=>{
-
-if(!confirm("Permanently delete this prediction?"))return;
-
-try{
-await deleteDoc(doc(db,"predictions",prediction.id));
-await refreshDashboard();
-}catch(error){
-alert("Delete failed: "+error.message);
-}
-
-};
-
-actions.append(toggle,remove);
-item.append(title,details,type,status,actions);
-box.appendChild(item);
-
-});
-
-}
-
+// REFERRAL REWARDS
 function renderRewards(){
 
-const box=document.getElementById("rewardsList");
-box.innerHTML="";
+  const box=document.getElementById("rewardsList");
+  box.innerHTML="";
 
-if(!rewardsData.length){
-box.textContent="No pending referral rewards.";
-return;
-}
+  if(!rewardsData.length){
+    box.textContent="No pending referral rewards.";
+    return;
+  }
 
-rewardsData.forEach(reward=>{
+  rewardsData.forEach(reward=>{
 
-const item=document.createElement("div");
-item.className="item";
+    const item=document.createElement("div");
+    item.className="item";
 
-const title=document.createElement("h3");
-title.textContent="Referral reward: "+(reward.referralsRequired||0)+" referrals";
+    const title=document.createElement("h3");
+    title.textContent="Referral reward: "+(reward.referralsRequired||0)+" referrals";
 
-const days=document.createElement("p");
-days.textContent="Reward: "+(reward.vipDays||2)+" VIP days";
+    const days=document.createElement("p");
+    days.textContent="Reward: "+(reward.vipDays||2)+" VIP days";
 
-const uid=document.createElement("p");
-uid.textContent="User UID: "+(reward.uid||"");
+    const uid=document.createElement("p");
+    uid.textContent="User UID: "+(reward.uid||"");
 
-const approve=document.createElement("button");
-approve.className="primary";
-approve.textContent="APPROVE REWARD";
-approve.onclick=()=>approveReward(reward);
+    const approve=document.createElement("button");
+    approve.className="primary";
+    approve.textContent="APPROVE REWARD";
+    approve.onclick=()=>approveReward(reward);
 
-item.append(title,days,uid,approve);
-box.appendChild(item);
+    item.append(title,days,uid,approve);
+    box.appendChild(item);
 
-});
+  });
 
 }
 
 async function approveReward(reward){
 
-if(!confirm("Approve this VIP referral reward?"))return;
+  if(!confirm("Approve this VIP referral reward?"))return;
 
-try{
+  try{
 
-if(!reward.uid)throw new Error("Reward record has no user UID.");
+    if(!reward.uid)throw new Error("Reward record has no user UID.");
 
-const userRef=doc(db,"users",reward.uid);
-const userSnap=await getDoc(userRef);
+    const userRef=doc(db,"users",reward.uid);
+    const userSnap=await getDoc(userRef);
 
-if(!userSnap.exists())throw new Error("User not found.");
+    if(!userSnap.exists())throw new Error("User not found.");
 
-const user=userSnap.data();
-let start=new Date();
+    const user=userSnap.data();
+    let start=new Date();
 
-if(user.subscriptionStatus==="active"&&user.expiresAt){
+    if(user.subscriptionStatus==="active"&&user.expiresAt){
 
-const old=user.expiresAt.toDate
-?user.expiresAt.toDate()
-:new Date(user.expiresAt);
+      const old=user.expiresAt.toDate
+        ?user.expiresAt.toDate()
+        :new Date(user.expiresAt);
 
-if(old>start)start=old;
+      if(old>start)start=old;
 
-}
+    }
 
-const expiry=new Date(start);
-expiry.setDate(expiry.getDate()+Number(reward.vipDays||2));
+    const expiry=new Date(start);
+    expiry.setDate(expiry.getDate()+Number(reward.vipDays||2));
 
-await updateDoc(userRef,{
-subscriptionStatus:"active",
-plan:"VIP",
-expiresAt:Timestamp.fromDate(expiry)
-});
+    await updateDoc(userRef,{
+      subscriptionStatus:"active",
+      plan:"VIP",
+      expiresAt:Timestamp.fromDate(expiry)
+    });
 
-await updateDoc(doc(db,"referralRewards",reward.id),{
-status:"approved",
-approvedAt:serverTimestamp()
-});
+    await updateDoc(doc(db,"referralRewards",reward.id),{
+      status:"approved",
+      approvedAt:serverTimestamp()
+    });
 
-alert("VIP referral reward approved.");
-await refreshDashboard();
+    alert("VIP referral reward approved.");
+    await refreshDashboard();
 
-}catch(error){
+  }catch(error){
 
-alert("Reward approval failed: "+error.message);
+    alert("Reward approval failed: "+error.message);
 
-}
+  }
 
 }
 
 </script></body>
-</html>
+  </html>
