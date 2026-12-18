@@ -6,10 +6,14 @@
 <title>SureBet Arena Admin Dashboard</title><style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
 body{background:#071b16;color:white;min-height:100vh}
-header{background:#102820;padding:18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #315342}
+header{
+background:#102820;padding:18px;display:flex;
+justify-content:space-between;align-items:center;
+border-bottom:1px solid #315342
+}
 .logo{font-size:20px;font-weight:bold;color:#20d47b}
 button{border:0;padding:11px 14px;border-radius:8px;cursor:pointer;font-weight:bold}
-.logout{background:#a52d2d;color:white}
+.logout,.danger{background:#a52d2d;color:white}
 .container{max-width:1100px;margin:auto;padding:16px}
 h2{margin:15px 0;color:#20d47b}
 h3{margin-bottom:10px}
@@ -22,23 +26,40 @@ h3{margin-bottom:10px}
 .tabs button.active{background:#20d47b;color:#052115}
 .page{display:none}
 .page.active{display:block}
-input,select,textarea{width:100%;padding:12px;margin:7px 0 12px;background:#071b16;color:white;border:1px solid #315342;border-radius:8px}
+input,select,textarea{
+width:100%;padding:12px;margin:7px 0 12px;
+background:#071b16;color:white;border:1px solid #315342;border-radius:8px
+}
 label{display:block;color:#c5ddce;font-size:13px}
 .primary{background:#20d47b;color:#052115}
-.danger{background:#a52d2d;color:white}
 .secondary{background:#315342;color:white}
-.item{background:#071b16;border:1px solid #315342;padding:13px;border-radius:9px;margin:10px 0;overflow-wrap:anywhere}
+.item{
+background:#071b16;border:1px solid #315342;
+padding:13px;border-radius:9px;margin:10px 0;overflow-wrap:anywhere
+}
 .item p{margin:6px 0;font-size:14px}
 .actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
 .actions button{font-size:12px}
 .muted{color:#a8c2b5;font-size:13px}
 .message{margin:10px 0;color:#20d47b}
 .hidden{display:none!important}
-@media(max-width:500px){header{align-items:flex-start;gap:10px;flex-wrap:wrap}.container{padding:10px}}
+.error{color:#ff8585}
+@media(max-width:500px){
+header{align-items:flex-start;gap:10px;flex-wrap:wrap}
+.container{padding:10px}
+}
 </style></head><body><header>
 <div class="logo">⚽ SUREBET ARENA ADMIN</div>
 <button class="logout" id="logoutBtn">LOGOUT</button>
-</header><div class="container"><div id="loading">Checking administrator access...</div><div id="adminPanel" class="hidden"><div class="card">
+</header><div class="container"><div id="loading" class="card">
+Checking administrator access...
+</div><div id="accessError" class="card hidden">
+<h2 class="error">Access problem</h2>
+<p id="accessErrorText"></p>
+<button class="primary" onclick="location.href='./admin.html'">
+RETURN TO LOGIN
+</button>
+</div><div id="adminPanel" class="hidden"><div class="card">
 <h2>Administrator Dashboard</h2>
 <p class="muted">Manage registered users, payments, predictions and referral rewards.</p>
 </div><div class="stats">
@@ -71,8 +92,7 @@ label{display:block;color:#c5ddce;font-size:13px}
 <h2>Payment Management</h2>
 <div id="paymentsList">Loading payments...</div>
 </div>
-</section><section id="predictions" class="page">
-<div class="card">
+</section><section id="predictions" class="page"><div class="card">
 <h2>Publish New Prediction</h2><label>Match</label>
 <input id="match" placeholder="Example: Arsenal vs Chelsea">
 
@@ -101,8 +121,7 @@ label{display:block;color:#c5ddce;font-size:13px}
 </div><div class="card">
 <h2>Published Predictions</h2>
 <div id="predictionsList">Loading predictions...</div>
-</div>
-</section><section id="rewards" class="page">
+</div></section><section id="rewards" class="page">
 <div class="card">
 <h2>Referral Rewards</h2>
 <div id="rewardsList">Loading referral rewards...</div>
@@ -110,13 +129,17 @@ label{display:block;color:#c5ddce;font-size:13px}
 </section></div>
 </div><script type="module">
 
-import {initializeApp} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 
 import {
 getAuth,
 onAuthStateChanged,
-signOut
-} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+signOut,
+setPersistence,
+browserLocalPersistence
+}
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
 import {
 getFirestore,
@@ -131,7 +154,8 @@ query,
 where,
 serverTimestamp,
 Timestamp
-} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+}
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
 const firebaseConfig = {
 apiKey: "AIzaSyAZI3slfdnh_5h_Bl4IvnBQWq2K2MaOPPec",
@@ -140,8 +164,8 @@ databaseURL: "https://storyverse-sure-prediction-default-rtdb.firebaseio.com",
 projectId: "storyverse-sure-prediction",
 storageBucket: "storyverse-sure-prediction.firebasestorage.app",
 messagingSenderId: "277810608816",
-appId: "1:277810608816:web:48a27a911f3da4a4181975",
-measurementId: "G-7Q6EP35FV3"
+appId: "1:277810608816:web:dcc803d5e4b3d38d181975",
+measurementId: "G-N3SVSQ4TGY"
 };
 
 const ADMIN_EMAIL = "storyverseinternational@gmail.com";
@@ -158,38 +182,62 @@ let rewardsData = [];
 
 const loading = document.getElementById("loading");
 const adminPanel = document.getElementById("adminPanel");
+const accessError = document.getElementById("accessError");
 
-onAuthStateChanged(auth, async user => {
+function showAccessError(message){
+loading.classList.add("hidden");
+adminPanel.classList.add("hidden");
+accessError.classList.remove("hidden");
+document.getElementById("accessErrorText").textContent = message;
+}
+
+async function checkAdmin(user){
 
 if(!user){
-window.location.href = "./admin.html";
+showAccessError("No signed-in administrator session was found. Please return to the login page and sign in again.");
 return;
 }
 
-if(user.uid !== ADMIN_UID ||
-user.email?.toLowerCase() !== ADMIN_EMAIL.toLowerCase()){
+if(
+user.uid !== ADMIN_UID ||
+user.email?.toLowerCase() !== ADMIN_EMAIL
+){
 
 await signOut(auth);
-alert("Administrator access denied.");
-window.location.href = "./admin.html";
+
+showAccessError(
+"The signed-in Firebase account does not match the authorized administrator account."
+);
+
 return;
 }
 
 loading.classList.add("hidden");
+accessError.classList.add("hidden");
 adminPanel.classList.remove("hidden");
 
 await refreshDashboard();
+
+}
+
+onAuthStateChanged(auth, async user => {
+
+try{
+await checkAdmin(user);
+}catch(error){
+showAccessError("Unable to verify administrator: " + error.message);
+}
 
 });
 
 document.getElementById("logoutBtn").onclick = async () => {
 await signOut(auth);
-window.location.href = "./admin.html";
+window.location.replace("./admin.html");
 };
 
-document.querySelectorAll(".tabs button").forEach(button => {
+document.querySelectorAll(".tabs button").forEach(button=>{
 
-button.onclick = () => {
+button.onclick=()=>{
 
 document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
 document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
@@ -208,10 +256,15 @@ async function refreshDashboard(){
 try{
 
 const [u,p,pr,r] = await Promise.all([
+
 getDocs(collection(db,"users")),
 getDocs(collection(db,"payments")),
 getDocs(collection(db,"predictions")),
-getDocs(query(collection(db,"referralRewards"),where("status","==","pending")))
+getDocs(query(
+collection(db,"referralRewards"),
+where("status","==","pending")
+))
+
 ]);
 
 usersData = u.docs.map(d=>({id:d.id,...d.data()}));
@@ -234,7 +287,7 @@ document.getElementById("dashboardMessage").textContent="Dashboard updated succe
 
 }catch(error){
 
-document.getElementById("dashboardMessage").textContent="Error: "+error.message;
+document.getElementById("dashboardMessage").textContent="Error loading dashboard: "+error.message;
 
 }
 
@@ -340,13 +393,11 @@ actions.className="actions";
 const approve=document.createElement("button");
 approve.className="primary";
 approve.textContent="APPROVE";
-
 approve.onclick=()=>approvePayment(payment);
 
 const reject=document.createElement("button");
 reject.className="danger";
 reject.textContent="REJECT";
-
 reject.onclick=()=>rejectPayment(payment);
 
 actions.append(approve,reject);
@@ -370,6 +421,8 @@ const durations={Daily:1,Weekly:7,Monthly:30,VIP:30};
 const days=durations[payment.plan];
 
 if(!days)throw new Error("Unknown subscription plan.");
+
+if(!payment.uid)throw new Error("Payment record has no user UID.");
 
 const userRef=doc(db,"users",payment.uid);
 const userSnap=await getDoc(userRef);
@@ -523,11 +576,14 @@ toggle.textContent=prediction.published?"HIDE":"PUBLISH";
 
 toggle.onclick=async()=>{
 
+try{
 await updateDoc(doc(db,"predictions",prediction.id),{
 published:!prediction.published
 });
-
 await refreshDashboard();
+}catch(error){
+alert("Update failed: "+error.message);
+}
 
 };
 
@@ -539,8 +595,12 @@ remove.onclick=async()=>{
 
 if(!confirm("Permanently delete this prediction?"))return;
 
+try{
 await deleteDoc(doc(db,"predictions",prediction.id));
 await refreshDashboard();
+}catch(error){
+alert("Delete failed: "+error.message);
+}
 
 };
 
@@ -579,7 +639,6 @@ uid.textContent="User UID: "+(reward.uid||"");
 const approve=document.createElement("button");
 approve.className="primary";
 approve.textContent="APPROVE REWARD";
-
 approve.onclick=()=>approveReward(reward);
 
 item.append(title,days,uid,approve);
@@ -595,13 +654,14 @@ if(!confirm("Approve this VIP referral reward?"))return;
 
 try{
 
+if(!reward.uid)throw new Error("Reward record has no user UID.");
+
 const userRef=doc(db,"users",reward.uid);
 const userSnap=await getDoc(userRef);
 
 if(!userSnap.exists())throw new Error("User not found.");
 
 const user=userSnap.data();
-
 let start=new Date();
 
 if(user.subscriptionStatus==="active"&&user.expiresAt){
