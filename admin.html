@@ -2,167 +2,246 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<meta name="theme-color" content="#071b16">
-<title>SureBet Arena Admin Dashboard</title><style>
+<meta name="theme-color" content="#101827">
+<title>SureBet Arena Admin</title>
+<style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#f2f5f4;color:#17251f}
-button,input,select{font:inherit}
-button{cursor:pointer;border:0;border-radius:7px;padding:10px 14px}
-.login-page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
-.login-box{background:white;padding:28px;border-radius:14px;width:100%;max-width:390px;box-shadow:0 5px 25px #0001}
-.login-box h2{text-align:center;margin-bottom:20px;color:#087b4c}
-input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #d5ddd8;border-radius:7px}
-.primary{background:#087b4c;color:white}
-.danger{background:#d93636;color:white}
-.warning{background:#e9a329;color:#222}
-.secondary{background:#e6ece8;color:#17251f}
+body{background:#f1f4f9;color:#172033}
 .hidden{display:none!important}
-header{background:#071b16;color:white;padding:17px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-header h2{font-size:19px}
-nav{display:flex;gap:7px;overflow-x:auto;padding:12px;background:#102820}
-nav button{background:#244538;color:white;white-space:nowrap}
-nav button.active{background:#20bd78;color:#071b16}
-main{padding:16px;max-width:1300px;margin:auto}
-.panel{display:none;background:white;padding:17px;border-radius:12px;margin-bottom:18px;box-shadow:0 2px 10px #00000008}
-.panel.active{display:block}
-.panel h2{margin-bottom:15px;color:#087b4c}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-bottom:18px}
-.card{background:white;padding:17px;border-radius:10px;box-shadow:0 2px 10px #0001}
-.card small{color:#66756d}
-.card h2{margin-top:8px;color:#087b4c}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:650px}
-th,td{padding:11px;border-bottom:1px solid #e6ece8;text-align:left;font-size:13px}
-th{background:#edf5f0}
-td button{margin:2px;font-size:12px;padding:8px}
-.badge{padding:5px 8px;border-radius:20px;font-size:11px;background:#e6ece8}
-.good{background:#d9f8e7;color:#087b4c}
-.bad{background:#ffe0e0;color:#a21d1d}
-.pending{background:#fff0cb;color:#805400}
-.notice{padding:12px;margin:10px 0;border-radius:7px;background:#e4f6eb;color:#087b4c;display:none}
-.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
-.empty{text-align:center;padding:20px;color:#777}
-footer{text-align:center;padding:20px;color:#777;font-size:12px}
-</style></head><body><section id="loginPage" class="login-page">
-<div class="login-box">
-<h2>SureBet Arena Admin</h2>
-<p style="text-align:center;color:#777;margin-bottom:15px">Administrator Login</p>
-<input id="loginEmail" type="email" placeholder="Admin email">
-<input id="loginPassword" type="password" placeholder="Password">
-<button class="primary" style="width:100%" id="loginBtn">LOGIN</button>
-<p id="loginError" style="color:red;margin-top:12px;font-size:13px"></p>
-</div>
-</section><div id="dashboard" class="hidden"><header>
-<h2>⚽ SureBet Arena Admin</h2>
-<button class="danger" id="logoutBtn">Logout</button>
+button{border:0;border-radius:7px;padding:11px 15px;cursor:pointer;font-weight:bold}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ccd3df;border-radius:7px;margin:7px 0 13px;font-size:15px}
+textarea{min-height:85px;resize:vertical}
+label{font-weight:bold;font-size:13px}
+.login-page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.login-card{background:white;width:100%;max-width:390px;padding:27px;border-radius:14px;box-shadow:0 8px 30px #0001}
+.login-card h2{text-align:center;margin-bottom:8px;color:#14213d}
+.login-card p{text-align:center;color:#697386;margin-bottom:22px}
+.primary{background:#1769e0;color:white}
+.danger{background:#dc3545;color:white}
+.success{background:#159447;color:white}
+.secondary{background:#64748b;color:white}
+.warning{background:#f2a900;color:#222}
+#loginMessage{font-size:13px;color:#dc3545;margin-top:10px}
+header{background:#101827;color:white;padding:16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header h2{font-size:20px}
+header small{color:#cbd5e1}
+nav{display:flex;gap:7px;overflow-x:auto;padding:12px;background:white;border-bottom:1px solid #ddd}
+nav button{background:#e9eef7;color:#26354c;white-space:nowrap}
+nav button.active{background:#1769e0;color:white}
+main{padding:16px;max-width:1200px;margin:auto}
+.section{display:none}
+.section.active{display:block}
+h3{margin:12px 0 15px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-bottom:20px}
+.card{background:white;padding:18px;border-radius:10px;box-shadow:0 2px 9px #0000000a}
+.card span{font-size:13px;color:#64748b}
+.card strong{display:block;font-size:24px;margin-top:9px}
+.panel{background:white;padding:16px;border-radius:10px;margin-bottom:16px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:650px;font-size:13px}
+th,td{padding:11px 9px;border-bottom:1px solid #e5e9f0;text-align:left}
+th{background:#f4f6fa}
+td button{margin:3px;padding:8px 10px;font-size:12px}
+.badge{display:inline-block;padding:5px 8px;border-radius:20px;font-size:11px;background:#e5e7eb}
+.badge.green{background:#d8f5e2;color:#087b36}
+.badge.red{background:#ffe0e0;color:#b42318}
+.badge.orange{background:#fff0ce;color:#946200}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.empty{padding:20px;text-align:center;color:#718096}
+#notice{position:fixed;bottom:15px;left:15px;right:15px;max-width:450px;margin:auto;background:#172033;color:white;padding:13px;border-radius:8px;display:none;z-index:10}
+@media(max-width:500px){
+header h2{font-size:17px}
+main{padding:10px}
+.panel{padding:10px}
+}
+</style>
+</head>
+<body><div id="loginPage" class="login-page">
+  <div class="login-card">
+    <h2>SureBet Arena</h2>
+    <p>Admin Dashboard Login</p>
+    <label>Email Address</label>
+    <input id="adminEmail" type="email" value="storyverseinternational@gmail.com">
+    <label>Password</label>
+    <input id="adminPassword" type="password" placeholder="Enter your password">
+    <button id="loginBtn" class="primary" style="width:100%">Login to Admin</button>
+    <div id="loginMessage"></div>
+  </div>
+</div><div id="dashboard" class="hidden">
+<header>
+  <div>
+    <h2>SureBet Arena Admin</h2>
+    <small id="adminAccount"></small>
+  </div>
+  <button id="logoutBtn" class="danger">Logout</button>
 </header><nav>
-<button class="active" data-tab="overview">Overview</button>
-<button data-tab="users">Users</button>
-<button data-tab="payments">Payments</button>
-<button data-tab="predictions">Predictions</button>
-<button data-tab="publish">Publish Prediction</button>
-<button data-tab="referrals">Referrals & VIP Rewards</button>
-</nav><main><div id="notice" class="notice"></div><section id="overview" class="panel active">
-<h2>Dashboard Overview</h2>
-<div class="cards">
-<div class="card"><small>Total Users</small><h2 id="totalUsers">0</h2></div>
-<div class="card"><small>Total Payments</small><h2 id="totalPayments">0</h2></div>
-<div class="card"><small>Pending Payments</small><h2 id="pendingPayments">0</h2></div>
-<div class="card"><small>Active Subscriptions</small><h2 id="activeUsers">0</h2></div>
-<div class="card"><small>Total Predictions</small><h2 id="totalPredictions">0</h2></div>
-<div class="card"><small>Successful Referrals</small><h2 id="totalReferrals">0</h2></div>
-<div class="card"><small>Pending VIP Rewards</small><h2 id="pendingRewards">0</h2></div>
-</div>
-<button class="primary" onclick="loadAllData()">Refresh Dashboard</button>
-</section><section id="users" class="panel">
-<h2>Registered Users</h2>
-<div class="table-wrap">
-<table>
-<thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Status</th><th>Plan</th><th>Expiry</th></tr></thead>
-<tbody id="usersTable"></tbody>
-</table>
-</div>
-</section><section id="payments" class="panel">
-<h2>Payment Records</h2>
-<div class="table-wrap">
-<table>
-<thead><tr><th>User</th><th>Plan</th><th>Amount</th><th>Reference</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
-<tbody id="paymentsTable"></tbody>
-</table>
-</div>
-</section><section id="predictions" class="panel">
-<h2>Manage Predictions</h2>
-<div class="table-wrap">
-<table>
-<thead><tr><th>Match</th><th>League</th><th>Prediction</th><th>Odds</th><th>Type</th><th>Status</th><th>Action</th></tr></thead>
-<tbody id="predictionsTable"></tbody>
-</table>
-</div>
-</section><section id="publish" class="panel">
-<h2>Publish New Prediction</h2>
-<div class="form-grid">
-<input id="match" placeholder="Match name">
-<input id="league" placeholder="League">
-<input id="prediction" placeholder="Prediction">
-<input id="selection" placeholder="Selection">
-<input id="odds" type="number" step="0.01" placeholder="Odds">
-<input id="matchDate" type="datetime-local">
-<select id="type">
-<option value="Standard">Standard</option>
-<option value="VIP">VIP</option>
-</select>
-</div>
-<input id="note" placeholder="Additional note (optional)">
-<button class="primary" id="publishBtn">Publish Prediction</button>
-</section><section id="referrals" class="panel">
-<h2>Referral Tracking & VIP Rewards</h2>
-<p style="margin-bottom:15px;color:#66756d">
-Every 5 successful referrals qualifies a user for 2 free VIP days.
-Rewards must be approved manually by the administrator.
-</p><h3 style="margin-bottom:10px">User Referral Records</h3>
-<div class="table-wrap">
-<table>
-<thead>
-<tr><th>User</th><th>Email</th><th>Referral Code</th><th>Successful Referrals</th><th>Milestones Earned</th></tr>
-</thead>
-<tbody id="referralsTable"></tbody>
-</table>
-</div><h3 style="margin:22px 0 10px">Pending VIP Rewards</h3>
-<div class="table-wrap">
-<table>
-<thead>
-<tr><th>User</th><th>Milestone</th><th>Referrals Required</th><th>VIP Days</th><th>Status</th><th>Action</th></tr>
-</thead>
-<tbody id="rewardsTable"></tbody>
-</table>
-</div>
-</section></main>
-<footer>SureBet Arena Administration</footer>
-</div><script type="module">
+  <button class="active" data-tab="overview">Overview</button>
+  <button data-tab="users">Users</button>
+  <button data-tab="referrals">Referrals & Rewards</button>
+  <button data-tab="payments">Payments</button>
+  <button data-tab="predictions">Predictions</button>
+  <button data-tab="publish">Publish Prediction</button>
+</nav><main><section id="overview" class="section active">
+  <h3>Dashboard Overview</h3>
+  <div class="cards">
+    <div class="card"><span>Total Users</span><strong id="totalUsers">0</strong></div>
+    <div class="card"><span>Total Payments</span><strong id="totalPayments">0</strong></div>
+    <div class="card"><span>Pending Payments</span><strong id="pendingPayments">0</strong></div>
+    <div class="card"><span>Active Subscribers</span><strong id="activeUsers">0</strong></div>
+    <div class="card"><span>Predictions</span><strong id="totalPredictions">0</strong></div>
+    <div class="card"><span>Successful Referrals</span><strong id="totalReferrals">0</strong></div>
+    <div class="card"><span>Pending VIP Rewards</span><strong id="pendingRewards">0</strong></div>
+  </div>
+  <div class="panel">
+    <h3>Admin Information</h3>
+    <p>Manage registered users, approve payments, manage referral rewards and publish predictions.</p>
+  </div>
+</section><section id="users" class="section">
+  <h3>Registered Users</h3>
+  <div class="panel">
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th><th>Email</th><th>Phone</th>
+          <th>Referrals</th><th>Subscription</th><th>Plan</th><th>Expiry</th>
+        </tr>
+      </thead>
+      <tbody id="usersTable"></tbody>
+    </table>
+  </div>
+</section><section id="referrals" class="section">
+  <h3>Referral Management & VIP Rewards</h3>  <div class="cards">
+    <div class="card">
+      <span>Successful Referrals</span>
+      <strong id="referralCount">0</strong>
+    </div>
+    <div class="card">
+      <span>Pending Rewards</span>
+      <strong id="rewardCount">0</strong>
+    </div>
+    <div class="card">
+      <span>Approved Rewards</span>
+      <strong id="approvedRewardCount">0</strong>
+    </div>
+  </div>  <div class="panel">
+    <h3>Referral Records</h3>
+    <p>Only successfully registered referrals are counted. Every 5 successful referrals qualify the referring user for 2 free VIP days.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Referring User</th>
+          <th>Email</th>
+          <th>Referral Code</th>
+          <th>Successful Referrals</th>
+          <th>Reward Milestones</th>
+        </tr>
+      </thead>
+      <tbody id="referralsTable"></tbody>
+    </table>
+  </div>  <div class="panel">
+    <h3>VIP Reward Approval</h3>
+    <p>Approve a pending reward to add 2 days of VIP subscription to the user's account.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>User</th>
+          <th>Email</th>
+          <th>Referrals Required</th>
+          <th>VIP Days</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="rewardsTable"></tbody>
+    </table>
+  </div>
+</section><section id="payments" class="section">
+  <h3>Payment Management</h3>
+  <div class="panel">
+    <table>
+      <thead>
+        <tr>
+          <th>User</th><th>Plan</th><th>Amount</th>
+          <th>Reference</th><th>Date</th><th>Status</th><th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="paymentsTable"></tbody>
+    </table>
+  </div>
+</section><section id="predictions" class="section">
+  <h3>Published Predictions</h3>
+  <div class="panel">
+    <table>
+      <thead>
+        <tr>
+          <th>Match</th><th>League</th><th>Prediction</th>
+          <th>Odds</th><th>Type</th><th>Status</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="predictionsTable"></tbody>
+    </table>
+  </div>
+</section><section id="publish" class="section">
+  <h3>Publish New Prediction</h3>
+  <div class="panel">
+    <form id="predictionForm">
+      <label>Match</label>
+      <input id="match" required placeholder="Example: Arsenal vs Chelsea">  <label>League</label>
+  <input id="league" required placeholder="Example: Premier League">
 
-import { initializeApp }
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  <label>Prediction / Selection</label>
+  <input id="prediction" required placeholder="Example: Over 1.5 Goals">
+
+  <label>Odds</label>
+  <input id="odds" required placeholder="Example: 1.75">
+
+  <div class="form-grid">
+    <div>
+      <label>Match Date</label>
+      <input id="matchDate" type="datetime-local">
+    </div>
+    <div>
+      <label>Prediction Type</label>
+      <select id="predictionType">
+        <option value="standard">Standard</option>
+        <option value="vip">VIP</option>
+      </select>
+    </div>
+  </div>
+
+  <label>Additional Note (optional)</label>
+  <textarea id="note" placeholder="Enter additional information"></textarea>
+  <button class="primary" type="submit">Publish Prediction</button>
+</form>
+
+  </div>
+</section></main>
+</div><div id="notice"></div><script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
-getAuth,
-signInWithEmailAndPassword,
-signOut,
-onAuthStateChanged
+  getAuth,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 import {
-getFirestore,
-collection,
-getDocs,
-doc,
-getDoc,
-updateDoc,
-addDoc,
-deleteDoc,
-serverTimestamp
+  getFirestore,
+  collection,
+  getDocs,
+  doc,
+  getDoc,
+  updateDoc,
+  addDoc,
+  deleteDoc,
+  serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-// YOUR FIREBASE CONFIGURATION
+/* ADMIN ACCOUNT DETAILS */
+const ADMIN_EMAIL = "storyverseinternational@gmail.com";
+const ADMIN_UID = "huF308WYujMaGaQBA2c9jAb5glJ2";
+
+/* FIREBASE CONFIGURATION */
 const firebaseConfig = {
   apiKey: "AIzaSyAZI3slfdnh_5h_Bl4IvnBQWq2K2MaOPPec",
   authDomain: "storyverse-sure-prediction.firebaseapp.com",
@@ -177,9 +256,7 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
-
-const ADMIN_EMAIL = "storyverseinternational@gmail.com";
-const ADMIN_UID = "huF308WYujMaGaQBA2c9jAb5glJ2";
+const $ = id => document.getElementById(id);
 
 let currentAdmin = null;
 let usersData = [];
@@ -188,395 +265,559 @@ let predictionsData = [];
 let referralsData = [];
 let rewardsData = [];
 
-const $ = id => document.getElementById(id);
-
-function escapeHTML(value) {
-return String(value ?? "").replace(/[&<>"']/g, c => ({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[c]));
+function showNotice(message){
+  const box = $("notice");
+  box.textContent = message;
+  box.style.display = "block";
+  setTimeout(()=>box.style.display="none",4000);
 }
 
-function showNotice(message) {
-$("notice").textContent = message;
-$("notice").style.display = "block";
-window.scrollTo({top:0,behavior:"smooth"});
-setTimeout(() => $("notice").style.display = "none",5000);
+function loginMessage(message){
+  $("loginMessage").textContent = message;
 }
 
-function dateText(value) {
-if(!value) return "-";
-let date = value.toDate ? value.toDate() : new Date(value);
-return Number.isNaN(date.getTime()) ? "-" : date.toLocaleString();
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  })[char]);
 }
 
-// NAVIGATION
-document.querySelectorAll("nav button").forEach(button => {
-button.addEventListener("click",()=>{
-document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
-document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
-button.classList.add("active");
-$(button.dataset.tab).classList.add("active");
-});
-});
+function money(value){
+  return "₦" + Number(value || 0).toLocaleString("en-NG");
+}
 
-// LOGIN
+function dateText(value){
+  if(!value) return "-";
+  if(value.toDate) return value.toDate().toLocaleString();
+  const date = new Date(value);
+  return isNaN(date.getTime()) ? String(value) : date.toLocaleString();
+}
+
+/* LOGIN */
 $("loginBtn").addEventListener("click",async()=>{
-$("loginError").textContent="";
-try {
-await signInWithEmailAndPassword(
-auth,
-$("loginEmail").value.trim(),
-$("loginPassword").value
-);
-} catch(error) {
-$("loginError").textContent="Login failed: "+error.message;
-}
+  const email = $("adminEmail").value.trim();
+  const password = $("adminPassword").value;
+
+  if(!email || !password){
+    loginMessage("Enter your email and password.");
+    return;
+  }
+
+  $("loginBtn").disabled = true;
+  $("loginBtn").textContent = "Signing in...";
+
+  try{
+    await signInWithEmailAndPassword(auth,email,password);
+    loginMessage("");
+  }catch(error){
+    loginMessage("Login failed: " + error.message);
+  }finally{
+    $("loginBtn").disabled = false;
+    $("loginBtn").textContent = "Login to Admin";
+  }
+});
+
+$("adminPassword").addEventListener("keydown",event=>{
+  if(event.key==="Enter") $("loginBtn").click();
+});
+
+/* ADMIN VERIFICATION */
+onAuthStateChanged(auth,async user=>{
+  if(!user){
+    currentAdmin = null;
+    $("loginPage").classList.remove("hidden");
+    $("dashboard").classList.add("hidden");
+    return;
+  }
+
+  const email = (user.email || "").trim().toLowerCase();
+  if(email !== ADMIN_EMAIL.toLowerCase() || user.uid !== ADMIN_UID){
+    currentAdmin = null;
+    await signOut(auth);
+    $("loginPage").classList.remove("hidden");
+    $("dashboard").classList.add("hidden");
+    loginMessage("Access denied. This account is not authorized.");
+    return;
+  }
+
+  currentAdmin = user;
+  $("loginPage").classList.add("hidden");
+  $("dashboard").classList.remove("hidden");
+  $("adminAccount").textContent = user.email;
+
+  try{
+    await loadAllData();
+  }catch(error){
+    showNotice("Dashboard error: " + error.message);
+    console.error(error);
+  }
 });
 
 $("logoutBtn").addEventListener("click",()=>signOut(auth));
 
-onAuthStateChanged(auth,async user=>{
-if(!user) {
-currentAdmin=null;
-$("dashboard").classList.add("hidden");
-$("loginPage").classList.remove("hidden");
-return;
-}
-
-if(user.uid !== ADMIN_UID || user.email !== ADMIN_EMAIL) {
-await signOut(auth);
-$("loginError").textContent="Access denied. Administrator account only.";
-return;
-}
-
-currentAdmin=user;
-$("loginPage").classList.add("hidden");
-$("dashboard").classList.remove("hidden");
-await loadAllData();
+/* NAVIGATION */
+document.querySelectorAll("nav button").forEach(button=>{
+  button.addEventListener("click",()=>{
+    document.querySelectorAll("nav button").forEach(item=>item.classList.remove("active"));
+    document.querySelectorAll(".section").forEach(item=>item.classList.remove("active"));
+    button.classList.add("active");
+    $(button.dataset.tab).classList.add("active");
+  });
 });
 
-// LOAD EVERYTHING
+/* LOAD ALL DATA */
 async function loadAllData(){
-try{
-await Promise.all([
-loadUsers(),
-loadPayments(),
-loadPredictions(),
-loadReferrals(),
-loadRewards()
-]);
-renderReferralTables();
-updateOverview();
-}catch(error){
-showNotice("Unable to load dashboard: "+error.message);
-}
+  if(!currentAdmin) return;
+
+  await Promise.all([
+    loadUsers(),
+    loadPayments(),
+    loadPredictions(),
+    loadReferrals(),
+    loadRewards()
+  ]);
+
+  updateOverview();
 }
 
-// USERS
+/* USERS */
 async function loadUsers(){
-const snap=await getDocs(collection(db,"users"));
-usersData=snap.docs.map(d=>({id:d.id,...d.data()}));
+  const snapshot = await getDocs(collection(db,"users"));
+  usersData = snapshot.docs.map(item=>({id:item.id,...item.data()}));
 
-$("usersTable").innerHTML=usersData.map(u=>`
-<tr>
-<td>${escapeHTML(u.fullName||u.name||"-")}</td>
-<td>${escapeHTML(u.email||"-")}</td>
-<td>${escapeHTML(u.phone||"-")}</td>
-<td><span class="badge">${escapeHTML(u.subscriptionStatus||"inactive")}</span></td>
-<td>${escapeHTML(u.plan||"-")}</td>
-<td>${escapeHTML(dateText(u.expiresAt))}</td>
-</tr>`).join("") || `<tr><td colspan="6" class="empty">No users found</td></tr>`;
+  $("usersTable").innerHTML = "";
+
+  if(!usersData.length){
+    $("usersTable").innerHTML = '<tr><td colspan="7" class="empty">No registered users found.</td></tr>';
+    return;
+  }
+
+  usersData.forEach(user=>{
+    const row = document.createElement("tr");
+    row.innerHTML = `
+      <td>${escapeHTML(user.fullName || user.name || "-")}</td>
+      <td>${escapeHTML(user.email || "-")}</td>
+      <td>${escapeHTML(user.phone || "-")}</td>
+      <td>${getUserReferralCount(user.id)}</td>
+      <td>${escapeHTML(user.subscriptionStatus || "inactive")}</td>
+      <td>${escapeHTML(user.plan || "-")}</td>
+      <td>${escapeHTML(dateText(user.expiresAt))}</td>
+    `;
+    $("usersTable").appendChild(row);
+  });
 }
 
-// PAYMENTS
-async function loadPayments(){
-const snap=await getDocs(collection(db,"payments"));
-paymentsData=snap.docs.map(d=>({id:d.id,...d.data()}));
+/* REFERRALS */
+async function loadReferrals(){
+  const snapshot = await getDocs(collection(db,"referrals"));
+  referralsData = snapshot.docs.map(item=>({id:item.id,...item.data()}));
 
-$("paymentsTable").innerHTML=paymentsData.map(p=>`
-<tr>
-<td>${escapeHTML(p.email||p.userEmail||p.uid||"-")}</td>
-<td>${escapeHTML(p.plan||"-")}</td>
-<td>${escapeHTML(p.amount||"-")}</td>
-<td>${escapeHTML(p.reference||p.transactionReference||"-")}</td>
-<td>${escapeHTML(dateText(p.createdAt||p.date))}</td>
-<td><span class="badge ${String(p.status).toLowerCase()==="approved"?"good":String(p.status).toLowerCase()==="pending"?"pending":"bad"}">${escapeHTML(p.status||"pending")}</span></td>
-<td>
-${String(p.status).toLowerCase()==="pending"?`
-<button class="primary" data-payment="${escapeHTML(p.id)}" data-action="approve">Approve</button>
-<button class="danger" data-payment="${escapeHTML(p.id)}" data-action="reject">Reject</button>
-`:"-"}
-</td>
-</tr>`).join("") || `<tr><td colspan="7" class="empty">No payments found</td></tr>`;
+  renderReferrals();
+}
+
+function getUserReferralCount(uid){
+  return referralsData.filter(referral =>
+    referral.referrerUid === uid &&
+    referral.status === "successful" &&
+    referral.referredUid !== uid
+  ).length;
+}
+
+function renderReferrals(){
+  const table = $("referralsTable");
+  table.innerHTML = "";
+
+  const successful = referralsData.filter(item =>
+    item.status === "successful" &&
+    item.referrerUid &&
+    item.referredUid !== item.referrerUid
+  );
+
+  const grouped = {};
+
+  successful.forEach(referral=>{
+    const uid = referral.referrerUid;
+    grouped[uid] = (grouped[uid] || 0) + 1;
+  });
+
+  const referrers = Object.keys(grouped);
+
+  if(!referrers.length){
+    table.innerHTML = '<tr><td colspan="5" class="empty">No successful referrals recorded yet.</td></tr>';
+  }else{
+    referrers.forEach(uid=>{
+      const user = usersData.find(item=>item.id===uid) || {};
+      const count = grouped[uid];
+      const milestones = Math.floor(count / 5);
+
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${escapeHTML(user.fullName || "Unknown user")}</td>
+        <td>${escapeHTML(user.email || "-")}</td>
+        <td>${escapeHTML(user.referralCode || "-")}</td>
+        <td>${count}</td>
+        <td>${milestones}</td>
+      `;
+      table.appendChild(row);
+    });
+  }
+
+  $("referralCount").textContent = successful.length;
+}
+
+/* REWARD RECORDS */
+async function loadRewards(){
+  const snapshot = await getDocs(collection(db,"referralRewards"));
+  rewardsData = snapshot.docs.map(item=>({id:item.id,...item.data()}));
+  renderRewards();
+}
+
+function renderRewards(){
+  const table = $("rewardsTable");
+  table.innerHTML = "";
+
+  const pending = rewardsData.filter(item=>item.status==="pending");
+  const approved = rewardsData.filter(item=>item.status==="approved");
+
+  $("rewardCount").textContent = pending.length;
+  $("approvedRewardCount").textContent = approved.length;
+
+  if(!rewardsData.length){
+    table.innerHTML = '<tr><td colspan="6" class="empty">No referral rewards recorded yet.</td></tr>';
+    return;
+  }
+
+  rewardsData.forEach(reward=>{
+    const user = usersData.find(item=>item.id===reward.uid) || {};
+    const status = String(reward.status || "pending").toLowerCase();
+
+    const action = status === "pending"
+      ? `<button class="success" data-reward-approve="${escapeHTML(reward.id)}">Approve 2 VIP Days</button>`
+      : `<span class="badge green">Processed</span>`;
+
+    const row = document.createElement("tr");
+    row.innerHTML = `
+      <td>${escapeHTML(user.fullName || reward.uid || "Unknown user")}</td>
+      <td>${escapeHTML(user.email || "-")}</td>
+      <td>${Number(reward.referralsRequired || 5)}</td>
+      <td>${Number(reward.vipDays || 2)}</td>
+      <td><span class="badge ${status==="approved"?"green":status==="rejected"?"red":"orange"}">${escapeHTML(status)}</span></td>
+      <td>${action}</td>
+    `;
+    table.appendChild(row);
+  });
+}
+
+/* APPROVE REFERRAL REWARD */
+$("rewardsTable").addEventListener("click",async event=>{
+  const button = event.target.closest("[data-reward-approve]");
+  if(!button) return;
+
+  const reward = rewardsData.find(item=>item.id===button.dataset.rewardApprove);
+  if(!reward || reward.status!=="pending") return;
+
+  const days = Number(reward.vipDays || 2);
+  const uid = reward.uid;
+
+  if(!uid || !Number.isFinite(days) || days <= 0){
+    showNotice("Invalid reward record.");
+    return;
+  }
+
+  if(!confirm(`Approve this reward and add ${days} VIP days to this user's account?`)) return;
+
+  button.disabled = true;
+
+  try{
+    const userRef = doc(db,"users",uid);
+    const userSnap = await getDoc(userRef);
+
+    if(!userSnap.exists()){
+      showNotice("User account was not found.");
+      return;
+    }
+
+    const userData = userSnap.data();
+    const now = Date.now();
+
+    let start = now;
+
+    if(userData.expiresAt){
+      const oldExpiry = userData.expiresAt.toDate
+        ? userData.expiresAt.toDate().getTime()
+        : new Date(userData.expiresAt).getTime();
+
+      if(Number.isFinite(oldExpiry) && oldExpiry > now){
+        start = oldExpiry;
+      }
+    }
+
+    const expiry = new Date(start + days * 24 * 60 * 60 * 1000);
+
+    await updateDoc(userRef,{
+      subscriptionStatus:"active",
+      plan:"VIP",
+      expiresAt:expiry.toISOString(),
+      lastReferralRewardAt:serverTimestamp()
+    });
+
+    await updateDoc(doc(db,"referralRewards",reward.id),{
+      status:"approved",
+      approvedAt:serverTimestamp(),
+      approvedBy:currentAdmin.uid,
+      vipDays:days
+    });
+
+    showNotice(`${days} VIP days successfully added to the user's account.`);
+    await loadAllData();
+
+  }catch(error){
+    showNotice("Reward approval failed: " + error.message);
+    console.error(error);
+  }finally{
+    button.disabled = false;
+  }
+});
+
+/* PAYMENTS */
+async function loadPayments(){
+  const snapshot = await getDocs(collection(db,"payments"));
+  paymentsData = snapshot.docs.map(item=>({id:item.id,...item.data()}));
+
+  $("paymentsTable").innerHTML = "";
+
+  if(!paymentsData.length){
+    $("paymentsTable").innerHTML = '<tr><td colspan="7" class="empty">No payments found.</td></tr>';
+    return;
+  }
+
+  paymentsData.sort((a,b)=>(b.createdAt?.seconds || 0)-(a.createdAt?.seconds || 0));
+
+  paymentsData.forEach(payment=>{
+    const status = String(payment.status || "pending").toLowerCase();
+
+    const action = status==="pending"
+      ? `<button class="success" data-payment-action="approve" data-id="${escapeHTML(payment.id)}">Approve</button>
+         <button class="danger" data-payment-action="reject" data-id="${escapeHTML(payment.id)}">Reject</button>`
+      : '<span class="badge">Processed</span>';
+
+    const row = document.createElement("tr");
+    row.innerHTML = `
+      <td>${escapeHTML(payment.fullName || payment.email || payment.uid || "-")}</td>
+      <td>${escapeHTML(payment.plan || "-")}</td>
+      <td>${money(payment.amount)}</td>
+      <td>${escapeHTML(payment.transactionReference || "-")}</td>
+      <td>${escapeHTML(dateText(payment.paymentDate || payment.createdAt))}</td>
+      <td><span class="badge ${status==="approved"?"green":status==="rejected"?"red":"orange"}">${escapeHTML(status)}</span></td>
+      <td>${action}</td>
+    `;
+    $("paymentsTable").appendChild(row);
+  });
 }
 
 $("paymentsTable").addEventListener("click",async event=>{
-const btn=event.target.closest("button[data-payment]");
-if(!btn)return;
-const payment=paymentsData.find(p=>p.id===btn.dataset.payment);
-if(!payment)return;
-if(btn.dataset.action==="approve")await approvePayment(payment);
-if(btn.dataset.action==="reject")await rejectPayment(payment);
+  const button = event.target.closest("[data-payment-action]");
+  if(!button) return;
+
+  const payment = paymentsData.find(item=>item.id===button.dataset.id);
+  if(!payment) return;
+
+  if(button.dataset.paymentAction==="approve") await approvePayment(payment);
+  if(button.dataset.paymentAction==="reject") await rejectPayment(payment);
 });
 
 async function approvePayment(payment){
-if(!confirm("Approve this payment?"))return;
-try{
-const uid=payment.uid||payment.userId;
-if(!uid)throw new Error("Payment has no user ID.");
+  if(!payment.uid){
+    showNotice("This payment has no user UID.");
+    return;
+  }
 
-const userRef=doc(db,"users",uid);
-const userSnap=await getDoc(userRef);
-if(!userSnap.exists())throw new Error("User account not found.");
+  if(!confirm("Approve this payment and activate the user's subscription?")) return;
 
-const plans={Daily:1,Weekly:7,Monthly:30,VIP:30};
-const days=plans[payment.plan]||30;
-const user=userSnap.data();
-let start=Date.now();
+  try{
+    const userRef = doc(db,"users",payment.uid);
+    const userSnap = await getDoc(userRef);
 
-if(user.expiresAt){
-const old=user.expiresAt.toDate?user.expiresAt.toDate().getTime():new Date(user.expiresAt).getTime();
-if(Number.isFinite(old)&&old>Date.now())start=old;
-}
+    if(!userSnap.exists()){
+      showNotice("User account was not found.");
+      return;
+    }
 
-const expiry=new Date(start+days*86400000);
+    const durations = {Daily:1,Weekly:7,Monthly:30,VIP:30};
+    const days = durations[payment.plan];
 
-await updateDoc(userRef,{
-subscriptionStatus:"active",
-plan:payment.plan||"VIP",
-expiresAt:expiry.toISOString()
-});
+    if(!days){
+      showNotice("Unknown subscription plan.");
+      return;
+    }
 
-await updateDoc(doc(db,"payments",payment.id),{
-status:"approved",
-approvedAt:serverTimestamp(),
-approvedBy:currentAdmin.uid
-});
+    const userData = userSnap.data();
+    let start = Date.now();
 
-showNotice("Payment approved and subscription activated.");
-await loadAllData();
-}catch(error){showNotice("Approval failed: "+error.message);}
+    if(userData.expiresAt){
+      const oldExpiry = userData.expiresAt.toDate
+        ? userData.expiresAt.toDate().getTime()
+        : new Date(userData.expiresAt).getTime();
+
+      if(oldExpiry > start) start = oldExpiry;
+    }
+
+    const expiry = new Date(start + days*24*60*60*1000);
+
+    await updateDoc(userRef,{
+      subscriptionStatus:"active",
+      plan:payment.plan,
+      expiresAt:expiry.toISOString()
+    });
+
+    await updateDoc(doc(db,"payments",payment.id),{
+      status:"approved",
+      approvedAt:serverTimestamp()
+    });
+
+    showNotice("Payment approved. Subscription activated.");
+    await loadAllData();
+
+  }catch(error){
+    showNotice("Approval failed: " + error.message);
+  }
 }
 
 async function rejectPayment(payment){
-if(!confirm("Reject this payment?"))return;
-try{
-await updateDoc(doc(db,"payments",payment.id),{
-status:"rejected",
-rejectedAt:serverTimestamp(),
-rejectedBy:currentAdmin.uid
-});
-showNotice("Payment rejected.");
-await loadAllData();
-}catch(error){showNotice("Rejection failed: "+error.message);}
+  if(!confirm("Reject this payment?")) return;
+
+  try{
+    await updateDoc(doc(db,"payments",payment.id),{
+      status:"rejected",
+      rejectedAt:serverTimestamp()
+    });
+
+    showNotice("Payment rejected.");
+    await loadAllData();
+  }catch(error){
+    showNotice("Rejection failed: " + error.message);
+  }
 }
 
-// PREDICTIONS
+/* PREDICTIONS */
 async function loadPredictions(){
-const snap=await getDocs(collection(db,"predictions"));
-predictionsData=snap.docs.map(d=>({id:d.id,...d.data()}));
+  const snapshot = await getDocs(collection(db,"predictions"));
+  predictionsData = snapshot.docs.map(item=>({id:item.id,...item.data()}));
 
-$("predictionsTable").innerHTML=predictionsData.map(p=>`
-<tr>
-<td>${escapeHTML(p.match||"-")}</td>
-<td>${escapeHTML(p.league||"-")}</td>
-<td>${escapeHTML(p.prediction||p.selection||"-")}</td>
-<td>${escapeHTML(p.odds||"-")}</td>
-<td>${escapeHTML(p.type||"Standard")}</td>
-<td>${p.published===false?"Hidden":"Published"}</td>
-<td>
-<button class="warning" data-pred="${escapeHTML(p.id)}" data-action="toggle">${p.published===false?"Publish":"Hide"}</button>
-<button class="danger" data-pred="${escapeHTML(p.id)}" data-action="delete">Delete</button>
-</td>
-</tr>`).join("") || `<tr><td colspan="7" class="empty">No predictions found</td></tr>`;
+  $("predictionsTable").innerHTML = "";
+
+  if(!predictionsData.length){
+    $("predictionsTable").innerHTML = '<tr><td colspan="7" class="empty">No predictions published yet.</td></tr>';
+    return;
+  }
+
+  predictionsData.forEach(prediction=>{
+    const row = document.createElement("tr");
+    row.innerHTML = `
+      <td>${escapeHTML(prediction.match || "-")}</td>
+      <td>${escapeHTML(prediction.league || "-")}</td>
+      <td>${escapeHTML(prediction.prediction || prediction.selection || "-")}</td>
+      <td>${escapeHTML(prediction.odds || "-")}</td>
+      <td>${escapeHTML(prediction.type || "standard")}</td>
+      <td><span class="badge ${prediction.published?"green":"orange"}">${prediction.published?"Published":"Hidden"}</span></td>
+      <td>
+        <button class="warning" data-prediction-action="toggle" data-id="${escapeHTML(prediction.id)}">${prediction.published?"Hide":"Publish"}</button>
+        <button class="danger" data-prediction-action="delete" data-id="${escapeHTML(prediction.id)}">Delete</button>
+      </td>
+    `;
+    $("predictionsTable").appendChild(row);
+  });
 }
 
 $("predictionsTable").addEventListener("click",async event=>{
-const btn=event.target.closest("button[data-pred]");
-if(!btn)return;
-const id=btn.dataset.pred;
-try{
-if(btn.dataset.action==="toggle"){
-const p=predictionsData.find(x=>x.id===id);
-await updateDoc(doc(db,"predictions",id),{published:p.published===false});
-showNotice("Prediction status updated.");
-}
-if(btn.dataset.action==="delete"){
-if(!confirm("Delete this prediction?"))return;
-await deleteDoc(doc(db,"predictions",id));
-showNotice("Prediction deleted.");
-}
-await loadAllData();
-}catch(error){showNotice("Action failed: "+error.message);}
+  const button = event.target.closest("[data-prediction-action]");
+  if(!button) return;
+
+  const prediction = predictionsData.find(item=>item.id===button.dataset.id);
+  if(!prediction) return;
+
+  try{
+    if(button.dataset.predictionAction==="toggle"){
+      await updateDoc(doc(db,"predictions",prediction.id),{
+        published:!prediction.published
+      });
+      showNotice(prediction.published?"Prediction hidden.":"Prediction published.");
+    }
+
+    if(button.dataset.predictionAction==="delete"){
+      if(!confirm("Permanently delete this prediction?")) return;
+      await deleteDoc(doc(db,"predictions",prediction.id));
+      showNotice("Prediction deleted.");
+    }
+
+    await loadPredictions();
+    updateOverview();
+  }catch(error){
+    showNotice("Action failed: " + error.message);
+  }
 });
 
-// PUBLISH PREDICTION
-$("publishBtn").addEventListener("click",async()=>{
-const match=$("match").value.trim();
-const league=$("league").value.trim();
-const prediction=$("prediction").value.trim();
-const selection=$("selection").value.trim();
-const odds=$("odds").value;
-const matchDate=$("matchDate").value;
-const type=$("type").value;
-const note=$("note").value.trim();
+/* PUBLISH PREDICTION */
+$("predictionForm").addEventListener("submit",async event=>{
+  event.preventDefault();
 
-if(!match||!prediction||!odds){
-showNotice("Enter the match, prediction and odds.");
-return;
-}
+  const match = $("match").value.trim();
+  const league = $("league").value.trim();
+  const prediction = $("prediction").value.trim();
+  const odds = $("odds").value.trim();
+  const matchDate = $("matchDate").value;
+  const type = $("predictionType").value;
+  const note = $("note").value.trim();
 
-try{
-await addDoc(collection(db,"predictions"),{
-match,league,prediction,selection,
-odds:Number(odds),
-matchDate,
-date:matchDate,
-type,note,
-published:true,
-createdAt:serverTimestamp()
+  if(!match || !league || !prediction || !odds){
+    showNotice("Please fill in all required fields.");
+    return;
+  }
+
+  try{
+    await addDoc(collection(db,"predictions"),{
+      match,league,prediction,selection:prediction,odds,
+      matchDate,date:matchDate,type,note,
+      published:true,
+      createdAt:serverTimestamp()
+    });
+
+    $("predictionForm").reset();
+    showNotice("Prediction published successfully.");
+    await loadPredictions();
+    updateOverview();
+  }catch(error){
+    showNotice("Publishing failed: " + error.message);
+  }
 });
 
-["match","league","prediction","selection","odds","matchDate","note"].forEach(id=>$(id).value="");
-showNotice("Prediction published successfully.");
-await loadAllData();
-}catch(error){showNotice("Publishing failed: "+error.message);}
-});
-
-// REFERRALS
-async function loadReferrals(){
-const snap=await getDocs(collection(db,"referrals"));
-referralsData=snap.docs.map(d=>({id:d.id,...d.data()}));
-}
-
-async function loadRewards(){
-const snap=await getDocs(collection(db,"referralRewards"));
-rewardsData=snap.docs.map(d=>({id:d.id,...d.data()}));
-}
-
-function successfulReferralCounts(){
-const counts={};
-referralsData.forEach(r=>{
-if(String(r.status||"").toLowerCase()!=="successful")return;
-if(!r.referrerUid||r.referrerUid===r.referredUid)return;
-counts[r.referrerUid]=(counts[r.referrerUid]||0)+1;
-});
-return counts;
-}
-
-function renderReferralTables(){
-const counts=successfulReferralCounts();
-
-$("referralsTable").innerHTML=usersData.map(u=>{
-const count=counts[u.id]||0;
-return `
-<tr>
-<td>${escapeHTML(u.fullName||u.name||"-")}</td>
-<td>${escapeHTML(u.email||"-")}</td>
-<td>${escapeHTML(u.referralCode||"-")}</td>
-<td>${count}</td>
-<td>${Math.floor(count/5)}</td>
-</tr>`;
-}).join("") || `<tr><td colspan="5" class="empty">No users found</td></tr>`;
-
-const pending=rewardsData.filter(r=>String(r.status||"").toLowerCase()==="pending");
-
-$("rewardsTable").innerHTML=pending.map(r=>{
-const user=usersData.find(u=>u.id===r.uid);
-return `
-<tr>
-<td>${escapeHTML(user?.fullName||user?.name||user?.email||r.uid||"-")}</td>
-<td>${escapeHTML(r.milestone||"-")}</td>
-<td>${escapeHTML(r.referralsRequired||5)}</td>
-<td>${escapeHTML(r.vipDays||2)}</td>
-<td><span class="badge pending">Pending</span></td>
-<td><button class="primary" data-action="approve-reward" data-id="${escapeHTML(r.id)}">Approve VIP Days</button></td>
-</tr>`;
-}).join("") || `<tr><td colspan="6" class="empty">No pending VIP rewards</td></tr>`;
-}
-
-// APPROVE REFERRAL VIP REWARD
-$("rewardsTable").addEventListener("click",async event=>{
-const button=event.target.closest('button[data-action="approve-reward"]');
-if(!button)return;
-
-const reward=rewardsData.find(r=>r.id===button.dataset.id);
-if(!reward)return;
-
-if(!confirm(`Approve ${reward.vipDays||2} free VIP days for this user?`))return;
-
-button.disabled=true;
-button.textContent="Processing...";
-
-try{
-const rewardRef=doc(db,"referralRewards",reward.id);
-const latestReward=await getDoc(rewardRef);
-
-if(!latestReward.exists())throw new Error("Reward record not found.");
-if(String(latestReward.data().status).toLowerCase()!=="pending")
-throw new Error("This reward has already been processed.");
-
-const uid=reward.uid;
-if(!uid)throw new Error("Reward has no user ID.");
-
-const userRef=doc(db,"users",uid);
-const userSnap=await getDoc(userRef);
-
-if(!userSnap.exists())throw new Error("User account not found.");
-
-const user=userSnap.data();
-let start=Date.now();
-
-if(user.expiresAt){
-const old=user.expiresAt.toDate
-?user.expiresAt.toDate().getTime()
-:new Date(user.expiresAt).getTime();
-
-if(Number.isFinite(old)&&old>Date.now())start=old;
-}
-
-const days=Number(reward.vipDays||2);
-const expiry=new Date(start+days*86400000);
-
-await updateDoc(userRef,{
-subscriptionStatus:"active",
-plan:"VIP",
-expiresAt:expiry.toISOString()
-});
-
-await updateDoc(rewardRef,{
-status:"approved",
-approvedAt:serverTimestamp(),
-approvedBy:currentAdmin.uid
-});
-
-showNotice(`${days} free VIP days approved successfully.`);
-await loadAllData();
-
-}catch(error){
-showNotice("VIP reward approval failed: "+error.message);
-button.disabled=false;
-button.textContent="Approve VIP Days";
-}
-});
-
-// DASHBOARD TOTALS
+/* DASHBOARD STATISTICS */
 function updateOverview(){
-const pending=paymentsData.filter(p=>String(p.status).toLowerCase()==="pending").length;
-const active=usersData.filter(u=>String(u.subscriptionStatus).toLowerCase()==="active").length;
-const successful=referralsData.filter(r=>String(r.status).toLowerCase()==="successful"&&r.referrerUid!==r.referredUid).length;
-const pendingRewardCount=rewardsData.filter(r=>String(r.status).toLowerCase()==="pending").length;
+  $("totalUsers").textContent = usersData.length;
+  $("totalPayments").textContent = paymentsData.length;
 
-$("totalUsers").textContent=usersData.length;
-$("totalPayments").textContent=paymentsData.length;
-$("pendingPayments").textContent=pending;
-$("activeUsers").textContent=active;
-$("totalPredictions").textContent=predictionsData.length;
-$("totalReferrals").textContent=successful;
-$("pendingRewards").textContent=pendingRewardCount;
+  $("pendingPayments").textContent = paymentsData.filter(p=>
+    String(p.status || "").toLowerCase()==="pending"
+  ).length;
+
+  $("activeUsers").textContent = usersData.filter(user=>{
+    if(user.subscriptionStatus!=="active" || !user.expiresAt) return false;
+
+    const expiry = user.expiresAt.toDate
+      ? user.expiresAt.toDate().getTime()
+      : new Date(user.expiresAt).getTime();
+
+    return expiry > Date.now();
+  }).length;
+
+  $("totalPredictions").textContent = predictionsData.length;
+  $("totalReferrals").textContent = referralsData.filter(r=>
+    r.status==="successful" && r.referrerUid && r.referrerUid!==r.referredUid
+  ).length;
+
+  $("pendingRewards").textContent = rewardsData.filter(r=>
+    r.status==="pending"
+  ).length;
 }
-
-window.loadAllData=loadAllData;
-
 </script></body>
-  </html>
+</html>
