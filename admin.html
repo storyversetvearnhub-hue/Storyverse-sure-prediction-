@@ -1,138 +1,128 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SureBet Arena Admin Login</title>
-
 <style>
 *{box-sizing:border-box}
 body{
-    margin:0;
-    min-height:100vh;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    background:#071b16;
-    font-family:Arial,sans-serif;
-    color:white;
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#071b16;
+  font-family:Arial,sans-serif;
+  color:white;
+  padding:20px;
 }
 .box{
-    background:#102820;
-    width:90%;
-    max-width:380px;
-    padding:30px;
-    border-radius:15px;
+  width:100%;
+  max-width:380px;
+  background:#102820;
+  padding:30px 22px;
+  border-radius:15px;
 }
 h2{text-align:center;color:#20d47b}
+p{text-align:center;color:#aaa}
 input,button{
-    width:100%;
-    padding:15px;
-    margin-top:15px;
-    border-radius:8px;
-    border:none;
-    font-size:16px;
+  width:100%;
+  padding:14px;
+  margin-top:14px;
+  border-radius:8px;
+  border:0;
+  font-size:15px;
 }
+input{background:#fff;color:#111}
 button{
-    background:#20d47b;
-    color:#071b16;
-    font-weight:bold;
-    cursor:pointer;
+  background:#20d47b;
+  color:#071b16;
+  font-weight:bold;
+  cursor:pointer;
 }
 button:disabled{opacity:.6}
 #message{
-    text-align:center;
-    color:#ff7777;
-    font-size:14px;
+  color:#ff7777;
+  text-align:center;
+  font-size:14px;
+  margin-top:15px;
+  overflow-wrap:anywhere;
 }
 </style>
 </head>
+<body><div class="box">
+  <h2>SureBet Arena</h2>
+  <p>Administrator Login</p>  <form id="loginForm">
+    <input type="email" id="email"
+      placeholder="Email Address" required><input type="password" id="password"
+  placeholder="Password" required>
 
-<body>
+<button type="submit" id="loginBtn">
+  LOGIN TO DASHBOARD
+</button>
 
-<div class="box">
-    <h2>SureBet Arena</h2>
-    <p style="text-align:center">Administrator Login</p>
-
-    <form id="loginForm">
-        <input
-            type="email"
-            id="email"
-            placeholder="Admin email address"
-            value="storyverseinternational@gmail.com"
-            required
-        >
-
-        <input
-            type="password"
-            id="password"
-            placeholder="Admin password"
-            required
-        >
-
-        <button type="submit" id="loginButton">
-            LOGIN TO DASHBOARD
-        </button>
-
-        <p id="message"></p>
-    </form>
-</div>
-
-<script type="module">
-import { initializeApp } from
-"https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+  </form>  <div id="message"></div>
+</div><script type="module">
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 
 import {
-    getAuth,
-    signInWithEmailAndPassword,
-    setPersistence,
-    browserLocalPersistence
-} from
-"https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+  getAuth,
+  signInWithEmailAndPassword,
+  signOut
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
+// YOUR MAIN FIREBASE CONFIGURATION
 const firebaseConfig = {
-    apiKey: "AIzaSyAZI3slfdnh_5h_Bl4IvnBQWq2K2MaOPPec",
-    authDomain: "storyverse-sure-prediction.firebaseapp.com",
-    databaseURL: "https://storyverse-sure-prediction-default-rtdb.firebaseio.com",
-    projectId: "storyverse-sure-prediction",
-    storageBucket: "storyverse-sure-prediction.firebasestorage.app",
-    messagingSenderId: "277810608816",
-    appId: "1:277810608816:web:dcc803d5e4b3d38d181975",
-    measurementId: "G-N3SVSQ4TGY"
+  apiKey: "AIzaSyAZI3slfdnh_5h_Bl4IvnBQWq2KMaOPPec",
+  authDomain: "storyverse-sure-prediction.firebaseapp.com",
+  databaseURL: "https://storyverse-sure-prediction-default-rtdb.firebaseio.com",
+  projectId: "storyverse-sure-prediction",
+  storageBucket: "storyverse-sure-prediction.firebasestorage.app",
+  messagingSenderId: "277810608816",
+  appId: "1:277810608816:web:dcc803d5e4b3d38d181975",
+  measurementId: "G-N3SVSQ4TGY"
 };
+
+// ADMIN UID
+const ADMIN_UID = "huF308WYujMaGaQBA2c9jAb5glJ2";
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
 const form = document.getElementById("loginForm");
-const button = document.getElementById("loginButton");
 const message = document.getElementById("message");
+const button = document.getElementById("loginBtn");
 
 form.addEventListener("submit", async (e) => {
-    e.preventDefault();
+  e.preventDefault();
 
-    button.disabled = true;
-    button.textContent = "LOGGING IN...";
-    message.textContent = "";
+  message.textContent = "";
+  button.disabled = true;
+  button.textContent = "PLEASE WAIT...";
 
-    try {
-        await setPersistence(auth, browserLocalPersistence);
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
 
-        await signInWithEmailAndPassword(
-            auth,
-            document.getElementById("email").value.trim(),
-            document.getElementById("password").value
-        );
+  try {
+    const result = await signInWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
 
-        window.location.href = "./admin-dashboard.html";
-
-    } catch (error) {
-        message.textContent = error.message;
-        button.disabled = false;
-        button.textContent = "LOGIN TO DASHBOARD";
+    if (result.user.uid !== ADMIN_UID) {
+      await signOut(auth);
+      throw new Error("You are not authorized as administrator.");
     }
-});
-</script>
 
-</body>
+    window.location.href = "./admin-dashboard.html";
+
+  } catch (error) {
+    message.textContent = error.message;
+    button.disabled = false;
+    button.textContent = "LOGIN TO DASHBOARD";
+  }
+});
+</script></body>
 </html>
