@@ -14,11 +14,11 @@ h1,h2,h3{margin-bottom:15px}
 .login-box h2{text-align:center;color:#087c4b}
 input,select,textarea{width:100%;padding:12px;border:1px solid #d7dfda;border-radius:7px;margin:7px 0 14px;background:#fff}
 label{font-size:14px;font-weight:bold}
-.primary{background:#087c4b;color:white}
-.danger{background:#d93636;color:white}
-.secondary{background:#e8efeb;color:#183b2b}
-.warning{background:#e9a323;color:#fff}
-.message{font-size:13px;margin-top:10px;color:#d93636}
+button.primary{background:#087c4b;color:white}
+button.danger{background:#d93636;color:white}
+button.secondary{background:#e8efeb;color:#183b2b}
+button.warning{background:#e9a323;color:#fff}
+.message{font-size:13px;margin-top:10px;color:#d93636;overflow-wrap:anywhere}
 .dashboard{display:none;min-height:100vh}
 .topbar{background:#082b20;color:#fff;padding:17px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .topbar h2{margin:0}
@@ -45,7 +45,7 @@ th{background:#f3f7f4}
 .badge.rejected,.badge.hidden{background:#ffe0e0;color:#b32323}
 .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
 .empty{text-align:center;padding:25px;color:#77837b}
-.notice{padding:11px;border-radius:7px;background:#e5f5eb;color:#087c4b;margin:10px 0;display:none}
+.notice{padding:11px;border-radius:7px;background:#e5f5eb;color:#087c4b;margin:10px 0;display:none;overflow-wrap:anywhere}
 .notice.error{background:#ffe5e5;color:#b32323}
 @media(max-width:700px){
 .layout{display:block}
@@ -59,7 +59,7 @@ th{background:#f3f7f4}
     <h2>SureBet Arena</h2>
     <p style="text-align:center;color:#718078;margin-bottom:20px">Administrator Login</p><form id="loginForm">
   <label>Email Address</label>
-  <input type="email" id="loginEmail" value="storyverseinternational@gmail.com" required>
+  <input type="email" id="loginEmail" value="StoryVerseTVearnhub@gmail.com" required>
 
   <label>Password</label>
   <input type="password" id="loginPassword" placeholder="Enter admin password" required>
@@ -206,6 +206,7 @@ import {
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
+// YOUR UPDATED FIREBASE CONFIGURATION
 const firebaseConfig = {
   apiKey: "AIzaSyAZI3slfdnh_5h_Bl4IvnBQWq2K2MaOPPec",
   authDomain: "storyverse-sure-prediction.firebaseapp.com",
@@ -213,11 +214,13 @@ const firebaseConfig = {
   projectId: "storyverse-sure-prediction",
   storageBucket: "storyverse-sure-prediction.firebasestorage.app",
   messagingSenderId: "277810608816",
-  appId: "1:277810608816:web:d679e81f2f2f586d181975",
-  measurementId: "G-LX5R9LN6Q5"
+  appId: "1:277810608816:web:48a27a911f3da4a4181975",
+  measurementId: "G-7Q6EP35FV3"
 };
 
-const ADMIN_EMAIL = "storyverseinternational@gmail.com";
+const ADMIN_EMAIL = "StoryVerseTVearnhub@gmail.com";
+
+// IMPORTANT: Confirm that this UID belongs to the administrator email above.
 const ADMIN_UID = "huF308WYujMaGaQBA2c9jAb5glJ2";
 
 const app = initializeApp(firebaseConfig);
@@ -315,7 +318,7 @@ onAuthStateChanged(auth,async user=>{
     return;
   }
 
-  if(user.uid!==ADMIN_UID || user.email!==ADMIN_EMAIL){
+  if(user.uid!==ADMIN_UID || user.email?.toLowerCase()!==ADMIN_EMAIL.toLowerCase()){
     await signOut(auth);
     loginMessage("Access denied. This account is not an administrator.");
     return;
@@ -443,7 +446,7 @@ function updateOverview(){
 
   $("activeUsers").textContent=currentUsers.filter(user=>{
     if(user.subscriptionStatus!=="active" || !user.expiresAt) return false;
-    const expiry = new Date(user.expiresAt).getTime();
+    const expiry=new Date(user.expiresAt).getTime();
     return Number.isFinite(expiry) && expiry>now;
   }).length;
 
@@ -618,4 +621,4 @@ $("predictionForm").addEventListener("submit",async event=>{
 });
 
 </script></body>
-                </html>
+                                                                               </html>
