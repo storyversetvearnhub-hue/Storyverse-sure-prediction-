@@ -4,31 +4,77 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#071b16">
 <title>SureBet Arena Admin Login</title><style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}
+*{
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
 body{
-margin:0;background:#071b16;min-height:100vh;
-display:flex;align-items:center;justify-content:center;padding:20px
+margin:0;
+background:#071b16;
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:20px;
 }
+
 .login-box{
-background:white;width:100%;max-width:390px;
-padding:28px;border-radius:15px
+background:white;
+width:100%;
+max-width:390px;
+padding:28px;
+border-radius:15px;
 }
-h2{text-align:center;color:#087c4b}
-p{text-align:center;color:#718078}
-label{font-weight:bold;font-size:14px}
+
+h2{
+text-align:center;
+color:#087c4b;
+}
+
+p{
+text-align:center;
+color:#718078;
+}
+
+label{
+font-weight:bold;
+font-size:14px;
+display:block;
+}
+
 input{
-width:100%;padding:13px;margin:9px 0 17px;
-border:1px solid #ddd;border-radius:7px
+width:100%;
+padding:13px;
+margin:9px 0 17px;
+border:1px solid #ddd;
+border-radius:7px;
 }
+
 button{
-width:100%;padding:14px;background:#087c4b;color:white;
-border:0;border-radius:7px;font-weight:bold;cursor:pointer
+width:100%;
+padding:14px;
+background:#087c4b;
+color:white;
+border:0;
+border-radius:7px;
+font-weight:bold;
+cursor:pointer;
 }
-button:disabled{opacity:.6;cursor:not-allowed}
-#message{font-size:13px;overflow-wrap:anywhere}
-</style></head><body><div class="login-box">
-<h2>SureBet Arena</h2>
+
+button:disabled{
+opacity:.6;
+cursor:not-allowed;
+}
+
+#message{
+font-size:13px;
+overflow-wrap:anywhere;
+margin-top:15px;
+}
+</style></head><body><div class="login-box"><h2>SureBet Arena</h2>
 <p>Administrator Login</p><form id="loginForm"><label>Email Address</label>
+
 <input
 type="email"
 id="email"
@@ -39,6 +85,7 @@ required
 «»
 
 <label>Password</label>
+
 <input
 type="password"
 id="password"
@@ -49,7 +96,7 @@ required
 «»
 
 <button type="submit" id="loginButton">
-Login to Dashboard
+LOGIN TO DASHBOARD
 </button><p id="message" role="status"></p></form>
 </div><script type="module">
 
@@ -121,7 +168,7 @@ throw new Error(
 
 }
 
-message.textContent = "Login successful. Opening dashboard...";
+message.textContent = "Login successful! Opening dashboard...";
 
 window.location.replace("./admin-dashboard.html");
 
