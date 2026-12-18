@@ -157,6 +157,8 @@ Timestamp
 }
 from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
+// SAME MAIN FIREBASE CONFIGURATION AS ADMIN LOGIN
+
 const firebaseConfig = {
 apiKey: "AIzaSyAZI3slfdnh_5h_Bl4IvnBQWq2K2MaOPPec",
 authDomain: "storyverse-sure-prediction.firebaseapp.com",
@@ -168,7 +170,7 @@ appId: "1:277810608816:web:dcc803d5e4b3d38d181975",
 measurementId: "G-N3SVSQ4TGY"
 };
 
-const ADMIN_EMAIL = "storyverseinternational@gmail.com";
+// ADMIN UID ONLY
 const ADMIN_UID = "huF308WYujMaGaQBA2c9jAb5glJ2";
 
 const app = initializeApp(firebaseConfig);
@@ -191,25 +193,22 @@ accessError.classList.remove("hidden");
 document.getElementById("accessErrorText").textContent = message;
 }
 
+// ADMIN RECOGNITION USING UID ONLY
+
 async function checkAdmin(user){
 
 if(!user){
-showAccessError("No signed-in administrator session was found. Please return to the login page and sign in again.");
+showAccessError("Please log in again using your administrator email and password.");
 return;
 }
 
-if(
-user.uid !== ADMIN_UID ||
-user.email?.toLowerCase() !== ADMIN_EMAIL
-){
+if(user.uid !== ADMIN_UID){
 
 await signOut(auth);
 
-showAccessError(
-"The signed-in Firebase account does not match the authorized administrator account."
-);
-
+showAccessError("Access denied. This account is not authorized as administrator.");
 return;
+
 }
 
 loading.classList.add("hidden");
@@ -220,15 +219,31 @@ await refreshDashboard();
 
 }
 
-onAuthStateChanged(auth, async user => {
+async function startDashboard(){
+
+try{
+
+await setPersistence(auth,browserLocalPersistence);
+
+onAuthStateChanged(auth,async user=>{
 
 try{
 await checkAdmin(user);
 }catch(error){
-showAccessError("Unable to verify administrator: " + error.message);
+showAccessError("Unable to verify administrator: "+error.message);
 }
 
 });
+
+}catch(error){
+
+showAccessError("Authentication error: "+error.message);
+
+}
+
+}
+
+startDashboard();
 
 document.getElementById("logoutBtn").onclick = async () => {
 await signOut(auth);
@@ -421,7 +436,6 @@ const durations={Daily:1,Weekly:7,Monthly:30,VIP:30};
 const days=durations[payment.plan];
 
 if(!days)throw new Error("Unknown subscription plan.");
-
 if(!payment.uid)throw new Error("Payment record has no user UID.");
 
 const userRef=doc(db,"users",payment.uid);
@@ -700,4 +714,4 @@ alert("Reward approval failed: "+error.message);
 }
 
 </script></body>
-</html>
+  </html>
