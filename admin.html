@@ -1,133 +1,167 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#071b16">
-<title>SureBet Arena Admin Dashboard</title><style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#071b16;color:#fff}
-header{background:#102820;padding:17px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5;border-bottom:1px solid #24513e}
-header h2{color:#20d47b;font-size:19px}
-button{border:0;border-radius:7px;padding:11px 14px;font-weight:bold;cursor:pointer}
-.logout{background:#b83232;color:white}
-.container{max-width:1200px;margin:auto;padding:18px}
-nav{display:flex;gap:8px;overflow-x:auto;margin-bottom:20px;padding-bottom:8px}
-nav button{background:#17392b;color:white;white-space:nowrap}
-nav button.active{background:#20d47b;color:#071b16}
+<title>SureBet Arena Admin</title>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#071b16;color:#fff}
+header{background:#102820;padding:18px;text-align:center;border-bottom:2px solid #20d47b}
+header h2{color:#20d47b}
+.container{max-width:1100px;margin:auto;padding:15px}
+.card{background:#102820;padding:16px;border-radius:12px;margin:12px 0}
+input,select,textarea{
+width:100%;padding:12px;margin:8px 0;
+border:1px solid #345548;border-radius:7px;
+background:#071b16;color:white
+}
+button{padding:11px 15px;border:0;border-radius:7px;
+background:#20d47b;color:#071b16;font-weight:bold;
+cursor:pointer;margin:4px}
+button.danger{background:#e74c3c;color:white}
+button.secondary{background:#344b42;color:white}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:15px 0}
+.tabs button{flex:1;min-width:90px}
 .section{display:none}
 .section.active{display:block}
-h3{margin:12px 0 17px;color:#20d47b}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
-.stat,.box{background:#102820;padding:17px;border:1px solid #24513e;border-radius:11px;margin-bottom:15px}
-.stat small{color:#a8c5b6}
-.stat h2{font-size:26px;margin-top:10px;color:#20d47b}
-input,select,textarea{width:100%;padding:12px;margin:7px 0 13px;background:#071b16;color:white;border:1px solid #315c48;border-radius:7px}
-textarea{min-height:75px}
-label{font-size:14px;color:#b9d5c6}
-.primary{background:#20d47b;color:#071b16}
-.danger{background:#b83232;color:white}
-.warning{background:#c18b27;color:white}
-.secondary{background:#315c48;color:white}
-table{width:100%;border-collapse:collapse;min-width:650px}
-th,td{padding:12px;border-bottom:1px solid #31513f;text-align:left;font-size:13px}
-th{color:#20d47b}
-.tablewrap{overflow-x:auto}
-.action{display:flex;gap:5px;flex-wrap:wrap}
-.action button{padding:8px;font-size:12px}
-.badge{background:#315c48;padding:5px 8px;border-radius:5px;font-size:11px}
-#notice{padding:12px;border-radius:7px;margin:10px 0;display:none;background:#315c48}
-.empty{color:#a8c5b6;padding:20px;text-align:center}
-.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:600px){.formgrid{grid-template-columns:1fr}header h2{font-size:16px}}
-</style></head><body><header>
+.item{background:#18382b;padding:13px;margin:10px 0;border-radius:9px;overflow-wrap:anywhere}
+.item p{margin:6px 0}
+.green{color:#20d47b}
+.red{color:#ff7777}
+.small{font-size:12px;color:#b9c9c0}
+#dashboard{display:none}
+#loginBox{max-width:420px;margin:70px auto}
+.badge{display:inline-block;background:#20d47b;color:#071b16;padding:5px 9px;border-radius:5px;font-size:12px;font-weight:bold}
+</style>
+</head>
+
+<body>
+
+<header>
 <h2>⚽ SUREBET ARENA</h2>
-<button class="logout" id="logoutBtn">Logout</button>
-</header><div class="container"><div id="notice"></div><div id="loginBox" class="box" style="max-width:420px;margin:45px auto">
-<h2 style="color:#20d47b;text-align:center">Administrator Login</h2>
-<p style="text-align:center;margin:12px;color:#a8c5b6">SureBet Arena Control Panel</p>
-<form id="loginForm">
-<label>Email Address</label>
-<input id="email" type="email" value="storyverseinternational@gmail.com" required>
-<label>Password</label>
-<input id="password" type="password" placeholder="Enter password" required>
-<button class="primary" id="loginBtn" style="width:100%">Login to Dashboard</button>
-</form>
-<p id="loginError" style="color:#ff8888;margin-top:12px"></p>
-</div><div id="adminApp" style="display:none"><nav>
-<button class="active" data-tab="overview">Overview</button>
-<button data-tab="users">Users</button>
-<button data-tab="payments">Payments</button>
-<button data-tab="predictions">Predictions</button>
-<button data-tab="rewards">Referral Rewards</button>
-</nav><!-- OVERVIEW --><div class="section active" id="overview">
-<h3>Dashboard Overview</h3><div class="stats">
-<div class="stat"><small>Total Users</small><h2 id="totalUsers">0</h2></div>
-<div class="stat"><small>Total Payments</small><h2 id="totalPayments">0</h2></div>
-<div class="stat"><small>Pending Payments</small><h2 id="pendingPayments">0</h2></div>
-<div class="stat"><small>Predictions</small><h2 id="totalPredictions">0</h2></div>
-<div class="stat"><small>Referral Rewards</small><h2 id="totalRewards">0</h2></div>
-</div><div class="box">
-<h3>Administrator Information</h3>
-<p id="adminInfo"></p>
-<p style="color:#a8c5b6;margin-top:10px">Your SureBet Arena administration panel.</p>
-<button class="primary" onclick="loadAll()" style="margin-top:15px">Refresh Dashboard</button>
+<p>Administrator Dashboard</p>
+</header>
+
+<div class="container">
+
+<!-- LOGIN -->
+<div id="loginBox" class="card">
+<h3>Administrator Login</h3>
+
+<input id="email" type="email" placeholder="Administrator email">
+<input id="password" type="password" placeholder="Admin password">
+
+<button style="width:100%" onclick="login()">LOGIN TO DASHBOARD</button>
+<p id="loginMessage" class="small"></p>
 </div>
-</div><!-- USERS --><div class="section" id="users">
+
+<!-- DASHBOARD -->
+<div id="dashboard">
+
+<div class="card">
+<h3>Welcome, Administrator</h3>
+<p id="adminEmail"></p>
+<button class="danger" onclick="logout()">LOG OUT</button>
+</div>
+
+<div class="tabs">
+<button onclick="showTab('home')">Overview</button>
+<button onclick="showTab('users')">Users</button>
+<button onclick="showTab('payments')">Payments</button>
+<button onclick="showTab('predictions')">Predictions</button>
+<button onclick="showTab('referrals')">Referrals</button>
+</div>
+
+<!-- OVERVIEW -->
+<div id="home" class="section active">
+<div class="card">
+<h3>Dashboard Overview</h3>
+<p>Registered Users: <b id="userCount">0</b></p>
+<p>Payments: <b id="paymentCount">0</b></p>
+<p>Predictions: <b id="predictionCount">0</b></p>
+<p>Referral Rewards: <b id="rewardCount">0</b></p>
+<button onclick="refreshAll()">REFRESH DASHBOARD</button>
+</div>
+
+<div class="card">
+<h3>Referral Reward Settings</h3>
+<p>5 successful referrals = <b class="green">2 days STANDARD</b></p>
+<p>10 successful referrals = <b class="green">14 days VIP</b></p>
+</div>
+</div>
+
+<!-- USERS -->
+<div id="users" class="section">
+<div class="card">
 <h3>Registered Users</h3>
-<input id="userSearch" placeholder="Search by name, email or UID...">
-<div class="box tablewrap">
-<table>
-<thead><tr><th>Name</th><th>Email</th><th>UID</th><th>Subscription</th></tr></thead>
-<tbody id="usersTable"><tr><td colspan="4">Loading...</td></tr></tbody>
-</table>
+<input id="userSearch" placeholder="Search users..." oninput="renderUsers()">
+<div id="usersList">Loading users...</div>
 </div>
-</div><!-- PAYMENTS --><div class="section" id="payments">
+</div>
+
+<!-- PAYMENTS -->
+<div id="payments" class="section">
+<div class="card">
 <h3>Payment Management</h3>
-<div class="box tablewrap">
-<table>
-<thead><tr><th>User</th><th>Amount</th><th>Plan</th><th>Status</th><th>Action</th></tr></thead>
-<tbody id="paymentsTable"><tr><td colspan="5">Loading...</td></tr></tbody>
-</table>
+<div id="paymentsList">Loading payments...</div>
 </div>
-</div><!-- PREDICTIONS --><div class="section" id="predictions">
-<h3>Add New Prediction</h3><div class="box">
-<form id="predictionForm">
-<label>Match</label>
-<input id="match" placeholder="Example: Arsenal vs Chelsea" required><div class="formgrid">
-<div><label>Title</label><input id="title" placeholder="Today's prediction"></div>
-<div><label>League</label><input id="league" placeholder="Premier League"></div>
-<div><label>Prediction</label><input id="prediction" placeholder="1X / Over 1.5" required></div>
-<div><label>Odds</label><input id="odds" placeholder="1.50"></div>
-<div><label>Match Date</label><input id="matchDate" type="datetime-local"></div>
-<div>
-<label>Type</label>
+</div>
+
+<!-- PREDICTIONS -->
+<div id="predictions" class="section">
+
+<div class="card">
+<h3>Publish New Prediction</h3>
+
+<input id="match" placeholder="Match name">
+<input id="competition" placeholder="Competition">
+<input id="kickoff" placeholder="Kickoff time">
+<input id="prediction" placeholder="Prediction">
+<input id="odds" placeholder="Odds">
+
 <select id="type">
-<option value="Free">Free</option>
-<option value="VIP">VIP</option>
+<option value="standard">STANDARD</option>
+<option value="vip">VIP</option>
 </select>
-</div>
-</div><label>Additional Note</label>
 
-<textarea id="note" placeholder="Enter prediction details"></textarea><button class="primary" type="submit" id="publishBtn">Publish Prediction</button>
+<button onclick="publishPrediction()">PUBLISH PREDICTION</button>
+<p id="predictionMessage" class="small"></p>
+</div>
 
-</form>
-</div><h3>Published Predictions</h3>
-<div class="box tablewrap">
-<table>
-<thead><tr><th>Match</th><th>Prediction</th><th>Odds</th><th>Type</th><th>Status</th><th>Action</th></tr></thead>
-<tbody id="predictionsTable"></tbody>
-</table>
+<div class="card">
+<h3>Published Predictions</h3>
+<div id="predictionsList">Loading predictions...</div>
 </div>
-</div><!-- REFERRAL REWARDS --><div class="section" id="rewards">
-<h3>Referral Reward Requests</h3>
-<div class="box tablewrap">
-<table>
-<thead><tr><th>User UID</th><th>Reward</th><th>Status</th><th>Action</th></tr></thead>
-<tbody id="rewardsTable"></tbody>
-</table>
 </div>
-</div></div>
-</div><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script><script>
+
+<!-- REFERRALS -->
+<div id="referrals" class="section">
+
+<div class="card">
+<h3>Referral Reward Rules</h3>
+<p>5 successful referrals = 2 days STANDARD.</p>
+<p>10 successful referrals = 14 days VIP.</p>
+<p class="small">Successful referral counts must be verified before rewards are generated.</p>
+</div>
+
+<div class="card">
+<h3>Referral Rewards</h3>
+<div id="rewardsList">Loading rewards...</div>
+</div>
+
+</div>
+
+</div>
+</div>
+
+<script>
 const firebaseConfig = {
  apiKey:"AIzaSyC-GCGuKkNbX6uL-S3JYkzF7MO_8UNajYs",
  authDomain:"storyverse-sure-prediction.firebaseapp.com",
@@ -141,191 +175,132 @@ const firebaseConfig = {
 
 firebase.initializeApp(firebaseConfig);
 
-const auth=firebase.auth();
-const db=firebase.firestore();
+const auth = firebase.auth();
+const db = firebase.firestore();
 
-const ADMIN_EMAIL="storyverseinternational@gmail.com";
-const ADMIN_UID="huF308WYujMaGaQBA2c9jAb5glJ2";
+const ADMIN_UID = "huF308WYujMaGaQBA2c9jAb5glJ2";
+const ADMIN_EMAIL = "storyverseinternational@gmail.com";
 
-let allUsers=[];
-let allPayments=[];
-let allPredictions=[];
-let allRewards=[];
-let currentAdmin=null;
+let usersData = [];
+let paymentsData = [];
+let predictionsData = [];
+let rewardsData = [];
 
-const $=id=>document.getElementById(id);
-
-function notify(message){
- const n=$("notice");
- n.textContent=message;
- n.style.display="block";
- window.scrollTo(0,0);
- setTimeout(()=>n.style.display="none",5000);
+function message(id,text){
+ document.getElementById(id).textContent=text;
 }
 
-function esc(value){
- return String(value??"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
+function login(){
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
 
-function userId(data){
- return data.uid||data.userId||data.userUID||data.ownerUid||"";
-}
+ message("loginMessage","Signing in...");
 
-function money(data){
- return data.amount??data.price??data.paymentAmount??"-";
-}
-
-function status(data){
- return String(data.status||data.paymentStatus||"pending").toLowerCase();
-}
-
-function isApproved(data){
- return ["approved","success","successful","paid","completed","active"].includes(status(data));
-}
-
-function dateText(value){
- if(!value)return "-";
- if(value.toDate)return value.toDate().toLocaleString();
- if(value.seconds)return new Date(value.seconds*1000).toLocaleString();
- return String(value);
-}
-
-// AUTHENTICATION
-function verifyAdmin(user){
- return user &&
- user.uid===ADMIN_UID &&
- user.email &&
- user.email.toLowerCase()===ADMIN_EMAIL;
-}
-
-function showAdmin(user){
- currentAdmin=user;
- $("loginBox").style.display="none";
- $("adminApp").style.display="block";
- $("adminInfo").textContent=user.email;
- loadAll();
-}
-
-function showLogin(){
- $("adminApp").style.display="none";
- $("loginBox").style.display="block";
+ auth.signInWithEmailAndPassword(email,password)
+ .catch(e=>message("loginMessage",e.message));
 }
 
 auth.onAuthStateChanged(async user=>{
- if(!user){showLogin();return;}
- if(verifyAdmin(user)){showAdmin(user);}
- else{
+ if(!user){
+  document.getElementById("loginBox").style.display="block";
+  document.getElementById("dashboard").style.display="none";
+  return;
+ }
+
+ if(user.uid!==ADMIN_UID || user.email!==ADMIN_EMAIL){
   await auth.signOut();
-  showLogin();
-  $("loginError").textContent="Access denied. Administrator account required.";
+  message("loginMessage","Access denied. Administrator account only.");
+  return;
  }
+
+ document.getElementById("loginBox").style.display="none";
+ document.getElementById("dashboard").style.display="block";
+ document.getElementById("adminEmail").textContent=user.email;
+
+ refreshAll();
 });
 
-$("loginForm").addEventListener("submit",async e=>{
- e.preventDefault();
- $("loginBtn").disabled=true;
- $("loginBtn").textContent="Logging in...";
- $("loginError").textContent="";
- try{
-  const result=await auth.signInWithEmailAndPassword(
-   $("email").value.trim(),
-   $("password").value
-  );
-  if(!verifyAdmin(result.user)){
-   await auth.signOut();
-   throw new Error("Administrator email or UID does not match.");
-  }
-  showAdmin(result.user);
- }catch(error){
-  $("loginError").textContent=error.message;
- }finally{
-  $("loginBtn").disabled=false;
-  $("loginBtn").textContent="Login to Dashboard";
- }
-});
-
-$("logoutBtn").addEventListener("click",async()=>{
- await auth.signOut();
- showLogin();
-});
-
-// NAVIGATION
-document.querySelectorAll("nav button").forEach(button=>{
- button.addEventListener("click",()=>{
-  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
-  document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
-  button.classList.add("active");
-  $(button.dataset.tab).classList.add("active");
- });
-});
-
-// LOAD DATABASE
-async function loadAll(){
- try{
-  const results=await Promise.all([
-   db.collection("users").get(),
-   db.collection("payments").get(),
-   db.collection("predictions").get(),
-   db.collection("referralRewards").get()
-  ]);
-
-  allUsers=results[0].docs.map(d=>({id:d.id,...d.data()}));
-  allPayments=results[1].docs.map(d=>({id:d.id,...d.data()}));
-  allPredictions=results[2].docs.map(d=>({id:d.id,...d.data()}));
-  allRewards=results[3].docs.map(d=>({id:d.id,...d.data()}));
-
-  $("totalUsers").textContent=allUsers.length;
-  $("totalPayments").textContent=allPayments.length;
-  $("pendingPayments").textContent=allPayments.filter(p=>!isApproved(p)&&!["rejected","declined"].includes(status(p))).length;
-  $("totalPredictions").textContent=allPredictions.length;
-  $("totalRewards").textContent=allRewards.length;
-
-  renderUsers();
-  renderPayments();
-  renderPredictions();
-  renderRewards();
-
- }catch(error){
-  notify("Database error: "+error.message);
- }
+function logout(){
+ auth.signOut();
 }
 
-// USERS
+function showTab(id){
+ document.querySelectorAll(".section").forEach(x=>x.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+}
+
+async function refreshAll(){
+ await Promise.all([
+  loadUsers(),
+  loadPayments(),
+  loadPredictions(),
+  loadRewards()
+ ]);
+}
+
+async function loadUsers(){
+ try{
+  const snap=await db.collection("users").get();
+  usersData=snap.docs.map(d=>({id:d.id,...d.data()}));
+  document.getElementById("userCount").textContent=usersData.length;
+  renderUsers();
+ }catch(e){console.error(e);}
+}
+
 function renderUsers(){
- const search=($("userSearch").value||"").toLowerCase();
- const rows=allUsers.filter(u=>
-  [u.name,u.fullName,u.email,u.uid,u.id].join(" ").toLowerCase().includes(search)
+ const search=(document.getElementById("userSearch").value||"").toLowerCase();
+ const box=document.getElementById("usersList");
+
+ const filtered=usersData.filter(u=>
+  String(u.fullName||u.name||"").toLowerCase().includes(search) ||
+  String(u.email||"").toLowerCase().includes(search)
  );
 
- $("usersTable").innerHTML=rows.length?rows.map(u=>`
- <tr>
- <td>${esc(u.name||u.fullName||"-")}</td>
- <td>${esc(u.email||"-")}</td>
- <td>${esc(u.uid||u.id)}</td>
- <td>${esc(u.subscription||u.plan||"Free")}</td>
- </tr>`).join(""):'<tr><td colspan="4" class="empty">No users found</td></tr>';
+ box.innerHTML="";
+
+ filtered.forEach(u=>{
+  const div=document.createElement("div");
+  div.className="item";
+  div.innerHTML=`
+   <p><b>${escapeHTML(u.fullName||u.name||"Unnamed User")}</b></p>
+   <p>${escapeHTML(u.email||"No email")}</p>
+   <p>UID: ${escapeHTML(u.uid||u.id)}</p>
+   <p>Plan: ${escapeHTML(u.plan||u.subscription||"None")}</p>
+   <p>Status: ${escapeHTML(u.subscriptionStatus||"inactive")}</p>
+   <p>Referrals: ${Number(u.referralsCount||0)}</p>
+  `;
+  box.appendChild(div);
+ });
 }
 
-$("userSearch").addEventListener("input",renderUsers);
+async function loadPayments(){
+ try{
+  const snap=await db.collection("payments").get();
+  paymentsData=snap.docs.map(d=>({id:d.id,...d.data()}));
+  document.getElementById("paymentCount").textContent=paymentsData.length;
 
-// PAYMENTS
-function renderPayments(){
- $("paymentsTable").innerHTML=allPayments.length?allPayments.map(p=>{
-  const approved=isApproved(p);
-  const rejected=["rejected","declined"].includes(status(p));
-  return `<tr>
-  <td>${esc(p.email||p.name||userId(p)||"-")}</td>
-  <td>${esc(money(p))}</td>
-  <td>${esc(p.plan||p.subscription||p.package||"-")}</td>
-  <td><span class="badge">${esc(p.status||"pending")}</span></td>
-  <td><div class="action">
-  ${!approved&&!rejected?`<button class="primary" onclick="approvePayment('${p.id}')">Approve</button>
-  <button class="danger" onclick="rejectPayment('${p.id}')">Reject</button>`:""}
-  </div></td>
-  </tr>`;
- }).join(""):'<tr><td colspan="5" class="empty">No payments found</td></tr>';
+  const box=document.getElementById("paymentsList");
+  box.innerHTML="";
+
+  paymentsData.forEach(p=>{
+   const div=document.createElement("div");
+   div.className="item";
+
+   const status=String(p.status||"pending").toLowerCase();
+
+   div.innerHTML=`
+    <p><b>${escapeHTML(p.email||p.userEmail||p.name||"Payment")}</b></p>
+    <p>Amount: ₦${escapeHTML(p.amount||"Not provided")}</p>
+    <p>Plan: ${escapeHTML(p.plan||p.subscription||"Not specified")}</p>
+    <p>Reference: ${escapeHTML(p.reference||p.transactionId||"N/A")}</p>
+    <p>Status: <b>${escapeHTML(status)}</b></p>
+    <button onclick="approvePayment('${p.id}')">APPROVE</button>
+    <button class="danger" onclick="rejectPayment('${p.id}')">REJECT</button>
+   `;
+
+   box.appendChild(div);
+  });
+ }catch(e){console.error(e);}
 }
 
 function subscriptionDays(plan){
@@ -338,164 +313,275 @@ function subscriptionDays(plan){
 }
 
 async function approvePayment(id){
- const p=allPayments.find(x=>x.id===id);
- if(!p)return;
- const uid=userId(p);
- if(!uid){notify("Payment has no user UID. Cannot activate subscription.");return;}
-
- if(!confirm("Approve this payment and activate the user's subscription?"))return;
-
  try{
-  const days=subscriptionDays(p.plan||p.subscription||p.package);
+  const ref=db.collection("payments").doc(id);
+  const snap=await ref.get();
+
+  if(!snap.exists)return alert("Payment not found.");
+
+  const p=snap.data();
+  const uid=p.uid||p.userId||p.userUID||p.ownerUid;
+
+  if(!uid)return alert("Payment has no user UID.");
+
+  if(String(p.status||"").toLowerCase()==="approved"){
+   return alert("This payment is already approved.");
+  }
+
   const userRef=db.collection("users").doc(uid);
-  const userDoc=await userRef.get();
+  const userSnap=await userRef.get();
 
-  if(!userDoc.exists){
-   notify("User document not found: "+uid);
-   return;
-  }
+  if(!userSnap.exists)return alert("User account not found.");
 
-  const userData=userDoc.data();
-  let expiry=new Date();
-  const existing=userData.subscriptionExpiry;
-  if(existing&&existing.toDate&&existing.toDate()>expiry){
-   expiry=existing.toDate();
-  }
-  expiry.setDate(expiry.getDate()+days);
+  const plan=String(p.plan||p.subscription||p.package||"");
+  const isVIP=plan.toLowerCase().includes("vip");
+  const subscriptionType=isVIP?"VIP":"STANDARD";
+  const days=subscriptionDays(plan);
+
+  const oldExpiry=userSnap.data().expiresAt;
+  const oldDate=oldExpiry && oldExpiry.toDate ? oldExpiry.toDate() : new Date(0);
+
+  const start=oldDate>new Date()?oldDate:new Date();
+  const expiry=new Date(start.getTime()+days*86400000);
+  const timestamp=firebase.firestore.Timestamp.fromDate(expiry);
 
   const batch=db.batch();
-  batch.update(db.collection("payments").doc(id),{
+
+  batch.update(ref,{
    status:"approved",
    approvedAt:firebase.firestore.FieldValue.serverTimestamp()
   });
+
   batch.update(userRef,{
-   subscription:p.plan||p.subscription||"VIP",
-   subscriptionExpiry:firebase.firestore.Timestamp.fromDate(expiry),
+   subscription:subscriptionType,
+   plan:subscriptionType,
+   subscriptionStatus:"active",
+   expiresAt:timestamp,
+   subscriptionExpiry:timestamp,
    isSubscribed:true
   });
+
   await batch.commit();
 
-  notify("Payment approved and subscription activated.");
-  await loadAll();
- }catch(error){notify("Approval failed: "+error.message);}
+  alert("Payment approved. Subscription activated.");
+  refreshAll();
+
+ }catch(e){
+  alert("Error: "+e.message);
+ }
 }
 
 async function rejectPayment(id){
  if(!confirm("Reject this payment?"))return;
+
  try{
   await db.collection("payments").doc(id).update({
    status:"rejected",
    rejectedAt:firebase.firestore.FieldValue.serverTimestamp()
   });
-  notify("Payment rejected.");
-  await loadAll();
- }catch(error){notify("Rejection failed: "+error.message);}
+
+  alert("Payment rejected.");
+  loadPayments();
+ }catch(e){alert(e.message);}
 }
 
-// PREDICTIONS
-$("predictionForm").addEventListener("submit",async e=>{
- e.preventDefault();
- $("publishBtn").disabled=true;
+async function publishPrediction(){
+ const match=document.getElementById("match").value.trim();
+ const competition=document.getElementById("competition").value.trim();
+ const kickoff=document.getElementById("kickoff").value.trim();
+ const prediction=document.getElementById("prediction").value.trim();
+ const odds=document.getElementById("odds").value.trim();
+ const type=document.getElementById("type").value;
+
+ if(!match||!prediction||!odds){
+  return message("predictionMessage","Enter match, prediction and odds.");
+ }
+
  try{
   await db.collection("predictions").add({
-   match:$("match").value.trim(),
-   title:$("title").value.trim(),
-   league:$("league").value.trim(),
-   prediction:$("prediction").value.trim(),
-   odds:$("odds").value.trim(),
-   matchDate:$("matchDate").value,
-   type:$("type").value,
-   note:$("note").value.trim(),
+   match,
+   competition,
+   kickoff,
+   prediction,
+   odds,
+   type,
    published:true,
    createdAt:firebase.firestore.FieldValue.serverTimestamp()
   });
-  $("predictionForm").reset();
-  notify("Prediction published successfully.");
-  await loadAll();
- }catch(error){notify("Could not publish prediction: "+error.message);}
- finally{$("publishBtn").disabled=false;}
-});
 
-function renderPredictions(){
- $("predictionsTable").innerHTML=allPredictions.length?allPredictions.map(p=>`
- <tr>
- <td>${esc(p.match)}</td>
- <td>${esc(p.prediction)}</td>
- <td>${esc(p.odds||"-")}</td>
- <td>${esc(p.type||"Free")}</td>
- <td>${p.published?"Published":"Hidden"}</td>
- <td><div class="action">
- <button class="warning" onclick="togglePrediction('${p.id}',${!p.published})">${p.published?"Hide":"Publish"}</button>
- <button class="danger" onclick="deletePrediction('${p.id}')">Delete</button>
- </div></td>
- </tr>`).join(""):'<tr><td colspan="6" class="empty">No predictions yet</td></tr>';
+  message("predictionMessage","Prediction published successfully.");
+
+  ["match","competition","kickoff","prediction","odds"].forEach(id=>{
+   document.getElementById(id).value="";
+  });
+
+  loadPredictions();
+
+ }catch(e){
+  message("predictionMessage",e.message);
+ }
 }
 
-async function togglePrediction(id,value){
+async function loadPredictions(){
  try{
-  await db.collection("predictions").doc(id).update({published:value});
-  notify(value?"Prediction published.":"Prediction hidden.");
-  await loadAll();
- }catch(error){notify(error.message);}
+  const snap=await db.collection("predictions").get();
+  predictionsData=snap.docs.map(d=>({id:d.id,...d.data()}));
+
+  document.getElementById("predictionCount").textContent=predictionsData.length;
+
+  const box=document.getElementById("predictionsList");
+  box.innerHTML="";
+
+  predictionsData.forEach(p=>{
+   const div=document.createElement("div");
+   div.className="item";
+
+   div.innerHTML=`
+    <p><b>${escapeHTML(p.match||"Match")}</b></p>
+    <p>${escapeHTML(p.competition||"")}</p>
+    <p>Prediction: ${escapeHTML(p.prediction||"")}</p>
+    <p>Odds: ${escapeHTML(p.odds||"")}</p>
+    <p>Category: ${escapeHTML(p.type||"")}</p>
+    <p>Status: ${p.published?"Published":"Hidden"}</p>
+    <button onclick="togglePrediction('${p.id}',${!!p.published})">
+     ${p.published?"HIDE":"PUBLISH"}
+    </button>
+    <button class="danger" onclick="deletePrediction('${p.id}')">DELETE</button>
+   `;
+
+   box.appendChild(div);
+  });
+ }catch(e){console.error(e);}
+}
+
+async function togglePrediction(id,published){
+ try{
+  await db.collection("predictions").doc(id).update({
+   published:!published
+  });
+  loadPredictions();
+ }catch(e){alert(e.message);}
 }
 
 async function deletePrediction(id){
- if(!confirm("Permanently delete this prediction?"))return;
+ if(!confirm("Delete this prediction permanently?"))return;
+
  try{
   await db.collection("predictions").doc(id).delete();
-  notify("Prediction deleted.");
-  await loadAll();
- }catch(error){notify(error.message);}
+  loadPredictions();
+ }catch(e){alert(e.message);}
 }
 
-// REFERRAL REWARDS
-function renderRewards(){
- $("rewardsTable").innerHTML=allRewards.length?allRewards.map(r=>`
- <tr>
- <td>${esc(userId(r)||"-")}</td>
- <td>${esc(r.reward||r.amount||r.days||"VIP reward")}</td>
- <td>${esc(r.status||"pending")}</td>
- <td><div class="action">
- ${!isApproved(r)?`<button class="primary" onclick="approveReward('${r.id}')">Approve</button>`:""}
- </div></td>
- </tr>`).join(""):'<tr><td colspan="4" class="empty">No referral rewards found</td></tr>';
+async function loadRewards(){
+ try{
+  const snap=await db.collection("referralRewards").get();
+  rewardsData=snap.docs.map(d=>({id:d.id,...d.data()}));
+
+  document.getElementById("rewardCount").textContent=rewardsData.length;
+
+  const box=document.getElementById("rewardsList");
+  box.innerHTML="";
+
+  rewardsData.forEach(r=>{
+   const div=document.createElement("div");
+   div.className="item";
+
+   div.innerHTML=`
+    <p><b>${escapeHTML(r.email||r.userEmail||r.uid||"Referral reward")}</b></p>
+    <p>Reward: ${escapeHTML(r.plan||r.type||"VIP")}</p>
+    <p>Days: ${Number(r.days||r.vipDays||0)}</p>
+    <p>Status: ${escapeHTML(r.status||"pending")}</p>
+    <button onclick="approveReward('${r.id}')">APPROVE REWARD</button>
+    <button class="danger" onclick="rejectReward('${r.id}')">REJECT</button>
+   `;
+
+   box.appendChild(div);
+  });
+
+ }catch(e){console.error(e);}
 }
 
 async function approveReward(id){
- const r=allRewards.find(x=>x.id===id);
- if(!r)return;
- const uid=userId(r);
- if(!uid){notify("Reward does not contain a user UID.");return;}
- if(!confirm("Approve this referral reward and activate VIP?"))return;
-
  try{
-  const days=Number(r.days||r.vipDays||30);
-  const userRef=db.collection("users").doc(uid);
-  const userDoc=await userRef.get();
-  if(!userDoc.exists){notify("User document not found.");return;}
+  const ref=db.collection("referralRewards").doc(id);
+  const snap=await ref.get();
 
-  const data=userDoc.data();
-  let expiry=new Date();
-  if(data.subscriptionExpiry&&data.subscriptionExpiry.toDate&&data.subscriptionExpiry.toDate()>expiry){
-   expiry=data.subscriptionExpiry.toDate();
+  if(!snap.exists)return alert("Reward not found.");
+
+  const r=snap.data();
+
+  if(String(r.status||"").toLowerCase()==="approved"){
+   return alert("Reward already approved.");
   }
-  expiry.setDate(expiry.getDate()+days);
+
+  const uid=r.uid||r.userId||r.userUID;
+
+  if(!uid)return alert("Reward has no user UID.");
+
+  const userRef=db.collection("users").doc(uid);
+  const userSnap=await userRef.get();
+
+  if(!userSnap.exists)return alert("User not found.");
+
+  const rewardPlan=String(r.plan||r.type||"VIP").toLowerCase();
+  const isStandard=rewardPlan.includes("standard");
+  const plan=isStandard?"STANDARD":"VIP";
+
+  const days=isStandard?2:14;
+
+  const oldExpiry=userSnap.data().expiresAt;
+  const oldDate=oldExpiry&&oldExpiry.toDate?oldExpiry.toDate():new Date(0);
+
+  const start=oldDate>new Date()?oldDate:new Date();
+  const expiry=new Date(start.getTime()+days*86400000);
+  const timestamp=firebase.firestore.Timestamp.fromDate(expiry);
 
   const batch=db.batch();
-  batch.update(db.collection("referralRewards").doc(id),{
+
+  batch.update(userRef,{
+   subscription:plan,
+   plan:plan,
+   subscriptionStatus:"active",
+   expiresAt:timestamp,
+   subscriptionExpiry:timestamp,
+   isSubscribed:true
+  });
+
+  batch.update(ref,{
    status:"approved",
    approvedAt:firebase.firestore.FieldValue.serverTimestamp()
   });
-  batch.update(userRef,{
-   subscription:"VIP",
-   subscriptionExpiry:firebase.firestore.Timestamp.fromDate(expiry),
-   isSubscribed:true
-  });
+
   await batch.commit();
 
-  notify("Referral reward approved. VIP activated.");
-  await loadAll();
- }catch(error){notify("Reward approval failed: "+error.message);}
+  alert(plan+" reward activated for "+days+" days.");
+  refreshAll();
+
+ }catch(e){alert(e.message);}
 }
-</script></body>
+
+async function rejectReward(id){
+ if(!confirm("Reject this referral reward?"))return;
+
+ try{
+  await db.collection("referralRewards").doc(id).update({
+   status:"rejected"
+  });
+
+  loadRewards();
+ }catch(e){alert(e.message);}
+}
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,char=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#039;"
+ })[char]);
+}
+</script>
+
+</body>
 </html>
