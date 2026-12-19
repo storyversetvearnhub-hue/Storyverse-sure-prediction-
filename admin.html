@@ -163,7 +163,7 @@ th{color:#20d47b}
 
 <div class="section" id="predictions">
 
-<h3>Add New Prediction</h3>
+<h3 id="predictionFormHeading">Add New Prediction</h3>
 
 <div class="box">
 
@@ -213,6 +213,10 @@ th{color:#20d47b}
 <textarea id="note" placeholder="Enter prediction details"></textarea>
 
 <button class="primary" type="submit" id="publishBtn">Publish Prediction</button>
+
+<button class="secondary" type="button" id="cancelEditBtn" style="display:none">
+Cancel Edit
+</button>
 
 </form>
 </div>
@@ -301,6 +305,9 @@ let allPayments=[];
 let allPredictions=[];
 let allRewards=[];
 let currentAdmin=null;
+
+// ID OF PREDICTION CURRENTLY BEING EDITED
+let editingPredictionId=null;
 
 const $=id=>document.getElementById(id);
 
@@ -440,7 +447,6 @@ async function loadAll(){
   $("totalPredictions").textContent=allPredictions.length;
   $("totalRewards").textContent=allRewards.length;
 
-  // CHANGE OLD FREE PREDICTIONS TO STANDARD
   await migrateFreePredictions();
 
   renderUsers();
@@ -464,17 +470,22 @@ async function migrateFreePredictions(){
  if(!oldPredictions.length)return;
 
  try{
-  const batch=db.batch();
 
-  oldPredictions.forEach(p=>{
-   batch.update(db.collection("predictions").doc(p.id),{
-    type:"standard"
+  for(let i=0;i<oldPredictions.length;i+=500){
+
+   const batch=db.batch();
+   const group=oldPredictions.slice(i,i+500);
+
+   group.forEach(p=>{
+    batch.update(db.collection("predictions").doc(p.id),{
+     type:"standard"
+    });
+
+    p.type="standard";
    });
 
-   p.type="standard";
-  });
-
-  await batch.commit();
+   await batch.commit();
+  }
 
  }catch(error){
   console.error("Could not migrate old Free predictions:",error);
@@ -647,7 +658,7 @@ $("predictionForm").addEventListener("submit",async e=>{
 
  try{
 
-  await db.collection("predictions").add({
+  const predictionData={
 
    match:$("match").value.trim(),
    title:$("title").value.trim(),
@@ -655,33 +666,123 @@ $("predictionForm").addEventListener("submit",async e=>{
    prediction:$("prediction").value.trim(),
    odds:$("odds").value.trim(),
    matchDate:$("matchDate").value,
-
-   // STANDARD OR VIP ONLY
    type:$("type").value,
+   note:$("note").value.trim()
 
-   note:$("note").value.trim(),
-   published:true,
+  };
 
-   createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  if(editingPredictionId){
 
-  });
+   // UPDATE EXISTING PREDICTION WITHOUT CHANGING ITS PUBLISHED STATUS
 
-  $("predictionForm").reset();
+   await db.collection("predictions")
+   .doc(editingPredictionId)
+   .update({
 
-  notify("Prediction published successfully.");
+    ...predictionData,
+    updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+
+   });
+
+   editingPredictionId=null;
+
+   notify("Prediction corrected successfully.");
+
+  }else{
+
+   // PUBLISH NEW PREDICTION
+
+   await db.collection("predictions").add({
+
+    ...predictionData,
+    published:true,
+    createdAt:firebase.firestore.FieldValue.serverTimestamp()
+
+   });
+
+   notify("Prediction published successfully.");
+
+  }
+
+  resetPredictionForm();
 
   await loadAll();
 
  }catch(error){
 
-  notify("Could not publish prediction: "+error.message);
+  notify("Operation failed: "+error.message);
 
  }finally{
 
   $("publishBtn").disabled=false;
 
  }
+
 });
+
+// EDIT EXISTING PREDICTION
+
+function editPrediction(id){
+
+ const p=allPredictions.find(x=>x.id===id);
+
+ if(!p){
+  notify("Prediction not found.");
+  return;
+ }
+
+ editingPredictionId=id;
+
+ $("match").value=p.match||"";
+ $("title").value=p.title||"";
+ $("league").value=p.league||"";
+ $("prediction").value=p.prediction||"";
+ $("odds").value=p.odds||"";
+ $("matchDate").value=p.matchDate||"";
+
+ $("type").value=
+ String(p.type||"standard").toLowerCase()==="vip"
+ ? "vip"
+ : "standard";
+
+ $("note").value=p.note||"";
+
+ $("publishBtn").textContent="Update Prediction";
+ $("cancelEditBtn").style.display="inline-block";
+ $("predictionFormHeading").textContent="Edit Prediction";
+
+ document.querySelector('[data-tab="predictions"]').click();
+
+ $("predictionForm").scrollIntoView({
+  behavior:"smooth",
+  block:"start"
+ });
+
+ notify("Edit the prediction details and click Update Prediction.");
+}
+
+// CANCEL EDIT
+
+$("cancelEditBtn").addEventListener("click",()=>{
+ resetPredictionForm();
+ notify("Editing cancelled.");
+});
+
+// RESET FORM
+
+function resetPredictionForm(){
+
+ editingPredictionId=null;
+
+ $("predictionForm").reset();
+
+ $("publishBtn").textContent="Publish Prediction";
+ $("cancelEditBtn").style.display="none";
+ $("predictionFormHeading").textContent="Add New Prediction";
+
+}
+
+// DISPLAY PREDICTIONS
 
 function renderPredictions(){
 
@@ -697,10 +798,19 @@ function renderPredictions(){
   <td>${p.published?"Published":"Hidden"}</td>
   <td>
   <div class="action">
+
+  <button class="primary" onclick="editPrediction('${p.id}')">
+  Edit
+  </button>
+
   <button class="warning" onclick="togglePrediction('${p.id}',${!p.published})">
   ${p.published?"Hide":"Publish"}
   </button>
-  <button class="danger" onclick="deletePrediction('${p.id}')">Delete</button>
+
+  <button class="danger" onclick="deletePrediction('${p.id}')">
+  Delete
+  </button>
+
   </div>
   </td>
   </tr>`;
